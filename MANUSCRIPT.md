@@ -1,8 +1,9 @@
 # Independent computational audit of Claude Conjecture #142 — *Hematodinium* PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline
 
-**업데이트: 2026-12-28 16:00 KST** · **Version 1.0.0 — local build (not published; DOI pending)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**  
+**업데이트: 2026-12-28 16:15 KST** · **Version 1.0.0 — published (Release v1.0.0 · Zenodo record 25708579)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**  
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)  
-**DOI:** DOI pending (local build) — this package is a local preprint build with a single local git commit; no GitHub push, Release, Zenodo deposit or DOI is part of this build.  
+**DOI:** [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578); Zenodo record <https://zenodo.org/records/25708579>)  
+**Status:** public preprint — GitHub [jacobach5025-blip/conj142-ppr-deaminase-audit](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit), Release `v1.0.0` (id 500478475); Zenodo record [25708579](https://zenodo.org/records/25708579) (v1.0.0, Preprint)  
 **Companion methodology preprint (cited as reference [10]):** DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*.  
 **Licence:** text, tables, figures, scripts, derived data CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AlphaFold Server output under the AlphaFold Server Output Terms of Use (`terms_of_use.md`)  
 **Companion files:** `README.md` · `MANUSCRIPT_KO.pdf` (Korean typeset version) · `results/verified_numbers.json` · `figures/` · `inputs/` · `scripts/` · `docs/phase1-audit-2026-12-28.md`
@@ -32,9 +33,9 @@
 | Title | Independent computational audit of Claude Conjecture #142 — *Hematodinium* PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline |
 | Author | Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 |
 | Version · resource type | v1.0.0 · **Preprint** (computational; not peer reviewed; no wet-lab data) |
-| DOI | **DOI pending (local build)** — single local git commit; no push, Release or Zenodo deposit in this build |
-| Status | Local preprint build — `publish/conj142-ppr-deaminase-audit/` (local git repository only) |
-| **업데이트: 2026-12-28 16:00 KST** | **업데이트: 2026-12-28 16:00 KST** |
+| DOI | [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579) (v1.0.0 Version DOI) · [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578) (Concept DOI) |
+| Status | Public preprint — GitHub [jacobach5025-blip/conj142-ppr-deaminase-audit](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit), Release `v1.0.0` (id 500478475); Zenodo record [25708579](https://zenodo.org/records/25708579) (v1.0.0, Preprint) |
+| **업데이트: 2026-12-28 16:15 KST** | **업데이트: 2026-12-28 16:15 KST** |
 | Data date | 2026-12-28 (KST): Phase-1 public snapshot + four AF3 jobs (outputs saved 2026-12-28) |
 | Conjecture | Claude Conjecture #142, Version 1, released 2026-12-17T16:20:24Z, status conjecture (Open), section gene-editors, content_sha256 `97dfaa3dcb8f992d543e3be781dfd8a21893b7d70157d0113f035a79d240989a` |
 | Representative protein | `GEMP01013975|+2` (GEMP01 TSA; EukProt v3 EP00397, *Hematodinium* sp. SG-2012), 576 aa; six PF13041 repeats (state-7 anchors 52/88/123/159/196/232); PF14424 deaminase hit 534–569 (12.3 bits); Zn motif HAE524…CISC549–552 |
@@ -48,8 +49,8 @@
 
 | Version | Date · update | Changes |
 | --- | --- | --- |
-| **v1.0.0** | 2026-12-28 · **업데이트: 2026-12-28 16:00 KST** | First build of the #142 package in `publish/conj142-ppr-deaminase-audit/` (local git repository; **DOI pending (local build)**; no push, Release or Zenodo deposit). Phase-1 re-verification snapshot (13 fusion families; GEMP01013975|+2 576 aa, PF13041 6 repeats, PF14424 12.3 bits, HAE524…CISC549; 15 A→G + 7 C→U GenBank-confirmed edits; 0 prior audits in searched public indexes). Four AF3 conditions × 5 models = **20 models** (cob378edit 142001; cob378shuf 142002; cob382unedA 142003; apo_ZN 142004), all template-free (`_ma_template` 0 rows), chain identity verified per model including the chain reordering (B = ZN, C = RNA). All metrics recomputed from mmCIF/full-data/summary confidences into `results/verified_numbers.json` (+ CSV tables). Figures 1–3 (300 dpi PNG + PDF), 20-model table (Appendix A), verdict table (Appendix B), Korean typeset `MANUSCRIPT_KO.pdf`. |
-| — | **업데이트: 2026-12-28 16:00 KST** | Document update timestamp — recorded on the cover, document-information table, version history, page headers/footers and footer of the Korean PDF. ORCID 0009-0007-7658-6561; AF3 4 conditions (20 models) stated explicitly. |
+| **v1.0.0** | 2026-12-28 · **업데이트: 2026-12-28 16:15 KST** | First build of the #142 package (single commit; subsequently published as GitHub Release v1.0.0 (id 500478475, tag on `5a21302`) and Zenodo record 25708579 — v1.0.0 Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). Phase-1 re-verification snapshot (13 fusion families; GEMP01013975|+2 576 aa, PF13041 6 repeats, PF14424 12.3 bits, HAE524…CISC549; 15 A→G + 7 C→U GenBank-confirmed edits; 0 prior audits in searched public indexes). Four AF3 conditions × 5 models = **20 models** (cob378edit 142001; cob378shuf 142002; cob382unedA 142003; apo_ZN 142004), all template-free (`_ma_template` 0 rows), chain identity verified per model including the chain reordering (B = ZN, C = RNA). All metrics recomputed from mmCIF/full-data/summary confidences into `results/verified_numbers.json` (+ CSV tables). Figures 1–3 (300 dpi PNG + PDF), 20-model table (Appendix A), verdict table (Appendix B), Korean typeset `MANUSCRIPT_KO.pdf`. |
+| — | **2026-12-28 16:15 KST** | Metadata update (DOI recorded): v1.0.0 published as GitHub Release (id 500478475) and Zenodo record 25708579 (Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) in README, CITATION.cff, NOTICE, MANUSCRIPT, LICENSE and LICENSE-DATA — metadata only; scientific text, numbers, scripts, figures and PDF unchanged. |
 
 ---
 
@@ -283,10 +284,11 @@ Where ranges are completely separated the exact permutation probability under ex
 8. **`has_clash = 0.0` does not mean clash-free:** 15/15 RNA models have protein–RNA pairs <2.0 Å (151 pairs; minimum 0.52 Å).
 9. **AF3 chain reordering** (B = ZN, C = RNA) was caught from output mmCIF and token counts; all metrics use the verified role map. Templates were not used (`_ma_template` 0 rows; no `templates/` folder).
 10. **Not a priority claim.** The "0 prior audits" statement is scoped to the public indexes searched on 2026-12-28 (Zenodo, DataCite, GitHub repositories/issues, Europe PMC, Crossref; OpenAlex returned HTTP 429).
-11. **Local AF3 raw outputs are not redistributed** (AlphaFold Server Output Terms of Use); all derived numbers are in `results/verified_numbers.json` (no coordinates, PAE matrices or MSAs). This package is a **local build with DOI pending** — not published, no Release, no Zenodo deposit.
+11. **Local AF3 raw outputs are not redistributed** (AlphaFold Server Output Terms of Use); all derived numbers are in `results/verified_numbers.json` (no coordinates, PAE matrices or MSAs). This package is a **published preprint** (GitHub Release v1.0.0, id 500478475; Zenodo record 25708579, Version DOI 10.5281/zenodo.25708579).
 
 ## 6. Data and code availability
 
+- **Package:** `publish/conj142-ppr-deaminase-audit/` — public preprint: GitHub [jacobach5025-blip/conj142-ppr-deaminase-audit](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit), Release v1.0.0 (id 500478475); Zenodo v1.0.0 Version DOI [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579) (Concept DOI [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578); record [25708579](https://zenodo.org/records/25708579)).
 - **Single derived-numbers file:** `results/verified_numbers.json` — 20 per-model rows, per-condition ranges and means, 6 pairwise comparisons, delta-vs-apo branch, ZN geometry, `has_clash` vs overlap analysis, residue profiles, chain verification/reordering record, input checks, Phase-1 snapshots (`data/phase1/`).
 - **CSV tables:** `results/af3_20model_table.csv`, `results/per_residue_plddt_min_dist.csv`.
 - **Scripts:** `scripts/01_analyze_af3_20models.py` (recomputation; `--af3-root` to point at the raw AF3 output), `scripts/02_make_fig1_domain_ppr.py`, `scripts/03_make_fig2_rna_interface.py`, `scripts/04_make_fig3_zn_clash.py` (figures 1–3, 300 dpi PNG + PDF), `scripts/05_build_ko_pdf.py` (Korean PDF), `scripts/06_verify_package.py` (package verification), `scripts/07_write_manuscript_md.py` (this file).
@@ -368,4 +370,4 @@ Where ranges are completely separated the exact permutation probability under ex
 
 ---
 
-*업데이트: 2026-12-28 16:00 KST · v1.0.0 local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · AF3 metrics recomputed by `scripts/01_analyze_af3_20models.py` into `results/verified_numbers.json`.*
+*업데이트: 2026-12-28 16:15 KST · v1.0.0 published (Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · AF3 metrics recomputed by `scripts/01_analyze_af3_20models.py` into `results/verified_numbers.json`.*

@@ -1,7 +1,7 @@
-# 업데이트: 2026-12-28 16:00 KST
-# Status: local preprint build — single local git commit; DOI pending (local build); not published
+# 업데이트: 2026-12-28 16:15 KST
+# Status: published preprint — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25708579 · Concept DOI 10.5281/zenodo.25708578
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this local preprint build (v1.0.0; DOI pending (local build); not yet peer reviewed; not published) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578; Zenodo record https://zenodo.org/records/25708579; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
 title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline"
 abstract: >-
@@ -43,8 +43,8 @@ abstract: >-
   models have protein-RNA heavy-atom pairs <2.0 A (11/15 <1.5 A; 151 pairs; 40
   <1.5 A; minimum 0.52 A). The original custom scoring (3/17, 7/15, 5/16
   matches) is not reproducible; the cob 378 RNA is a 1-mismatch hypothesis
-  target. No wet-lab data; not peer reviewed. Local preprint build (v1.0.0;
-  DOI pending (local build)).
+  target. No wet-lab data; not peer reviewed. Published preprint (v1.0.0;
+  Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
@@ -67,14 +67,26 @@ keywords:
   - composition-matched shuffle control
   - apo baseline
   - structural audit
-# v1.0.0 (this version) — local preprint build, DOI pending (local build) — single local git commit; no GitHub push, no Release, no Zenodo deposit — 업데이트: 2026-12-28 16:00 KST
-doi: null
-url: "local package publish/conj142-ppr-deaminase-audit/"
+# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25708579 — Concept DOI (all versions): 10.5281/zenodo.25708578 — Zenodo record (v1.0.0): https://zenodo.org/records/25708579 — GitHub: https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit — Release v1.0.0 (id 500478475): https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 16:15 KST
+doi: "10.5281/zenodo.25708579"
+url: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit"
 identifiers:
-  - type: other
-    value: "DOI pending (local build)"
-    description: "Local preprint build — DOI pending (local build); not published"
-repository-code: "local package publish/conj142-ppr-deaminase-audit/ (no remote)"
+  - type: doi
+    value: "10.5281/zenodo.25708579"
+    description: "Version DOI of v1.0.0 (this version; Zenodo record 25708579)"
+  - type: doi
+    value: "10.5281/zenodo.25708578"
+    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25708579"
+    description: "Zenodo record (v1.0.0)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0"
+    description: "GitHub Release v1.0.0 (id 500478475)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit"
+    description: "GitHub repository"
+repository-code: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit"
 references:
   - type: article
     title: "Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus"
@@ -82,4 +94,4 @@ references:
       - name: "Gilboda (@gilboda1), Ph.D."
     doi: "10.5281/zenodo.25705162"
     url: "https://doi.org/10.5281/zenodo.25705162"
-# 업데이트: 2026-12-28 16:00 KST · v1.0.0 local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 16:15 KST · v1.0.0 published (Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

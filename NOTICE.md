@@ -1,12 +1,12 @@
 # NOTICE — attribution, AF3 terms, prior-work respect and licence scope
 
-**Version 1.0.0 · 업데이트: 2026-12-28 16:00 KST**
+**Version 1.0.0 · 업데이트: 2026-12-28 16:15 KST**
 
-> **Status note.** This is a **local preprint package** — `publish/conj142-ppr-deaminase-audit/` (single local git commit; **DOI pending (local build)**; no GitHub push, no Release, no Zenodo deposit). **Four** AlphaFold Server complex jobs were executed by the author (each 5 models, 20 models in total): `AF3_142_G13975_cob378edit_ZN` (seed **142001**), `AF3_142_G13975_cob378shuf_ZN` (seed **142002**), `AF3_142_G13975_cob382unedA_ZN` (seed **142003**) and `AF3_142_G13975_apo_ZN` (seed **142004**), all `useStructureTemplate: false`.
+> **Status note.** This is a **public preprint package** — GitHub [jacobach5025-blip/conj142-ppr-deaminase-audit](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit) (Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0), id 500478475; tag → `5a21302`) · Zenodo record [25708579](https://zenodo.org/records/25708579) (v1.0.0 Version DOI [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579); Concept DOI [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578)). **Four** AlphaFold Server complex jobs were executed by the author (each 5 models, 20 models in total): `AF3_142_G13975_cob378edit_ZN` (seed **142001**), `AF3_142_G13975_cob378shuf_ZN` (seed **142002**), `AF3_142_G13975_cob382unedA_ZN` (seed **142003**) and `AF3_142_G13975_apo_ZN` (seed **142004**), all `useStructureTemplate: false`.
 
 ## 1. Scope
 
-This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #142 (*A parasitic dinoflagellate may use the plant PPR code to select adenosines for mitochondrial RNA editing*, Version 1). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** local preprint build — DOI pending (local build).
+This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #142 (*A parasitic dinoflagellate may use the plant PPR code to select adenosines for mitochondrial RNA editing*, Version 1). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** public preprint — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (Version DOI [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579); Concept DOI [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578)).
 
 ## 2. AI collaboration notice
 
@@ -45,4 +45,4 @@ No secrets, tokens, API keys, phone numbers or personal contact details are incl
 
 ---
 
-**업데이트: 2026-12-28 16:00 KST** · v1.0.0 · local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 16:15 KST** · v1.0.0 · published preprint · Version DOI 10.5281/zenodo.25708579 (Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

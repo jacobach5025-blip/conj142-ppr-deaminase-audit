@@ -1,10 +1,12 @@
-# #142 *Hematodinium* PPR–deaminase 융합 GEMP01013975 — 독립 컴퓨테이션 프리프린트 패키지: 편집-A · 조성 동일 셔플 · 비편집-A 12-nt RNA vs apo_ZN, AF3 4조건 20모델 (template-free) (v1.0.0 로컬 빌드; DOI pending)
+# #142 *Hematodinium* PPR–deaminase 융합 GEMP01013975 — 독립 컴퓨테이션 프리프린트 패키지: 편집-A · 조성 동일 셔플 · 비편집-A 12-nt RNA vs apo_ZN, AF3 4조건 20모델 (template-free) (v1.0.0 공개 프리프린트; Zenodo Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578)
 
-![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg) · **DOI pending (local build)** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25708579-brightgreen.svg)](https://doi.org/10.5281/zenodo.25708579)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25708578-blue.svg)](https://doi.org/10.5281/zenodo.25708578)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 16:00 KST** · **Version 1.0.0 — 로컬 빌드(미투고 · DOI pending)** · **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
+**업데이트: 2026-12-28 16:15 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25708579](https://doi.org/10.5281/zenodo.25708579)** · **Concept DOI: [10.5281/zenodo.25708578](https://doi.org/10.5281/zenodo.25708578)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** 로컬 preprint 빌드 — `publish/conj142-ppr-deaminase-audit/` 단일 로컬 git 커밋; **GitHub push · Release · Zenodo 예치 · DOI 없음** (`DOI pending (local build)`)
+**Status:** 공개 프리프린트 — GitHub [jacobach5025-blip/conj142-ppr-deaminase-audit](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0) (id 500478475) · Zenodo record [25708579](https://zenodo.org/records/25708579) (v1.0.0, Preprint) · **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (14쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json)
 
@@ -114,7 +116,7 @@
 3. **`has_clash = 0.0` vs <2.0 Å** — RNA 15/15 모델 모순(151쌍, 40쌍 <1.5 Å, 최소 0.52 Å) 정량 보고.
 4. **저자 커스텀 점수화 미공개** — 원문 3/17·7/15·5/16 및 8부위 SRA read 수(57% vs 0.3%) 미재현.
 5. **`cob 378` RNA는 1-mismatch 가설 표적** — 보수적 코드 판독과 판독 가능 5위치 중 4일치(372 C↔U); 3-nt 간격·6반복은 12-nt RNA로 해상 불가.
-6. 그 밖에: 습식 실험 없음; 조건당 한 seed; 4조건만; 우선권 아님; AF3 원시 출력 미재배포; **로컬 빌드(DOI pending)**.
+6. 그 밖에: 습식 실험 없음; 조건당 한 seed; 4조건만; 우선권 아님; AF3 원시 출력 미재배포; **공개 프리프린트 — GitHub Release v1.0.0 (id 500478475) · Zenodo v1.0.0 Version DOI 10.5281/zenodo.25708579 (Concept DOI 10.5281/zenodo.25708578; Zenodo record 25708579)**.
 
 ---
 
@@ -167,4 +169,4 @@ python3 scripts/06_verify_package.py
 
 ---
 
-**업데이트: 2026-12-28 16:00 KST** · v1.0.0 로컬 빌드(미투고 · DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 16:15 KST** · v1.0.0 공개 프리프린트 (Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
