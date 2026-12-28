@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 16:00 KST
+# 업데이트: 2026-12-28 23:20 KST
 """03_make_fig2_rna_interface.py — Figure 2: RNA interface and PAE for the three RNA jobs
 (cob378edit vs cob378shuf vs cob382unedA; 3 conditions x 5 models = 15 RNA models).
 
@@ -99,7 +99,7 @@ fig.suptitle("AF3 #142 — RNA interface and PAE: cob378edit vs cob378shuf vs co
              fontsize=10.2, fontweight="bold", y=0.985)
 fig.text(0.5, 0.020,
          "Edited-A RNA (AUCUUUAUUAUA; cob 367–378), composition-matched shuffle (UUUUAUUAUCAA; A4/U7/C1) and unedited-A RNA (UUAUUAUAUUAA;\n"
-         "cob 371–382 with A382 unedited) are 1-mismatch / control hypotheses, not proven targets. Chains verified per model: A = GEMP01013975 576 aa, B = ZN, C = 12 nt RNA.\n"
+         "cob 371–382 with A382 unedited) are hypothesis / control RNAs (target status not validated), not proven targets. Chains verified per model: A = GEMP01013975 576 aa, B = ZN, C = 12 nt RNA.\n"
          "5 models per condition share one seed (142001–142003): pseudo-replicates. Source: results/verified_numbers.json (comparisons).",
          ha="center", va="center", fontsize=5.9, color="#555555", linespacing=1.35)
 fig.tight_layout(rect=[0, 0.075, 1, 0.955])

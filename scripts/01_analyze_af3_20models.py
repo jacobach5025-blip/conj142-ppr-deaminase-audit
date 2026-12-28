@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 16:00 KST
+# 업데이트: 2026-12-28 23:20 KST
 """01_analyze_af3_20models.py — Claude Conjecture #142 (Hematodinium PPR-deaminase fusion)
 
 Recomputes every AF3 metric for the four completed complex jobs (4 conditions x 5 models
@@ -48,7 +48,7 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-28 16:00 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-28 23:20 KST")
 
 # ------------------------------------------------------------------ sequences from the packaged inputs
 INPUT_JSON = {
@@ -102,7 +102,7 @@ CONDITIONS = {
         seed="142003", job="AF3_142_G13975_cob382unedA_ZN",
         input_json=INPUT_JSON["cob382uneda"], has_rna=True, rna_seq=RNA["cob382uneda"],
         expected_tokens={"A": 576, "B": 1, "C": 12}, expected_atoms_A=4420,
-        label="cob 371-378 RNA with unedited A at 382 (UUAUUAUAUUAA) + ZN",
+        label="cob 371-382 RNA with unedited A at 382 (UUAUUAUAUUAA) + ZN",
         rna_name="cob382unedA RNA (12 nt)"),
     "apo": dict(
         short="A", dir="af3_apo_zn", stem="fold_af3_142_g13975_apo_zn",
@@ -418,7 +418,11 @@ def analyze_model(af3_root, cond, m):
         ia = [i for i, a in enumerate(A) if a["res"] == r]
         prof_plddt.append(round(float(np.mean([A[i]["plddt"] for i in ia])), 2))
         if R:
-            prof_mindist.append(round(float(D[ia].min()), 2))
+            # keep the unrounded per-model minimum distance; thresholds (contact frequency)
+            # and the condition mean are computed from this raw value and rounded only for output
+            # (v1.2.0 fix: rounding before thresholding misclassified 3 residues: cob378shuf 96, 275;
+            #  cob382unedA 166)
+            prof_mindist.append(float(D[ia].min()))
         else:
             prof_mindist.append(None)
 
@@ -644,7 +648,7 @@ def main():
             plddt_max=[round(float(x), 2) for x in P.max(0)],
         )
         if CONDITIONS[cond]["has_rna"]:
-            Dm = np.array(profiles[cond]["min_dist_rna"])
+            Dm = np.array(profiles[cond]["min_dist_rna"])  # unrounded per-model minima (5 x 576)
             rp["min_dist_rna_mean"] = [round(float(x), 2) for x in Dm.mean(0)]
             rp["contact_freq_lt4"] = [round(float(x), 2) for x in (Dm < 4.0).mean(0)]
             rp["contact_freq_lt2"] = [round(float(x), 2) for x in (Dm < 2.0).mean(0)]
@@ -677,9 +681,9 @@ def main():
                                        cond_range=summaries[c]["ranges"]["plddt_deam_module"],
                                        apo_range=summaries["apo"]["ranges"]["plddt_deam_module"])
                               for c in RNA_CONDS},
-        "direction": {"cob378edit": "stabilised relative to apo (+14)",
-                      "cob378shuf": "stabilised relative to apo (+16)",
-                      "cob382uneda": "destabilised relative to apo (-21)"},
+        "direction": {"cob378edit": "increased prediction confidence relative to apo (+14.4; observed RNA-condition-associated)",
+                      "cob378shuf": "increased prediction confidence relative to apo (+15.8; observed RNA-condition-associated)",
+                      "cob382uneda": "reduced prediction confidence relative to apo (-21.4; observed RNA-condition-associated)"},
     }
 
     # ---- clash analysis summary (protein-RNA heavy atoms; AF3 has_clash flag vs recomputed)
@@ -773,7 +777,18 @@ def main():
     verified = dict(
         update=UPDATE_TS,
         package="conj142-ppr-deaminase-audit",
-        version="1.0.0",
+        version="1.2.0",
+        v1_2_0_corrections=dict(
+            contact_freq_rounding="residue-profile contact frequencies and mean min distances are now computed from "
+                                  "unrounded per-model heavy-atom distances (rounded only at output). Fixed: cob378shuf "
+                                  "res96 contact_freq_lt4 0.6->0.8 (model m2 3.9983 A); cob378shuf res275 contact_freq_lt4 "
+                                  "0.2->0.4 (model m3 3.9983 A); cob382unedA res166 contact_freq_lt2 0.0->0.2 (model m1 1.9966 A). "
+                                  "Mean min distances recomputed from the same unrounded values (rounding-only differences of "
+                                  "0.01 A at some residues).",
+            delta_direction_wording="delta_vs_apo.direction re-worded: 'stabilised'/'destabilised' -> 'increased'/'reduced "
+                                   "prediction confidence' (observed RNA-condition-associated).",
+            condition_label="cob382uneda label corrected: 'cob 371-378' -> 'cob 371-382'.",
+            raw_af3_outputs="raw AF3 coordinates, summary_confidences, full_data and the 20 per-model values are unchanged."),
         conjecture=conjecture,
         protein=dict(name="GEMP01013975|+2", length=576,
                      sha256=sha256(os.path.join(PKG, "inputs", "FUSION_142_GEMP01013975_verified.fasta")),

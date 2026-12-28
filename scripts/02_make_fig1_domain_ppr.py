@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 16:00 KST
+# 업데이트: 2026-12-28 23:20 KST
 """02_make_fig1_domain_ppr.py — Figure 1: domain architecture and the bidirectional pLDDT branch
 relative to apo_ZN (deaminase module, ZN ion, PPR array; 4 conditions x 5 models = 20 models).
 

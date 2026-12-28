@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 20:45 KST
+# 업데이트: 2026-12-28 23:20 KST
 """05_build_ko_pdf.py — Claude Conjecture #142 (Hematodinium PPR–deaminase fusion) 독립 감사논문
 국문 PDF 빌더 (ReportLab). 결과는 publish/conj142-ppr-deaminase-audit/MANUSCRIPT_KO.pdf.
 
@@ -20,8 +20,8 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS") or "2026-12-28 20:45 KST"
-VERSION = "v1.1.0"
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS") or "2026-12-28 23:20 KST"
+VERSION = "v1.2.0"
 DATADATE = "2026-12-28"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -264,7 +264,7 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 7.2)
-    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · GitHub main 반영 (Release v1.0.0 · 기존 DOI 유지)")
+    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 개정 (미배포; Release v1.0.0 · 기존 DOI 유지)")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -312,7 +312,7 @@ def draw_cover(c, doc):
         ("ZN 이온 pLDDT (chain B)", "84.4–86.2 | 85.8–88.3",
          "cob382unedA 49.9–52.2 · apo 73.1–73.8\n같은 양방향 분기 (+11.7 / +13.4 / −22.4)", GREEN),
         ("촉매 배치 ZN→RNA 거리", "45.6–49.1 Å | 32.2–39.7 Å",
-         "edit | shuffle · unedA 5.8–13.6 Å는 폴딩 풀림 착시\n촉매 Zn 자리는 RNA에 닿지 않음", TERRA),
+         "edit | shuffle · unedA 5.8–13.6 Å는 저신뢰 deaminase 착시\n촉매 Zn 자리는 RNA에 닿지 않음", TERRA),
         ("has_clash=0.0 vs <2.0 Å", "15/15 모델 <2.0 Å 국소 중첩",
          "151쌍 · 11/15 <1.5 Å · 최소 0.52 Å\nW120 59쌍 · I49 14쌍 · R521 7쌍", TERRA),
     ]
@@ -359,7 +359,7 @@ def draw_cover(c, doc):
     verdicts = [
         ("RNA 조건 ↔ deam 모듈 예측신뢰도", "상승 +14~16 / 하락 −21", "edit 78.6–80.4 · shuf 80.3–81.8\napo 64.7–65.6 · unedA 41.6–45.3", GREEN),
         ("표적 특이성 (edit vs shuf)", "부분 · 기저 특이성 아님", "PAE·RNA·PPR pLDDT 25/25\nA–RNA ipTM 0.74–0.80 vs 0.73–0.74", TEAL),
-        ("촉매 배치 (ZN→RNA)", "미재현 · 착시 경고", "edit 45.6–49.1 Å · shuf 32.2–39.7 Å\nunedA 5.8–13.6 Å = 폴딩 풀림 착시", TERRA),
+        ("촉매 배치 (ZN→RNA)", "미재현 · 저신뢰 착시 경고", "edit 45.6–49.1 Å · shuf 32.2–39.7 Å\nunedA 5.8–13.6 Å = 저신뢰 deaminase 착시", TERRA),
         ("has_clash = 0.0", "전역 임계치 플래그", "15/15 <2.0 Å 국소 중첩 · 151쌍\n최소 0.52 Å (I49–U2)", RED_DARK),
     ]
     vw4 = vw / 4.0
@@ -401,11 +401,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 7.2)
-    c.drawString(LM + 4, 89, "프리프린트 패키지(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · v1.1.0 GitHub main (Release v1.0.0·기존 DOI 유지) · Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, "프리프린트 패키지(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · v1.2.0 로컬 개정(미배포; GitHub main v1.1.0) · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  GitHub main 반영 (Release v1.0.0 · 기존 DOI 유지)")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀  ·  로컬 개정 미배포 (Release v1.0.0·기존 DOI 유지)")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -431,7 +431,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  GitHub main 반영 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  v1.2.0 로컬 개정 (미배포) · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -479,8 +479,8 @@ def build_story():
         "<code>content_sha256 97dfaa3d…0989a</code>; status conjecture/Open, section gene-editors)는 «기생성 와편모충 <i>Hematodinium</i>이 식물의 PPR 코드를 써서 "
         "미토콘드리아 RNA 편집 대상 아데노신을 선택할 수 있다»고 제안한다[1]. 동일 저자의 1단계 감사[9]는 공개 기록을 재검증했다: GEMP01 전사체"
         "(222,656개, EukProt v3 EP00397) 6-frame 스캔에서 PF13041 PPR 배열 + PF14424 deaminase + H-x-E…C-x-x-C 징크 모티프를 가진 <b>융합 family 13개</b>를 회수했고, "
-        "대표 <b>GEMP01013975|+2는 576 aa</b>(PF13041 6반복, PF14424 12.3 bits, <b>HAE524…CISC549</b>)이며, GenBank mRNA/DNA(HE610721–HE610773) 정렬로 "
-        "<b>A→G 15부위 + C→U 7부위</b>(cob 378, cox1 592, cox1 1048 포함)를 독립 확인했다. 2026-12-28 검색한 공개 인덱스에서 #142 선행 독립 감사는 <b>0팀</b>이었다"
+        "대표 <b>GEMP01013975|+2는 576 aa</b>(PF13041 6반복, PF14424 12.3 bits, <b>HAE524…CISC549</b>; 선정 규칙: family 12의 stop 없는 576 aa 판 — 원문 cob 378 관련 610 aa 형제 GEMP01010681 포함; 최단 stop-free 융합은 아니며 548 aa GEMP01026414|+2가 더 짧음)이며, GenBank mRNA/DNA(HE610721–HE610773) 정렬로 "
+        "<b>A→G 15부위</b>(cob 378은 HE610756·HE610757 이중 확인; cox1 592·1048 포함) + <b>cox1 C→U 4부위 후보</b>(cob 523·588 제외 권고, cox3 670 보류; Jackson et al. 2012 C→U 총 4개 집계, 전체 좌표 미공개)를 독립 확인했다. 2026-12-28 검색한 공개 인덱스에서 #142 선행 독립 감사는 <b>0팀</b>이었다"
         "(범위 한정 인덱스 진술; 우선권 주장 아님).", "abstract"))
     st.append(P(
         "<b>방법.</b> AlphaFold Server v3 복합체 작업 <b>4조건 × 5모델 = 20모델</b>, 전부 <code>useStructureTemplate: false</code>: "
@@ -490,12 +490,13 @@ def build_story():
         "(A) <b>apo_ZN</b> — 단백질 + ZN만(RNA 없음), seed <b>142004</b>. "
         "출력 폴더 4개 모두 <code>templates/</code> 디렉터리 <b>0개</b>, 20/20 mmCIF에서 <code>_ma_template</code> 행 <b>0줄</b>. "
         "체인 동일성은 모델마다 mmCIF 서열과 full-data 토큰·원자 수로 assert했다: <b>A = 576-aa 단백질, B = ZN(1원자), C = 12-nt RNA</b>(RNA 작업). "
-        "RNA 작업 3건 모두에서 AF3는 제출 순서(protein, RNA, ZN)와 달리 <b>체인을 재배치</b>해 A = 단백질, B = ZN, C = RNA가 되었다. 모든 지표는 mmCIF 좌표·full-data JSON·summary confidences에서 재계산했다.", "abstract"))
+        "RNA 작업 3건 모두에서 AF3는 제출 순서(protein, RNA, ZN)와 달리 <b>체인을 재배치</b>해 A = 단백질, B = ZN, C = RNA가 되었다. 모든 지표는 mmCIF 좌표·full-data JSON·summary confidences에서 재계산했다. "
+        "cob378edit 12-nt RNA는 난제 페이지 배치(편집 A 378 + 3-nt 간격)를 따른 가설 RNA이며, 576 aa 판독 일치로 검증되지 않았다.", "abstract"))
     st.append(P(
         f"<b>결과.</b> (1) <b>촉매 배치 미재현 — Zn 자리가 RNA에 닿지 않는다.</b> ZN→RNA 최인접 중원자 거리는 "
         f"cob378edit <b>{R('cob378edit','zn_rna_min','{:.1f}')} Å</b>, cob378shuf <b>{R('cob378shuf','zn_rna_min','{:.1f}')} Å</b>(apo는 RNA 없음)이다: 촉매 Zn 자리가 제안된 표적 염기에서 멀리 떨어져 있어, "
         f"모델은 아데노신이 deaminase 활성부위에 놓인 모습을 보여주지 않는다. unedA의 짧은 거리({R('cob382uneda','zn_rna_min','{:.1f}')} Å)는 deaminase 모듈의 예측 신뢰도가 낮을 때 "
-        f"(pLDDT {R('cob382uneda','plddt_deam_module','{:.1f}')}; ZN {R('cob382uneda','plddt_zn','{:.1f}')})만 나타나는 폴딩 풀림 착시(unfolding illusion)이며 촉매적 결합이 아니다. "
+        f"(pLDDT {R('cob382uneda','plddt_deam_module','{:.1f}')}; ZN {R('cob382uneda','plddt_zn','{:.1f}')})만 나타나는 저신뢰 deaminase 착시(low-confidence-deaminase artefact)이며 촉매적 결합이 아니다. "
         f"(2) <b>apo 대비 예측 신뢰도(pLDDT) 분기.</b> C-말단 deaminase 모듈(450–576, all-atom 평균 pLDDT)은 cob378edit <b>{R('cob378edit','plddt_deam_module','{:.1f}')}</b>, "
         f"cob378shuf <b>{R('cob378shuf','plddt_deam_module','{:.1f}')}</b>(둘 다 A4/U7/C1 RNA)인데, apo_ZN은 {R('apo','plddt_deam_module','{:.1f}')}이고 "
         f"cob382unedA(A5/U7, C=0 RNA)는 <b>{R('cob382uneda','plddt_deam_module','{:.1f}')}</b>로 예측 신뢰도가 낮다 — apo 대비 <b>+{DV['deam_module_plddt']['cob378edit']:.1f} / +{DV['deam_module_plddt']['cob378shuf']:.1f} vs {DV['deam_module_plddt']['cob382uneda']:.1f}</b> pLDDT. "
@@ -510,15 +511,16 @@ def build_story():
         f"<b>A–RNA ipTM은 분리되지 않으며</b>(0.74에서 겹침; 23/25 교차쌍) <b>deaminase 모듈·ZN pLDDT는 오히려 셔플이 더 높다</b>({R('cob378shuf','plddt_deam_module','{:.1f}')} vs {R('cob378edit','plddt_deam_module','{:.1f}')}). "
         f"(4) <b><code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증이 아니다:</b> 20/20 모델이 <code>has_clash = 0.0</code>(AF3 공식 정의상 한 체인 원자 50% 초과 또는 체인 쌍 100개 원자 초과가 충돌할 때만 상승)인데도 "
         f"15/15 RNA 모델에 2.0 Å 미만 단백질–RNA 중원자 쌍이 있다(11/15 &lt;1.5 Å; 151쌍 &lt;2.0 Å, 40쌍 &lt;1.5 Å; "
-        f"최소 0.52 Å — edit m0 I49 CD1–U2 C4). 조건별 쌍 합: edit 42, shuffle 38, unedA 71; 다발 잔기 W120(59쌍), I49(14), H267(8), M300(8), R521(7) — 전역 충돌 임계치 이하의 국소 중첩.", "abstract"))
+        f"최소 0.52 Å — edit m0 I49 CD1–U2 C4). 조건별 쌍 합: edit 42, shuffle 38, unedA 71; 다발 잔기 W120(59쌍), I49(14), H267(8), M300(8), R521(7) — 전역 충돌 임계치 이하의 국소 중첩. "
+        f"(5) <b>정정(v1.2.0) — 판독틀 철회.</b> 종전의 «576 aa 단백질의 동일 간격 1-mismatch(4/5) 표적» 주장은 <b>철회</b>한다: 4/5 일치 <code>AUCUUUAU</code>는 610 aa 형제의 판독틀(GEMP01010681)이며, 576 aa AF3 입력에 적용하면 RNA 창이 2 nt 밀려 동일 간격 <code>CUUUAU</code>(2/5)다. 끝점 −3은 <code>UUUAUU</code>(1/5), 간격 5는 <code>AUCUUU</code>(4/5). cob 378은 원문에서 이미 <i>H. perezi</i> 융합 1위·<i>Hematodinium</i> sp. 상동체 2위 후보였다. 970 후보 선택 편향 귀무분석은 단순 mismatch 기반 표적 선정이 통계적 특이성이 없음을 보인다(11간격 탐색 98.48%; 관측 3 vs 기대 3.58, ≥3일 확률 73.71%) — 원문 커스텀 순위 검정을 반증하지는 않는다.", "abstract"))
     st.append(P(
         "<b>결론.</b> AF3는 12-nt RNA를 GEMP01013975의 PPR 배열 면에 놓지만(A–RNA ipTM 0.66–0.80, PAE 최소 3.0–5.3 Å), "
         "<b>촉매 Zn 자리는 RNA에 닿지 않는다</b>(cob378edit ZN→RNA 45.6–49.1 Å; shuffle 32.2–39.7 Å): <b>촉매 배치 미재현</b>이며, unedA의 짧은 거리(5.8–13.6 Å)는 "
-        "저신뢰 deaminase 모듈의 폴딩 풀림 착시다. apo 대비 pLDDT 분기는 관찰된 RNA 조건과 연관된다 — "
+        "저신뢰 deaminase 착시(low-confidence-deaminase artefact)다. apo 대비 pLDDT 분기는 관찰된 RNA 조건과 연관된다 — "
         "<b>A4/U7/C1 RNA 두 조건(edit +14.4, shuffle +15.8)은 C-말단 deaminase 모듈과 Zn의 예측 신뢰도 상승</b>, "
         "<b>A5/U7·C=0 비편집-A RNA는 예측 신뢰도 하락(−21.4)</b> — 그러나 조건 간 염기 조성·순서/문맥·seed가 동시에 다르므로 이는 관찰된 RNA 조건 연관 변화이며 사이토신 특이 효과가 아니고, C=0 조건은 단일 RNA 종뿐이다. "
         "데이터는 염기 특이적 인식을 보이지 않는다: edit와 shuffle은 A–RNA ipTM 범위가 같고(0.74–0.80 vs 0.73–0.74), shuffle의 deaminase 모듈 pLDDT가 edit보다 높으며, cob378edit에서도 Zn은 RNA에서 "
-        "45.6–49.1 Å 떨어져 있다. cob 378 RNA는 <b>1-mismatch 가설 표적</b>(판독 가능 5위치 중 4일치)이며, 원문의 커스텀 점수화(3/17·7/15·5/16 일치)는 "
+        "45.6–49.1 Å 떨어져 있다. cob 378 RNA는 가설 RNA이며, 576 aa 동일 간격 1-mismatch(4/5) 주장은 <b>철회</b>됐다(4/5는 610 aa 형제 판독틀; 576 aa 동일 간격 2/5; §3.8 표 10a). 원문의 커스텀 점수화(3/17·7/15·5/16 일치)는 "
         "공개 페이지만으로 재현되지 않는다. 정확한 주장은 <b>«in silico에서 A4/U7/C1 12-nt RNA 조건이 Zn 자리가 온전한 PPR–deaminase 모듈의 높은 예측 신뢰도와 상관된다; "
         "그러나 Zn 자리는 RNA에서 45.6–49.1 Å 떨어져 있고, 이 모델은 염기 특이적 RNA 인식·활성부위 배치·촉매를 입증하지 않는다»</b>까지다. 습식 실험 없음.", "abstract"))
     st.append(Spacer(1, 2))
@@ -531,28 +533,31 @@ def build_story():
         ["항목", "값"],
         ["제목", "Claude Conjecture #142 독립 컴퓨테이션 감사 — Hematodinium PPR–deaminase 융합 GEMP01013975: 편집-A · 조성 동일 셔플 · 비편집-A 12-nt RNA vs apo_ZN, AF3 4조건 20모델(template-free)"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} (GitHub main 반영; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj142-ppr-deaminase-audit/</code>"],
-        ["상태 · DOI", "v1.1.0 GitHub main 반영(2026-12-28 KST; <b>Release v1.0.0·기존 DOI 무변경, v1.1.0 Release·Zenodo 없음</b>). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500478475) · Zenodo record 25708579(Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [10])"],
+        ["버전 · 자원 유형", f"{VERSION} (로컬 개정 — 미배포; GitHub main v1.1.0; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj142-ppr-deaminase-audit/</code>"],
+        ["상태 · DOI", "v1.2.0 로컬 개정(2026-12-28 23:20 KST; 미배포 — GitHub main은 v1.1.0 유지; <b>Release v1.0.0·기존 DOI 무변경, v1.2.0 Release·Zenodo 없음</b>). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500478475) · Zenodo record 25708579(Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [10])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
         ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷 + AF3 4작업 출력 저장(2026-12-28)"],
         ["난제", "Claude Conjecture <b>#142</b> · 버전 1 (2026-12-17T16:20:24Z) · <b>conjecture (Open)</b> · section gene-editors · <code>content_sha256 97dfaa3d…0989a</code> · 관련 174, 93, 84, 148"],
-        ["대표 단백질", "<code>GEMP01013975|+2</code> (GEMP01 TSA; EukProt v3 EP00397, Hematodinium sp. SG-2012), 576 aa · PF13041 6반복(state-7 앵커 52/88/123/159/196/232) · PF14424 534–569 (12.3 bits) · Zn 모티프 HAE524…CISC549–552"],
+        ["대표 단백질", "<code>GEMP01013975|+2</code> (GEMP01 TSA; EukProt v3 EP00397, Hematodinium sp. SG-2012), 576 aa · PF13041 6반복(state-7 앵커 52/88/123/159/196/232) · PF14424 534–569 (12.3 bits) · Zn 모티프 HAE524…CISC549–552 · 선정 규칙: family 12의 stop 없는 576 aa 판(원문 cob 378 관련 610 aa 형제 GEMP01010681 포함); 최단 stop-free 융합은 아님(548 aa GEMP01026414|+2가 더 짧음)"],
         ["AF3 입력", "제출 4작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code>): cob378edit(<b>142001</b>), cob378shuf(<b>142002</b>), cob382unedA(<b>142003</b>), apo_ZN(<b>142004</b>) — 각 5모델 = <b>20모델</b>"],
         ["템플릿", "<b>4개 출력 폴더 모두 <code>templates/</code> 없음; 20/20 mmCIF에서 <code>_ma_template</code> 행 0</b>"],
         ["체인 귀속 (모델별 검증)", "<b>A = 단백질(576 aa) · B = ZN(1원자) · C = 12-nt RNA(RNA 3작업)</b> — RNA 작업 3건 모두 입력 순서(protein, RNA, ZN)와 달리 <b>체인 재배치</b>(A=단백질, B=ZN, C=RNA)"],
         ["라이선스", "문서·표·그림·스크립트·파생 데이터 CC BY 4.0 (<code>LICENSE</code>, <code>LICENSE-DATA</code>) · AF3 파생 지표는 AlphaFold Server Output Terms of Use(<code>terms_of_use.md</code>)"],
-        ["정직성 고지", "검색된 공개 인덱스에서 #142 선행 감사 0팀(우선권 주장 아님); 습식 실험 없음; cob 378 RNA는 1-mismatch 가설 표적; 단일 seed(5 확산 표본 = 실질 n=1/조건; 5/5·25/25는 탐색적 기술 분리); edit vs shuf A–RNA ipTM 미분리·deaminase/ZN pLDDT는 셔플 우세; <b>Zn→RNA 45.6–49.1 Å(edit) — 촉매 배치 미재현</b>; unedA 5.8–13.6 Å는 폴딩 풀림 착시(저신뢰 deaminase 모듈); edit/shuffle(A4/U7/C1) vs unedited(A5/U7, C=0)는 조성·순서/문맥·seed 동시 교란 + C=0 RNA 1종뿐 — 관찰된 RNA 조건 연관 변화(사이토신 특이 아님); <code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증 아님(15/15 RNA 모델 &lt;2.0 Å 국소 중첩); 원문 3/17·7/15·5/16 미재현"],
+        ["정직성 고지", "검색된 공개 인덱스에서 #142 선행 감사 0팀(우선권 주장 아님); 습식 실험 없음; <b>cob 378 RNA는 가설 RNA — 576 aa 동일 간격 1-mismatch(4/5) 주장은 v1.2.0에서 철회(576 aa 동일 간격 CUUUAU 2/5; 4/5는 610 aa 형제 판독틀); cob 378은 원문 기지 후보</b>; 단일 seed(5 확산 표본 = 실질 n=1/조건; 5/5·25/25는 탐색적 기술 분리); edit vs shuf A–RNA ipTM 미분리·deaminase/ZN pLDDT는 셔플 우세; <b>Zn→RNA 45.6–49.1 Å(edit) — 촉매 배치 미재현</b>; unedA 5.8–13.6 Å는 저신뢰 deaminase 착시(low-confidence-deaminase artefact); edit/shuffle(A4/U7/C1) vs unedited(A5/U7, C=0)는 조성·순서/문맥·seed 동시 교란 + C=0 RNA 1종뿐 — 관찰된 RNA 조건 연관 변화(사이토신 특이 아님); <code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증 아님(15/15 RNA 모델 &lt;2.0 Å 국소 중첩); 원문 3/17·7/15·5/16 미재현; 편집 부위 A→G 15 유지·cox1 C→U 4 후보·cob 523/588 제외 권고·cox3 670 보류; 970 후보 귀무분석(단순 mismatch 선정 특이성 없음 — 원문 커스텀 검정 반증 아님)"],
     ]
     st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.8, leading=9.0)))
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
-        ["<b>v1.1.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+        ["<b>v1.2.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>로컬 개정 — 미배포; GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음.</b> "
+         "독립 수리·통계 감사(2026-12-28 21:59 KST, 기준 commit cffb921b) 반영: (i) 판독틀 철회 — 576 aa 동일 간격 1-mismatch(4/5) 주장 철회(610 aa AUCUUUAU 4/5; 576 aa 동일 간격 CUUUAU 2/5; 끝점 −3 UUUAUU 1/5; 간격 5 AUCUUU 4/5); cob 378은 원문 기지 후보; (ii) 편집 부위 감사 — A→G 15 유지(cob 378 HE610756·HE610757), cox1 C→U 4 후보, cob 523·588 제외 권고, cox3 670 보류; (iii) 970 후보 선택 편향 귀무분석 추가; (iv) 코드 오기 교정 — deaminase 교차쌍 0/25→2/25, 잔기 접촉 빈도 반올림 3잔기·평균 비반올림 재계산, PF14424 44 domain 중 E≤1e-3 29/44, 대표 선정 문구, 그림·JSON 잔존 용어 정리, 06·07 수정; (v) 예정 대조 Edit_C3A·Uned_A3C 미실행 표기. AF3 20모델 수치는 반올림 파생 잔기 프로파일 외 무변경."],
+        ["<b>v1.1.0</b>", "2026-12-28<br/><b>업데이트: 2026-12-28 20:45 KST</b>",
          "<b>Major Revision — GitHub main 반영(Release v1.0.0·기존 DOI 무변경; v1.1.0 Release·Zenodo 없음).</b> "
          "용어 교정(pLDDT 차이 → 예측 신뢰도 상승/하락; RNA 조건 차이 → 관찰된 RNA 조건 연관 변화 + 교란 주의(조성·순서/문맥·seed; C=0 RNA 1종뿐)), "
          "<code>has_clash = 0.0</code>을 전역 충돌 임계치 이하 국소 중첩으로 재정의, 단일 seed(5 확산 표본 = 실질 n=1/조건) 한계 최상단 명시, "
          "촉매 Zn→RNA 거리 45.6–49.1 Å를 최우선 기전 반증 포인트로 격상(촉매 배치 미재현). v1.0.0 과학 수치 무변경; 국문 PDF 재빌드(전 페이지 스탬프 갱신)."],
-        ["<b>v1.0.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+        ["<b>v1.0.0</b>", "2026-12-28<br/><b>업데이트: 2026-12-28 16:15 KST</b>",
          "초기 빌드 — GitHub 공개·Release v1.0.0(id 500478475)·Zenodo record 25708579(Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). "
          "Phase 1 재검증 스냅샷(융합 family 13개; GEMP01013975|+2 576 aa, PF13041 6반복, PF14424 12.3 bits, HAE524…CISC549; GenBank 확인 A→G 15 + C→U 7; 선행 감사 0팀). "
          "<b>AF3 4조건 × 5모델 = 20모델</b>(cob378edit 142001; cob378shuf 142002; cob382unedA 142003; apo_ZN 142004) — 전부 <code>useStructureTemplate: false</code>, "
@@ -581,7 +586,7 @@ def build_story():
         "EukProt v3 EP00397은 GEMP01 TSA(222,656 전사체, 246.5 Mb)이고, 6-frame PF14424 스캔 후 PF13041/PF01535/PF12854/PF13812 스캔으로 "
         "PF13041 ≥4 반복 + PF14424 ≥10 bits + H-x-E…C-x-x-C를 가진 <b>융합 family 13개</b>를 회수했다. AF3에 쓴 대표는 <b>GEMP01013975|+2</b>(576 aa, 내부 stop 0)로, "
         "PF13041 6반복(state-7 앵커 52/88/123/159/196/232), <b>PF14424 domain 12.3 bits</b>(534–569), 징크 모티프 <b>HAE524…CISC549</b>, "
-        "보수적 7쌍 코드 판독 <code>5′-AUCU?C-3′</code>을 가진다. GenBank DNA/mRNA 쌍 HE610721–HE610773은 <b>A→G 15부위·C→U 7부위</b>(cob 378, cox1 592, cox1 1048 포함)를 독립 확인했고, "
+        "보수적 7쌍 코드 판독 <code>5′-AUCU?C-3′</code>을 가진다(선정 규칙: family 12의 stop 없는 576 aa 판 — 원문 cob 378 관련 610 aa 형제 GEMP01010681 포함; 최단 stop-free 융합은 아님, 548 aa GEMP01026414|+2가 더 짧음). GenBank DNA/mRNA 쌍 HE610721–HE610773은 <b>A→G 15부위</b>(cob 378은 HE610756·HE610757 이중 확인; cox1 592·1048 포함)와 <b>cox1 C→U 4부위 후보</b>(cob 523·588 제외 권고, cox3 670 보류; §3.8 표 10b)를 독립 확인했고, "
         "AFDB 템플릿 순환성 점검은 A0A813FCG5에 비-deaminase 템플릿(5A79, 1ZU1)만 있으며 toxin-type deaminase A0A1Q4R5D6와의 TM-align <b>0.816 / 0.551</b>을 재현했다. "
         "<b>원문의 커스텀 순위 통계(3/17·7/15·5/16)는 점수화 프로그램과 귀무모델이 비공개여서 재현하지 못했다.</b> "
         "이 논문은 그 구조적 부분의 2단계 계산 검정이다: AF3 4작업 × 5모델 = <b>20모델</b>(전부 template-free; 조건당 seed 1개 = 실질 n=1/조건)을 돌리고, 모든 수치를 패키지 스크립트로 출력 mmCIF·full-data·summary에서 재계산했다. "
@@ -611,9 +616,10 @@ def build_story():
     st.append(P(
         "<b>서열.</b> 단백질(576 aa, GEMP01013975|+2; ORF 서열 SHA-256 <code>ba4321834674…1069e</code>): "
         "<font name='NotoSansKR' size='5.6'>" + D["protein"]["sequence"] + "</font><br/>"
-        "RNA(각 12 nt): cob378edit <code>AUCUUUAUUAUA</code>(cob 367–378; cob 378은 HE610757로 확인된 편집-A), cob378shuf <code>UUUUAUUAUCAA</code>(조성 A4/U7/C1 동일), "
-        "cob382unedA <code>UUAUUAUAUUAA</code>(cob 371–382, A382 비편집, A5/U7). 편집 표적 8-mer(cob 367–374 <code>ATCTTTAT</code>)는 보수적 코드 판독 <code>AUCU?C??</code>와 "
-        "판독 가능 5위치 중 4일치(1 mismatch, 372 C↔U) — 이 RNA는 <b>1-mismatch 가설 표적</b>이며 확정 표적이 아니다.", "body"))
+        "RNA(각 12 nt): cob378edit <code>AUCUUUAUUAUA</code>(cob 367–378; cob 378은 HE610756·HE610757 모두 DNA A 확인), cob378shuf <code>UUUUAUUAUCAA</code>(조성 A4/U7/C1 동일), "
+        "cob382unedA <code>UUAUUAUAUUAA</code>(cob 371–382, A382 비편집, A5/U7). <b>판독틀 교정(v1.2.0):</b> 편집 표적 8-mer(cob 367–374 <code>ATCTTTAT</code>)가 보수적 코드 판독 <code>AUCU?C??</code>와 "
+        "4/5 일치(1 mismatch, 372 C↔U)한다는 설명은 <b>610 aa 형제</b> 판독열 기준이었다. 이를 576 aa AF3 입력 단백질에 적용하면 RNA 창이 2 nt 밀려 576 aa 동일 간격 판독열 <code>AUCU?C</code>와는 <code>CUUUAU</code>(2/5)만 일치한다(끝점 −3 <code>UUUAUU</code> 1/5; 간격 5 <code>AUCUUU</code> 4/5; §3.8 표 10a). "
+        "따라서 이 RNA는 <b>가설 RNA</b>이며 576 aa 판독 일치로 검증되지 않았다.", "body"))
     st.append(P(
         "<b>템플릿-프리 검증.</b> 제출 작업 요청 4/4에서 <code>useStructureTemplate: false</code>; 출력 폴더 4개 모두 <code>templates/</code> 없음; "
         "20모델 mmCIF 전부에서 문자열 <code>_ma_template</code>이 <b>0회</b>(스크립트로 행별 확인).", "body"))
@@ -650,17 +656,20 @@ def build_story():
         ["난제 #142", "버전 1 · 2026-12-17T16:20:24Z · status conjecture (Open) · <code>content_sha256 97dfaa3d…0989a</code> · section gene-editors · 관련 174, 93, 84, 148"],
         ["선행 독립 감사", "0팀 (2026-12-28 14:26 KST; Zenodo, DataCite, GitHub repo/issues, Europe PMC, Crossref; OpenAlex HTTP 429) — 범위 한정, 우선권 주장 아님"],
         ["원 전사체", "EukProt v3 EP00397 = GEMP01 TSA: 222,656 전사체, 246,463,055 nt; ≥600 nt 121,534개 → 6-frame 423,143,794 aa"],
-        ["PF14424 스캔", "44 domain (E ≤ 1e-3), gathering threshold 29.6 bits 초과 9, domain score ≥17 bits 28"],
+        ["PF14424 스캔", "44 domain(저장 evalue 기준 <b>E ≤ 1e-3 29/44</b>, 최대 E 0.020); domain score 29.6 bits 초과 9, domain score ≥17 bits 28"],
         ["융합 family", "<b>13개</b> (PF13041 ≥4반복 + PF14424 ≥10 bits + H-x-E…C-x-x-C); 모티프 필터 전 28 군집(90% 동일성); PF14424 점수 상위 4개(42.0/41.6/40.6/40.5 bits)는 PPR 배열이 없어 deaminase-only"],
-        ["대표 융합", "<b>GEMP01013975|+2</b>: 576 aa, 내부 stop 0; PF13041 6반복(state-7 앵커 52/88/123/159/196/232); PF14424 <b>12.3 bits</b>(534–569); Zn 모티프 <b>HAE524…CISC549</b>; 보수적 코드 판독 <code>5′-AUCU?C-3′</code>"],
-        ["형제", "GEMP01010681|+2 610 aa(258 내부 stop)와 576/610 동일 — stop 없는 576 aa 판을 대표로 사용"],
-        ["미토콘드리아 편집 (GenBank DNA, 정렬 score ≥500)", "<b>A→G 15부위</b> — cox1 574, 592, 754, 805, 1048, 1227, 1303; cob 283, 301, 378, 442, 565, 715, 832, 957. <b>C→U 7부위</b> — cox1 476, 720, 1229, 1304; cob 523, 588; cox3 670 (<code>data/phase1/mt_edits_genbank.json</code>에서 재계산)"],
-        ["편집 표적 앵커", "cox1 592, cox1 1048, cob 378은 A→G 확인; cox1 427은 mRNA G이나 이 창을 덮는 GenBank DNA 조각이 없음(원문은 SRA reads 기반)"],
+        ["대표 융합", "<b>GEMP01013975|+2</b>: 576 aa, 내부 stop 0; PF13041 6반복(state-7 앵커 52/88/123/159/196/232); PF14424 <b>12.3 bits</b>(534–569); Zn 모티프 <b>HAE524…CISC549</b>; 보수적 코드 판독 <code>5′-AUCU?C-3′</code>. 선정 규칙: family 12의 stop 없는 576 aa 판(원문 cob 378 관련 610 aa 형제 GEMP01010681 포함); 최단 stop-free 융합은 아님(548 aa GEMP01026414|+2가 더 짧음)"],
+        ["형제", "GEMP01010681|+2 610 aa(258 내부 stop)와 576/610 동일 — stop 없는 576 aa 판을 대표로 사용. 4/5 <code>AUCU?C??</code> 판독열은 이 610 aa 형제의 판독틀(§3.8)"],
+        ["미토콘드리아 편집 (GenBank DNA, 정렬 score ≥500)", "<b>A→G 15부위 유지</b> — cox1 574, 592, 754, 805, 1048, 1227, 1303; cob 283, 301, 378, 442, 565, 715, 832, 957. <b>C→U: cox1 4부위 후보 유지</b> — cox1 476, 720, 1229, 1304; <b>cob 523·588 제외 권고</b>(289 nt 갭 정렬; HE610757은 두 위치 무갭 31/31 일치); <b>cox3 670 보류</b> (§3.8 표 10b; <code>data/phase1/mt_edits_genbank.json</code>)"],
+        ["편집 표적 앵커", "cox1 592, cox1 1048, cob 378은 A→G 확인(cob 378은 HE610756·HE610757 두 단편에서 DNA A 독립 확인); cox1 427은 mRNA G이나 이 창을 덮는 GenBank DNA 조각이 없음(원문은 SRA reads 기반)"],
         ["템플릿 순환성", "AFDB A0A813FCG5 62–262 평균 pLDDT <b>73.73</b>(원문 74), 템플릿은 5A79(BMSV cryo-EM)·1ZU1(Xenopus ZFa)뿐 → deaminase 템플릿 아님; A0A1Q4R5D6 131 aa pLDDT 90.62(원문 91), 템플릿은 APOBEC3G 구조; TM-align <b>0.816 / 0.551</b>, 125 정렬(원문 0.81/0.55, 124)"],
         ["미재현", "원문 일치 통계 <b>3/17·7/15·5/16</b>(커스텀 점수화·귀무분포 비공개); 8부위 RNA/DNA read 비율(57% vs 0.3%)은 SRA reads 미조회(범위 밖); unfused PPR family 45–65는 군집 미수행"],
     ]
     st.append(table_block(5, "Phase 1 핵심 사실(출처: <code>docs/phase1-audit-2026-12-28.md</code>, <code>data/phase1/</code> 스냅샷)",
                           make_table(t_p1, [90, 413], font_size=6.6, leading=8.8)))
+    st.append(P(
+        "<b>대표 선정 규칙(v1.2.0 교정).</b> GEMP01013975|+2는 family 12의 stop 없는 576 aa 판이다(같은 family에 원문 cob 378 관련 610 aa 형제 GEMP01010681|+2 포함; 576/610 동일, 610 판에는 258 내부 stop). "
+        "원문이 cob 378을 지목했고 576 aa가 토큰 여유(RNA+ZN 포함 589; 610 aa 판은 623)가 있어 골랐다. <b>내부 stop 없는 가장 짧은 융합은 아니다</b> — GEMP01026414|+2(548 aa, PF13041 5반복, PF14424 17.3 bits)가 더 짧다.", "body"))
 
     st.extend(h2("3.2 템플릿-프리 검증과 체인 매핑"))
     st.append(P(
@@ -703,7 +712,7 @@ def build_story():
         f"사이토신 특이 효과와 분리할 수 없으므로 <b>관찰된 RNA 조건 연관 변화(observed RNA-condition-associated change)</b>로만 읽는다.", "body"))
     st.append(P(
         "<b>분기에 대한 정직한 독해.</b> 이 분기는 12-nt RNA의 C 존재(E·S: C=1, U: C=0)와 상관되지만 edit와 shuffle은 C=1을 <b>공유</b>하고, 이 지표에서 셔플이 더 약하지 않다 — "
-        "셔플의 deaminase 모듈 pLDDT(80.3–81.8)와 ZN pLDDT(85.8–88.3)는 edit(78.6–80.4; 84.4–86.2)보다 <b>오히려 높다</b>(교차쌍 0/25, 2/25가 edit 우세). "
+        "셔플의 deaminase 모듈 pLDDT(80.3–81.8)와 ZN pLDDT(85.8–88.3)는 edit(78.6–80.4; 84.4–86.2)보다 <b>오히려 높다</b>(교차쌍 2/25, 2/25가 edit 우세). "
         "조건당 한 seed(5 의사반복 모델 = 실질 n=1/조건)로는 C=1 vs C=0 대비가 <b>가설</b>(관찰된 RNA 조건 연관 예측 신뢰도 변화)일 뿐 염기 특이적 효과와 분리되지 않으며, "
         "추가 seed나 습식 실험 없이는 seed 간 변동과 구분할 수 없다.", "body"))
     st.append(figure_block(1, "fig1_domain_and_ppr_scores.png",
@@ -760,8 +769,8 @@ def build_story():
         "deaminase 모듈의 예측 신뢰도 하락과 함께.", "body"))
     st.append(P(
         "<b>촉매 배치 미재현 — Zn 자리는 RNA에 닿지 않는다.</b> 접힌 edit·shuffle 모델에서 ZN 이온은 최근접 RNA 원자에서 <b>45.6–49.1 Å</b>(E), <b>32.2–39.7 Å</b>(S) 떨어져 있다 — "
-        "RNA는 PPR 배열에 있고 deaminase 모듈은 그와 떨어진 C-말단 모듈이다. 짧아 보이는 unedA 거리(<b>5.8–13.6 Å</b>)는 <b>폴딩 풀림 착시(unfolding illusion)</b>다: "
-        "unedA의 deaminase 모듈은 pLDDT 41.6–45.3, ZN pLDDT 49.9–52.2로 예측 신뢰도가 낮아 Zn이 풀린 사슬 안에서 RNA 쪽으로 끌려온 것이지 RNA에 결합한 것이 아니다"
+        "RNA는 PPR 배열에 있고 deaminase 모듈은 그와 떨어진 C-말단 모듈이다. 짧아 보이는 unedA 거리(<b>5.8–13.6 Å</b>)는 <b>저신뢰 deaminase 착시(low-confidence-deaminase artefact)</b>다: "
+        "unedA의 deaminase 모듈은 pLDDT 41.6–45.3, ZN pLDDT 49.9–52.2로 예측 신뢰도가 낮아 Zn이 저신뢰 사슬 안에서 RNA 가까이 놓인 것이지 RNA에 결합한 것이 아니다"
         "(그림 3D: 짧은 ZN→RNA 거리는 deaminase 모듈 pLDDT가 ~43인 곳에서만 나타난다).", "body"))
 
     st.extend(h2("3.6 <code>has_clash = 0.0</code> vs 2.0 Å 미만 중원자 겹침 — 전역 충돌 임계치 이하 국소 중첩 (그림 3B·C)"))
@@ -785,7 +794,7 @@ def build_story():
         "따라서 작은 국소 중첩은 표시하지 않으며 0.0이 겹침 없음 보증이 아니다; 아래 <2.0 Å 쌍은 <b>전역 충돌 임계치 이하의 국소 중첩(local overlaps below the global clash thresholds)</b>이다.<br/>"
         "• 따라서 <code>has_clash</code> 플래그는 이 국소 겹침을 표시하지 않는다; 정적 AF3 인터페이스를 «겹침 없음»으로 문자 그대로 읽지 않도록 명시한다.", "body"))
     st.append(figure_block(3, "fig3_zn_distance_and_clash_audit.png",
-                           "AF3 #142 — (A) ZN→12-nt RNA 최인접 거리(edit 45.6–49.1 Å; shuf 32.2–39.7 Å; unedA 5.8–13.6 Å — 폴딩 풀림 착시 경고), "
+                           "AF3 #142 — (A) ZN→12-nt RNA 최인접 거리(edit 45.6–49.1 Å; shuf 32.2–39.7 Å; unedA 5.8–13.6 Å — 저신뢰 deaminase 경고), "
                            "(B) has_clash = 0.0(20/20, 전역 임계치 플래그) vs 재계산 최소 단백질–RNA 거리(점선 2.0 Å·1.5 Å; RNA 15/15 &lt;2.0 Å, 11/15 &lt;1.5 Å), "
                            "(C) 모델별 2.0 Å 미만 중원자 쌍 수(합 151쌍; 40쌍 &lt;1.5 Å; 다발 잔기 W120 59쌍), "
                            "(D) deaminase 모듈 pLDDT vs ZN→RNA 거리 산점도 — 짧은 ZN–RNA 거리는 저신뢰 deaminase(pLDDT ~43)에서만 나타난다. 출처: results/verified_numbers.json.", width=CONTENT_W))
@@ -810,6 +819,53 @@ def build_story():
     st.append(table_block(10, "두 조건 비교(5 vs 5모델; 완전 분리 = 범위 비겹침; 분리 시에만 정확 순열확률 단측 1/252 = 0.00397, 양측 2/252 = 0.00794)",
                           make_table(t10, [60, 108, 76, 76, 62, 121], font_size=6.0, leading=8.0)))
 
+    st.extend(h2("3.8 v1.2.0 독립 감사 교정 — 판독틀 철회 · 편집 부위 감사 · 선택 편향 귀무분석"))
+    st.append(P(
+        "2026-12-28 21:59 KST 독립 수리·통계 감사(감사 기준 commit <code>cffb921b</code>)를 반영한 교정이다(기계판독: <code>results/independent_audit_v1_2_0.json</code>). "
+        "판독틀 표·편집 부위 기록·PF14424 evalue·접촉 빈도 반올림은 패키지 자료에서 로컬 재검증했고, 970 후보 귀무분석 표는 독립 감사 인용이며 이 패키지에서 재계산하지 않았다.", "body"))
+    st.append(P(
+        "<b>3.8.1 판독틀 철회 — 576 aa 단백질의 «동일 간격 1-mismatch(4/5)» 주장 철회.</b> 보수적 8열 판독열 <code>AUCU?C??</code>는 <b>610 aa 형제</b> GEMP01010681|+2(family 12, state-37)에서 읽은 것이고, "
+        "이를 576 aa AF3 입력 단백질에 적용하면 RNA 창이 <b>2 nt 밀린다</b>. 576 aa 판독열은 <code>AUCU?C</code>(6열)다. cob378edit 12-mer <code>AUCUUUAUUAUA</code>의 검증된 판독 표는 아래와 같다.", "body"))
+    t10a = [
+        ["판독 조건", "RNA 창", "위치", "일치", "적용"],
+        ["610 aa · 기존 간격", "<code>AUCUUUAU</code>", "1–8", "<b>4/5</b>", "610 aa 형제 GEMP01010681 전용 — 576 aa AF3 입력 아님"],
+        ["576 aa · 기존 간격", "<code>CUUUAU</code>", "3–8", "<b>2/5</b>", "576 aa 동일 간격 판독 — 1-mismatch 아님"],
+        ["576 aa · 끝점 −3", "<code>UUUAUU</code>", "4–9", "1/5", "창 끝점 대안"],
+        ["576 aa · 간격 5", "<code>AUCUUU</code>", "1–6", "4/5", "간격 5가 필요(RNA 제작에 쓴 3-nt 간격 아님)"],
+    ]
+    st.append(table_block("10a", "판독틀 검증 (cob378edit 12-mer <code>AUCUUUAUUAUA</code>, 위치 1–12; 판독열 610 aa <code>AUCU?C??</code> · 576 aa <code>AUCU?C</code>)",
+                          make_table(t10a, [100, 72, 42, 34, 255], font_size=6.2, leading=8.4)))
+    st.append(P(
+        "따라서 576 aa 단백질이 동일 간격에서 1-mismatch(4/5) 표적을 가진다는 진술은 <b>철회</b>한다. 12-nt RNA는 난제 페이지 배치(편집 A 378, 3-nt 간격)를 따른 가설 RNA다. "
+        "또한 <b>cob 378은 원문 난제에서 이미 기지의 후보</b>였다 — <i>H. perezi</i> 융합에서 1위, <i>Hematodinium</i> sp. 상동체에서 2위(난제 페이지 ev-map) — 따라서 이 감사의 독립 신규 예측이 아니다.", "body"))
+    st.append(P(
+        "<b>3.8.2 편집 부위 감사 갱신.</b> GenBank mRNA 3종과 DNA 단편 26개의 독립 재정렬(정렬 점수 156개 모두 저장 <code>data/phase1/mt_edits_genbank.json</code>과 일치) 결과:", "body"))
+    t10b = [
+        ["후보", "v1.1.0", "v1.2.0 판정", "근거"],
+        ["A→G", "15부위", "<b>전부 유지</b>", "독립 재정렬; cob 378은 HE610756(dna_pos 280)·HE610757(dna_pos 261) 두 단편에서 DNA A 확인"],
+        ["cox1 C→U", "4부위 (476, 720, 1229, 1304)", "<b>4부위 후보 유지</b>", "Jackson et al. 2012는 C→U 총 4개로 집계하지만 전체 좌표가 미공개라 동일성 단정 불가"],
+        ["cob 523, 588", "종전 C→U 7부위에 포함", "<b>제외 권고</b>", "HE610744·HE610763 정렬의 289 nt 갭 산물; HE610757은 두 위치 무갭으로 cDNA와 31/31 일치"],
+        ["cox3 670", "종전 C→U 7부위에 포함", "<b>판정 보류</b>", "HE610746 짧은 단일 정렬(score 591)"],
+    ]
+    st.append(table_block("10b", "편집 부위 감사 갱신(GenBank DNA vs mRNA; 정렬 score ≥500)",
+                          make_table(t10b, [62, 88, 78, 275], font_size=6.2, leading=8.4)))
+    st.append(P(
+        "<b>3.8.3 선택 편향·위양성 귀무분석(970 후보; 독립 감사 인용, 로컬 재계산 아님).</b> 미토콘드리아 전사체 970 후보 위치, 유전자별 편집 부위 수를 보존한 정확확률:", "body"))
+    t10c = [
+        ["귀무모형", "우연 일치 확률"],
+        ["균등 단일 창", "1.56%"],
+        ["조성·말단 A 고정", "3.18%"],
+        ["실제 문맥·15부위 탐색", "34.09%"],
+        ["코돈 위상 추가 보존", "37.75%"],
+        ["국소 문맥 추가 보존", "25.00%"],
+        ["11개 간격 탐색", "98.48% (관측 3 vs 기대 3.58; ≥3일 확률 73.71%)"],
+        ["반복 기호 순열·15부위·11간격", "99.64%"],
+    ]
+    st.append(table_block("10c", "단순 mismatch 기반 표적 선정의 우연 일치 확률(970 후보; 독립 감사 인용)",
+                          make_table(t10c, [330, 173], font_size=6.4, leading=8.6)))
+    st.append(P(
+        "<b>프레이밍:</b> 단순 mismatch 기반 표적 선정은 통계적 특이성이 부족함을 보여준다. 이는 원문 난제의 커스텀 순위 검정을 반증한 결과까지는 아니다.", "body"))
+
     # ================= Ⅳ. 논의 =================
     st.extend(h1("Ⅳ", "논의 — AF3가 지지하는 것과 지지하지 않는 것"))
     st.append(P(
@@ -820,14 +876,14 @@ def build_story():
         "이는 관찰된 RNA 조건 연관 변화이며, E·S(A4/U7/C1)와 U(A5/U7, C=0)는 조성·순서/문맥·seed가 동시에 다르고 C=0 조건은 단일 RNA 종뿐이라 사이토신 특이 효과가 아니다.", "body"))
     st.append(P(
         "<b>2. 지지되지 않는 것 — 염기 특이적 인식.</b> 편집 표적 RNA와 조성 동일 셔플은 염기 조성이 같고 A–RNA ipTM 범위도 같다(0.74–0.80 vs 0.73–0.74; 교차쌍 23/25, 범위 겹침). "
-        "cob378edit은 PAE 최소·중앙값, RNA pLDDT, PPR pLDDT에서 shuffle보다 높은 계면 예측 신뢰도를 보이고(각각 완전 범위 분리, 탐색적 기술; p = 1/252 — 독립 검증 아님), <b>deaminase 모듈·ZN pLDDT에서는 더 낮고</b>(교차쌍 0/25, 2/25), "
-        "접촉 수(321 vs 351쌍 &lt;4 Å)에서 다르지 않다. 즉 edit를 선호하는 계면 지표들은 계면 기하의 소폭 개선을 설명할 뿐 특이적 인식 신호가 아니다 — "
-        "편집 RNA가 1-mismatch 표적(판독 가능 코드 위치 4/5)이라는 점은 정확히 이런 미미한 선호를 예상하게 한다. "
-        "비편집-A RNA(C=0)는 접촉 면적이 가장 크지만(488쌍) 폴딩이 풀린 deaminase 모듈이 RNA 위에 비특이적으로 감긴 기하이므로 더 강한 결합으로 읽으면 안 된다.", "body"))
+        "cob378edit은 PAE 최소·중앙값, RNA pLDDT, PPR pLDDT에서 shuffle보다 높은 계면 예측 신뢰도를 보이고(각각 완전 범위 분리, 탐색적 기술; p = 1/252 — 독립 검증 아님), <b>deaminase 모듈·ZN pLDDT에서는 더 낮고</b>(교차쌍 2/25, 2/25), "
+        "접촉 수(321 vs 351쌍 &lt;4 Å)에서 다르지 않다. 즉 edit를 선호하는 계면 지표들은 계면 기하의 소폭 개선을 설명할 뿐 특이적 인식 신호가 아니다. "
+        "576 aa 단백질의 1-mismatch(4/5) 판독 일치 주장은 철회했으며(§3.8 표 10a), 4/5는 610 aa 형제 판독틀의 값이다. "
+        "비편집-A RNA(C=0)는 접촉 면적이 가장 크지만(488쌍) 저신뢰 deaminase 모듈이 RNA 위에 비특이적으로 감긴 기하이므로 더 강한 결합으로 읽으면 안 된다.", "body"))
     st.append(P(
         "<b>3. 자기반증 ① — 촉매 배치 미재현 (Zn 자리가 RNA에 닿지 않음).</b> 가장 잘 뒷받침되는 조건(cob378edit)에서도 ZN 이온은 최근접 RNA 원자에서 <b>45.6–49.1 Å</b>(shuffle 32.2–39.7 Å; apo는 RNA 없음) 떨어져 있다. "
         "따라서 촉매 Zn 자리는 RNA에 접촉하지 않으며, 이 모델은 아데노신이 deaminase 활성부위에 놓인 모습을 보여주지 않는다 — 촉매 배치가 재현되지 않는다. unedA의 짧은 ZN→RNA 거리(5.8–13.6 Å)는 "
-        "예측 신뢰도가 낮은 deaminase 모듈(pLDDT 41.6–45.3)이 RNA 위로 끌려온 폴딩 풀림 착시이지 촉매의 증거가 아니다. 이 20모델에서 «활성부위 도달»을 주장하면 거짓이다.", "body"))
+        "예측 신뢰도가 낮은 deaminase 모듈(pLDDT 41.6–45.3)이 RNA 가까이 놓인 저신뢰 deaminase 착시이지 촉매의 증거가 아니다. 이 20모델에서 «활성부위 도달»을 주장하면 거짓이다.", "body"))
     st.append(P(
         "<b>4. 자기반증 ② — 예측 신뢰도 분기 vs 단일 seed 변동성과 교란.</b> ±14~16 vs −21 분기는 조건당 한 seed(각 5 확산 표본 = 실질 n=1/조건)에 기초한다. "
         "E/S(A4/U7/C1)와 U(A5/U7, C=0)는 염기 조성·순서/문맥·seed(142001/142002 vs 142003)가 동시에 다르고 C=0 조건은 단일 RNA 종뿐이므로, 이 분기는 C 특이 효과가 아니라 <b>관찰된 RNA 조건 연관 변화</b>다. "
@@ -840,15 +896,36 @@ def build_story():
         "<b>6. 자기반증 ④ — Phase 1 재현 한계: 원문 통계 미재현.</b> 난제 페이지는 <b>3/17, 7/15, 5/16</b> 융합 일치(기대 0.56, 1.0–1.5, 0.37)와 8부위 RNA/DNA read 비율(57% vs 0.3%)을 보고하지만, "
         "반복 탐색 프로그램·점수 함수·귀무분포가 공개되지 않아 페이지만으로는 재현할 수 없고, 8부위 SRA read 세기는 여기서 다시 조회하지 않았다. "
         "Phase 1이 재현한 것은 서열 수준 근거다: 융합 family 13개, GEMP01013975|+2(576 aa, PF13041 6반복, PF14424 12.3 bits, HAE524…CISC549), "
-        "cob 378·cox1 592·cox1 1048을 포함한 GenBank 확인 A→G 15 + C→U 7부위.", "body"))
+        "cob 378·cox1 592·cox1 1048을 포함한 GenBank 확인 A→G 15부위 + cox1 C→U 4부위 후보(§3.8 표 10b).", "body"))
     st.append(P(
-        "<b>7. 자기반증 ⑤ — cob 378 RNA는 1-mismatch 가설 표적.</b> 12-nt 편집 RNA는 cob 367–378과 편집 A 378, 3-nt 간격(식물 4-nt 규칙 −1)으로, 난제 페이지 배치를 따른 가설 표적이다. "
-        "상류 8염기는 보수적 코드 판독 <code>AUCU?C??</code>와 판독 가능 5위치 중 4일치(372 C↔U mismatch)다. 따라서 AF3 결과는 <b>가설 표적의 양립성 검정</b>이지 "
-        "PPR 코드의 독립 확증이 아니다. 12-nt RNA는 다중 반복 PPR 코드(6반복, ~6염기) 평가에 짧고, 모델은 3-nt 간격 규칙을 해상하지 못한다.", "body"))
+        "<b>7. 판독틀 철회 — cob 378 RNA가 무엇이고 무엇이 아닌가.</b> 12-nt 편집 RNA는 cob 367–378과 편집 A 378, 3-nt 간격(식물 4-nt 규칙 −1)으로, 난제 페이지 배치를 따른 가설 RNA다. "
+        "종전의 «상류 염기가 보수적 코드 판독 <code>AUCU?C??</code>와 4/5 일치(1 mismatch, 372 C↔U)»라는 진술은 <b>576 aa 단백질에 대해서는 철회</b>한다: 이 판독열은 610 aa 형제 GEMP01010681의 것이고, 610 aa 판독틀을 576 aa에 적용하면 RNA 창이 2 nt 밀린다(표 10a: 576 aa 동일 간격 <code>CUUUAU</code> 2/5; 끝점 −3 <code>UUUAUU</code> 1/5; 간격 5 <code>AUCUUU</code> 4/5). "
+        "cob 378은 원문에서 이미 <i>H. perezi</i> 융합 1위·<i>Hematodinium</i> sp. 상동체 2위 후보였으므로 독립 신규 예측이 아니다. 따라서 AF3 결과는 <b>가설 RNA의 양립성 검정</b>이지 PPR 코드의 독립 확증이 아니다. "
+        "12-nt RNA는 다중 반복 PPR 코드(6반복, ~6염기) 평가에 짧고, 모델은 3-nt 간격 규칙을 해상하지 못한다.", "body"))
     st.append(P(
-        "<b>8. 주장을 진전시킬 것.</b> (i) 조건별 추가 seed AF3 작업(C=1 vs C=0 분기 검정); (ii) 판독된 반복 배열에서 얻은 0-mismatch 표적; "
+        "<b>7b. 선택 편향·위양성 귀무분석 — 단순 mismatch 기반 선정은 특이성이 없다.</b> 970 후보 미토콘드리아 전사체 귀무분석(독립 감사 인용; 표 10c)에서 우연 일치 확률은 균등 단일 창 1.56%에서 시작해 "
+        "실제 문맥·15부위 탐색 34.09%, 코돈 위상 보존 37.75%, 국소 문맥 보존 25.00%, 11간격 탐색 98.48%(관측 3 vs 기대 3.58; ≥3일 확률 73.71%), 반복 기호 순열·15부위·11간격 99.64%까지 올라간다. "
+        "따라서 단순 mismatch 기반 표적 선정은 통계적 특이성이 부족하다. 이는 원문 난제의 커스텀 순위 검정(3/17·7/15·5/16)을 반증하지는 않는다 — 그 점수화 코드와 귀무모형이 비공개여서 여전히 재현되지 않는다.", "body"))
+    st.append(P(
+        "<b>8. 주장을 진전시킬 것.</b> (i) 조건별 추가 seed AF3 작업(C=1 vs C=0 분기 검정) — 역방향 염기-3 대조 <code>Edit_C3A</code>·<code>Uned_A3C</code>는 준비만 되고 <b>미실행</b>(§4.9 표 10d); "
+        "(ii) 576 aa 판독틀로 디코딩한 반복 배열에서 얻은 0-mismatch 표적; "
         "(iii) 소재 전체 길이·생리적 간격 RNA 기질(배열 발자국 이상)과 반복 변이 대조; (iv) <b>습식 RNA 결합(EMSA)·Zn 의존 deaminase 활성·편집 검정</b> — AF3는 ΔG도 촉매도 주지 않는다; "
         "(v) 저자의 반복 탐색·점수화 코드 공개(3/17·7/15·5/16 재계산).", "body"))
+
+    st.extend(h2("4.9 예정 후속 대조 (대기 — 아직 미실행)"))
+    st.append(P(
+        "독립 감사(2026-12-28 21:59 KST)가 설계한 후속 AlphaFold Server 작업 2건이다. <b>아직 실행하지 않았고</b> 이 20모델 패키지에 포함되지 않는다. 입력 JSON은 패키지 밖 <code>research/conjecture-142/inputs/</code>에만 있다. "
+        "두 대조는 같은 3번 염기(양옆 U)를 두 배경 사이에서 상호 치환하고 나머지 11염기는 유지하며, 각 배경의 짝 seed를 유지한다.", "body"))
+    t10d = [
+        ["대조", "배경 RNA", "치환", "결과 RNA", "조성", "seed", "준비된 입력 JSON(미제출)"],
+        ["<b>Edit_C3A</b>", "cob378edit <code>AUCUUUAUUAUA</code>", "C3→A", "<code>AUAUUUAUUAUA</code>", "A5/U7/C0", "142001", "<code>research/conjecture-142/inputs/af3_142_G13975_Edit_C3A_ZN.json</code>"],
+        ["<b>Uned_A3C</b>", "cob382unedA <code>UUAUUAUAUUAA</code>", "A3→C", "<code>UUCUUAUAUUAA</code>", "A4/U7/C1", "142003", "<code>research/conjecture-142/inputs/af3_142_G13975_Uned_A3C_ZN.json</code>"],
+    ]
+    st.append(table_block("10d", "예정 후속 대조 — <b>대기, 아직 미실행</b>(2026-12-28 기준)",
+                          make_table(t10d, [46, 102, 28, 92, 42, 30, 163], font_size=5.9, leading=7.9)))
+    st.append(P(
+        "<b>사전 지정 해석(실행 후):</b> Edit_C3A 하락·Uned_A3C 상승 → 두 배경에서 공통된 치환 효과 지지; 둘 다 변화 없음 → 기존 서열 문맥·seed 영향 지지; 한쪽만 변화 → 문맥×seed 상호작용 가능성. "
+        "C 증가와 A 감소가 여전히 결합되어 있어 C 자체의 독립 인과효과까지는 확정할 수 없다.", "body"))
 
     # ================= Ⅴ. 한계 =================
     st.extend(h1("Ⅴ", "한계와 정직한 범위"))
@@ -856,15 +933,16 @@ def build_story():
         "1. <b>습식 실험·화학 없음.</b> AF3 점수(ipTM/pTM/PAE/pLDDT)는 신뢰도 추정이지 친화도가 아니다; 결합·Zn 의존 탈아미노화·RNA 편집 검정은 하지 않았다.<br/>"
         "2. <b>조건당 한 seed</b>(142001–142004)이며 5모델은 한 seed의 확산 표본 5개(실질 n=1/조건)인 의사반복으로 독립 생물학적 반복이 아니다. 5 vs 5 범위 분리의 정확 순열확률 1/252(단측)은 교환가능성 가정에서만 성립하며, 5/5·25/25는 탐색적 기술 분리다.<br/>"
         "3. <b>4조건만 시험</b>했다(12-nt RNA 3종 + apo_ZN). 반복 변이 대조, 다른 융합 family(예: GEMP01029709, PF14424 34.9 bits), 더 긴 RNA 기질, 다중 seed는 이 20모델 패키지에 없다.<br/>"
-        "4. <b>cob 378 RNA는 1-mismatch 가설 표적</b>(판독 가능 코드 위치 4/5); 12-nt RNA로는 3-nt 간격 규칙과 6반복 판독을 구조적으로 해상할 수 없다.<br/>"
+        "4. <b>cob 378 RNA는 가설 RNA이며, 576 aa 동일 간격 1-mismatch(4/5) 주장은 철회</b>(§3.8 표 10a: 576 aa 동일 간격 <code>CUUUAU</code> 2/5; 4/5는 610 aa 형제 판독틀); 12-nt RNA로는 3-nt 간격 규칙과 6반복 판독을 구조적으로 해상할 수 없다.<br/>"
         "5. <b>원문 일치 통계(3/17·7/15·5/16)와 8부위 SRA read 수는 재현하지 못했다</b> — 커스텀 프로그램 비공개, SRA reads는 범위 밖.<br/>"
         "6. <b>예측 신뢰도 분기는 가설이다.</b> E/S(A4/U7/C1)와 U(A5/U7, C=0)는 조성·순서/문맥·seed가 동시에 다르고 C=0 조건은 단일 RNA 종뿐이므로 관찰된 RNA 조건 연관 변화로만 읽는다; 단일 seed 변동을 배제할 수 없다.<br/>"
-        "7. <b>촉매 배치 미재현:</b> ZN→RNA 45.6–49.1 Å(edit), 32.2–39.7 Å(shuffle); unedA 5.8–13.6 Å는 폴딩 풀림 착시(deaminase pLDDT 41.6–45.3).<br/>"
+        "7. <b>촉매 배치 미재현:</b> ZN→RNA 45.6–49.1 Å(edit), 32.2–39.7 Å(shuffle); unedA 5.8–13.6 Å는 저신뢰 deaminase 착시(deaminase pLDDT 41.6–45.3).<br/>"
         "8. <b><code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증이 아니다:</b> RNA 15/15 모델에 &lt;2.0 Å 단백질–RNA 국소 중첩 쌍(151쌍; 최소 0.52 Å).<br/>"
         "9. <b>AF3 체인 재배치</b>(B = ZN, C = RNA)는 출력 mmCIF와 토큰 수로 적발했고 모든 수치가 검증된 역할 지도를 사용한다. 템플릿은 사용되지 않았다(<code>_ma_template</code> 0행; <code>templates/</code> 없음).<br/>"
         "10. <b>우선권 주장 아님.</b> «선행 감사 0팀»은 2026-12-28에 검색한 공개 인덱스(Zenodo, DataCite, GitHub repo/issues, Europe PMC, Crossref; OpenAlex HTTP 429)에 한정된다.<br/>"
         "11. <b>로컬 AF3 원시 출력은 재배포하지 않는다</b>(AlphaFold Server Output Terms of Use); 파생 수치는 모두 <code>results/verified_numbers.json</code>에 있다(좌표·PAE 행렬·MSA 없음). "
-        "이 패키지는 <b>v1.1.0 GitHub main 반영</b>(2026-12-28 KST; 공개 기록 v1.0.0 Release·Zenodo record 25708579 — Version DOI 10.5281/zenodo.25708579·Concept DOI 10.5281/zenodo.25708578 무변경; v1.1.0 Release·Zenodo 예치 없음).", "body"))
+        "이 패키지는 <b>v1.2.0 로컬 개정</b>(미배포; GitHub main은 v1.1.0 유지; 공개 기록 v1.0.0 Release·Zenodo record 25708579 — Version DOI 10.5281/zenodo.25708579·Concept DOI 10.5281/zenodo.25708578 무변경; v1.2.0 Release·Zenodo 예치 없음).<br/>"
+        "12. <b>v1.2.0 교정:</b> 판독틀 철회(§3.8 표 10a), 편집 부위 감사(표 10b), 970 후보 선택 편향 귀무분석(표 10c, 인용), 잔기 접촉 빈도 반올림 교정; 예정 대조 Edit_C3A·Uned_A3C는 미실행(§4.9 표 10d).", "body"))
 
     # ================= Ⅵ. 데이터 =================
     st.extend(h1("Ⅵ", "데이터·코드 가용성"))
@@ -872,6 +950,7 @@ def build_story():
         "• <b>단일 파생 수치 파일:</b> <code>results/verified_numbers.json</code> — 모델별 20행, 조건별 범위·평균, 6개 쌍별 비교, apo 대비 Δ 분기, ZN 기하, "
         "<code>has_clash</code> vs 겹침 분석, 잔기 프로파일, 체인 검증·재배치 기록, 입력 검사, Phase 1 스냅샷(<code>data/phase1/</code>).<br/>"
         "• <b>CSV 표:</b> <code>results/af3_20model_table.csv</code>, <code>results/per_residue_plddt_min_dist.csv</code>.<br/>"
+        "• <b>v1.2.0 교정 기록:</b> <code>results/independent_audit_v1_2_0.json</code> — 판독틀 표, 편집 부위 감사, 970 후보 귀무분석(인용), 예정 대조(미실행).<br/>"
         "• <b>스크립트:</b> <code>scripts/01_analyze_af3_20models.py</code>(재계산; <code>--af3-root</code>로 원시 AF3 출력 경로 지정), "
         "<code>scripts/02_make_fig1_domain_ppr.py</code>, <code>scripts/03_make_fig2_rna_interface.py</code>, <code>scripts/04_make_fig3_zn_clash.py</code>(그림 1–3, 300 dpi PNG+PDF), "
         "<code>scripts/05_build_ko_pdf.py</code>(국문 PDF), <code>scripts/06_verify_package.py</code>(패키지 검증), <code>scripts/07_write_manuscript_md.py</code>(영문 원고).<br/>"
@@ -933,14 +1012,17 @@ def build_story():
     t_verdict = [
         ["#", "주장", "이 패키지의 시험", "결과", "판정"],
         ["B1", "GEMP01이 PPR–deaminase 융합(PF13041 ≥4 + PF14424 + H-x-E…C-x-x-C)을 인코딩", "Phase 1 HMM 스캔[9]", "융합 family 13개; 대표 GEMP01013975|+2 576 aa, 6반복, PF14424 12.3 bits, HAE524…CISC549", "<b>지지</b>(Phase 1)"],
-        ["B2", "<i>Hematodinium</i> 미토콘드리아 mRNA가 지목 부위에서 A→G 편집", "Phase 1 GenBank DNA/mRNA 정렬", "A→G 15 + C→U 7 확인; cob 378·cox1 592·cox1 1048 확인; cox1 427은 GenBank DNA 커버 없음", "<b>지지</b>(A→G 15; cox1 427 미확인)"],
+        ["B2", "<i>Hematodinium</i> 미토콘드리아 mRNA가 지목 부위에서 A→G 편집", "Phase 1 GenBank DNA/mRNA 정렬", "A→G 15 유지(cob 378은 HE610756·HE610757 이중 확인; cox1 592·1048); cox1 C→U 4 후보; cob 523·588 제외 권고(289 nt 갭); cox3 670 보류; cox1 427은 GenBank DNA 커버 없음", "<b>지지</b>(A→G 15; cox1 C→U 4 후보; cox1 427 미확인)"],
         ["B3", "원문 융합 일치 통계 3/17·7/15·5/16", "—", "커스텀 프로그램 비공개; 페이지만으로 재현 불가", "<b>미재현</b>"],
         ["B4", "12-nt RNA가 PPR 배열 면에 결합", "AF3 E/S/U, 15모델", "A–RNA ipTM 0.74–0.80 / 0.73–0.74 / 0.66–0.75; PAE 최소 3.0–3.8 / 4.3–4.6 / 3.3–5.3 Å; 접촉 잔기 37–54", "<b>지지</b>(계면 신뢰도; 특이성 아님)"],
         ["B5", "편집-A RNA가 조성 동일 셔플보다 높은 계면 예측 신뢰도를 보임", "AF3 E vs S, 5+5모델", "PAE 최소·중앙값, RNA pLDDT, PPR pLDDT: edit 25/25, 완전 범위 분리(p = 1/252; 탐색적); <b>A–RNA ipTM 미분리</b>(0.74–0.80 vs 0.73–0.74); deaminase/ZN pLDDT는 셔플 우세", "<b>부분 — 기저 특이성 아님</b>"],
         ["B6", "관찰된 RNA 조건 연관 변화: A4/U7/C1 RNA는 deaminase 모듈 예측 신뢰도 상승, A5/U7·C=0 비편집-A는 하락", "AF3 E/S/U vs apo, 20모델", "deaminase 모듈 78.6–80.4 / 80.3–81.8 vs apo 64.7–65.6 vs unedA 41.6–45.3 (+14.4/+15.8/−21.4); ZN pLDDT 같은 분기; 조성·순서/문맥·seed 교란 + C=0 RNA 1종뿐", "<b>관찰된 조건 연관 변화</b>(단일 seed; 인과 아님)"],
-        ["B7", "Zn 자리가 RNA에 닿아 촉매를 함의", "ZN→RNA 거리", "edit 45.6–49.1 Å, shuffle 32.2–39.7 Å; unedA 5.8–13.6 Å는 폴딩 풀림 착시(deam pLDDT 41.6–45.3)", "<b>미지지 — 촉매 배치 미재현</b>"],
+        ["B7", "Zn 자리가 RNA에 닿아 촉매를 함의", "ZN→RNA 거리", "edit 45.6–49.1 Å, shuffle 32.2–39.7 Å; unedA 5.8–13.6 Å는 저신뢰 deaminase 착시(deam pLDDT 41.6–45.3)", "<b>미지지 — 촉매 배치 미재현</b>"],
         ["B8", "AF3 모델은 겹침 없음(<code>has_clash = 0.0</code>)", "20모델 중원자 거리 재계산", "RNA 15/15 &lt;2.0 Å; 11/15 &lt;1.5 Å; 151쌍; 최소 0.52 Å", "<b>전역 임계치 이하 국소 중첩 (플래그 한계)</b>"],
-        ["B9", "생체 내 PPR 코드 방향 A→G 편집", "—", "습식 데이터 없음; 12-nt RNA는 1-mismatch 가설 표적", "<b>미결</b>"],
+        ["B9", "생체 내 PPR 코드 방향 A→G 편집", "—", "습식 데이터 없음; 12-nt RNA는 가설 RNA(576 aa 1-mismatch 주장 철회)", "<b>미결</b>"],
+        ["B10", "576 aa 단백질이 동일 간격 1-mismatch(4/5) cob 378 표적을 가짐", "576 aa 판독열 <code>AUCU?C</code>로 12-nt RNA 재판독", "610 aa AUCUUUAU 4/5; 576 aa 동일 간격 CUUUAU 2/5; 끝점 −3 UUUAUU 1/5; 간격 5 AUCUUU 4/5; cob 378은 원문 기지 후보", "<b>철회(v1.2.0)</b>"],
+        ["B11", "단순 mismatch 기반 표적 선정이 통계적 특이성을 가짐", "970 후보 귀무분석(표 10c, 인용)", "균등 1.56% → 문맥·15부위 34.09% → 11간격 98.48%(관측 3 vs 기대 3.58; ≥3 73.71%) → 반복 순열 99.64%", "<b>미지지 — 원문 커스텀 순위 검정 반증은 아님</b>"],
+        ["B12", "cob 378이 이 감사의 독립 신규 예측", "원문 난제 페이지(ev-map)", "<i>H. perezi</i> 융합 1위·<i>Hematodinium</i> sp. 상동체 2위", "<b>독립 아님(기지 후보)</b>"],
     ]
     st.extend(table_split(12, "주장별 판정표 — 지지/미지지/미결을 분리",
                           make_table(t_verdict, [18, 108, 66, 196, 91], font_size=6.0, leading=8.1)))
@@ -956,13 +1038,15 @@ def build_story():
         "• <b>ZN 기하</b> — ZN 이온(chain B)에서 H524·E526·C549·C552(배위), H546(비배위), 최근접 단백질 원자, 최근접 RNA 원자(ZN→RNA)까지 거리.<br/>"
         "• <b>완전 분리 / 탐색적 기술 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252. 조건당 seed 1개(5 확산 표본 = 실질 n=1/조건)이므로 5/5·25/25는 독립 검증이 아닌 탐색적 기술 분리(exploratory descriptive separation)다.<br/>"
         "• <b>has_clash</b> — AF3 전역 대규모 충돌 플래그(한 체인 원자 50% 초과 또는 체인 쌍 100개 초과 원자 충돌 시에만 상승); 0.0이 충돌 없음 보증은 아니다.<br/>"
-        "• <b>폴딩 풀림 착시(unfolding illusion)</b> — deaminase 모듈의 예측 신뢰도가 낮아(pLDDT 낮음) RNA 위로 끌려오면서 생기는 짧은 ZN→RNA 거리; 활성부위 결합이 아님.<br/>"
+        "• <b>저신뢰 deaminase 착시(low-confidence-deaminase artefact)</b> — deaminase 모듈의 예측 신뢰도가 낮아(pLDDT 낮음) RNA 가까이 놓이면서 생기는 짧은 ZN→RNA 거리; 활성부위 결합이 아님(v1.2.0 용어 정리).<br/>"
+        "• <b>판독틀 철회(v1.2.0)</b> — 4/5(1-mismatch) 판독 일치는 610 aa 형제 판독틀에만 해당; 576 aa 단백질 동일 간격 창은 <code>CUUUAU</code>(2/5).<br/>"
+        "• <b>970 후보 선택 편향 귀무분석</b> — 단순 mismatch 기반 표적 선정이 통계적 특이성이 없음을 보이는 정확확률 귀무분석(독립 감사 인용; 원문 커스텀 순위 검정 반증은 아님).<br/>"
         "• <b>[미재현]</b> — 이 패키지에서 재현하지 못한 값(원문 통계·비공개 데이터).", "body"))
 
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} (GitHub main 반영 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} (v1.2.0 로컬 개정 — 미배포; GitHub main v1.1.0 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
         "AF3 지표는 <code>scripts/01_analyze_af3_20models.py</code>가 <code>results/verified_numbers.json</code>으로 재계산.</i>", "note"))
     return st
 

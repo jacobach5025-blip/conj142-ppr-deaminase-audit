@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 16:00 KST
+# 업데이트: 2026-12-28 23:20 KST
 """06_verify_package.py — verify the #142 local preprint package.
 
 Checks (no network, read-only except an optional --out JSON report):
@@ -10,7 +10,7 @@ Checks (no network, read-only except an optional --out JSON report):
   * MANUSCRIPT_KO.pdf: pages, bytes, SHA-256, per-page update stamp, text margin check,
     glyph coverage per embedded font (0 missing), forbidden string / secret scan
   * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
-  * git (if repo present): one commit, clean working tree, tracked file count
+  * git (if repo present): clean working tree, tracked file count, any n_commits >= 1 (v1.2.0)
 
 Usage:
   python3 scripts/06_verify_package.py [--out /path/outside/repo.json]
@@ -30,16 +30,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-28 16:00 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-28 23:20 KST")
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points so that the literal strings never occur in this package
-FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world\u0027s first"]
+FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world\u0027s first", "\ubaa8\uc21c", "contra\u0064iction"]
+# residual mechanism wording that must not remain in the derived JSON / PDF (v1.2.0 terminology cleanup)
+RESIDUAL_TERMS = ["stabilis", "unfolded", "unfolding", "\ud3f4\ub529 \ud480\ub9bc"]
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
     "NOTICE.md", "terms_of_use.md", ".gitignore", "requirements.txt",
     "results/verified_numbers.json", "results/af3_20model_table.csv", "results/per_residue_plddt_min_dist.csv",
+    "results/independent_audit_v1_2_0.json",
+    "scripts/MANUSCRIPT_template_v1_2_0.md",
     "data/phase1/fusion_family_summary_13.json", "data/phase1/template_circularity.json",
     "data/phase1/af3_input_validation.json", "data/phase1/novelty_audit_2026-12-28.json",
     "data/phase1/mt_edits_genbank.json", "data/phase1/pf14424_hits.json",
@@ -61,7 +65,8 @@ TEXT_FILES = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENS
               "terms_of_use.md", "inputs/README_inputs.md", "scripts/README.md", "scripts/06_verify_package.py",
               "scripts/01_analyze_af3_20models.py", "scripts/05_build_ko_pdf.py", "scripts/07_write_manuscript_md.py",
               "scripts/02_make_fig1_domain_ppr.py", "scripts/03_make_fig2_rna_interface.py",
-              "scripts/04_make_fig3_zn_clash.py", "requirements.txt", ".gitignore"]
+              "scripts/04_make_fig3_zn_clash.py", "requirements.txt", ".gitignore",
+              "results/independent_audit_v1_2_0.json", "scripts/MANUSCRIPT_template_v1_2_0.md"]
 
 SECRET_PATTERNS = {
     "github_token": r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b",
@@ -137,7 +142,14 @@ def main():
                and rearr == ["cob378edit", "cob378shuf", "cob382uneda"]
                and len(D["input_checks"]) == 4 and inputs_ok
                and abs(dv["cob378edit"] - 14.42) < 0.05 and abs(dv["cob378shuf"] - 15.78) < 0.05
-               and abs(dv["cob382uneda"] + 21.39) < 0.05)
+               and abs(dv["cob382uneda"] + 21.39) < 0.05
+               and D.get("version") == "1.2.0" and "v1_2_0_corrections" in D
+               and not any(t in json.dumps(D["delta_vs_apo"]["direction"]).lower() for t in ("stabilis", "unfolded"))
+               and abs(D["residue_profiles"]["cob378shuf"]["contact_freq_lt4"][95] - 0.8) < 1e-9
+               and abs(D["residue_profiles"]["cob378shuf"]["contact_freq_lt4"][274] - 0.4) < 1e-9
+               and abs(D["residue_profiles"]["cob382uneda"]["contact_freq_lt2"][165] - 0.2) < 1e-9
+               and D["comparisons"]["edit_vs_shuf"]["plddt_deam_module"]["n_cross_pairs_a_gt_b"] == 2
+               and D["comparisons"]["edit_vs_shuf"]["plddt_zn"]["n_cross_pairs_a_gt_b"] == 2)
     report["checks"]["verified_numbers"] = {
         "n_models": n_models, "conditions": conds, "n_conditions": len(conds),
         "ma_template_rows_total": ma_rows, "n_template_dirs": n_tdirs, "all_useStructureTemplate_false": all_tf,
@@ -188,14 +200,16 @@ def main():
                             glyph_missing[key] = glyph_missing.get(key, 0) + 1
     pdf_text = "\n".join(full_text)
     forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
+    residual_hits = {s: pdf_text.lower().count(s) for s in RESIDUAL_TERMS}
     pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing
-              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text)
+              and all(v == 0 for v in forbidden_hits.values()) and all(v == 0 for v in residual_hits.values())
+              and "\x00" not in pdf_text)
     report["checks"]["pdf"] = {
         "path": os.path.relpath(pdf_path, PKG), "pages": pages, "bytes": os.path.getsize(pdf_path),
         "sha256": sha256(pdf_path), "update_stamp_pages": f"{stamp_pages}/{pages}",
         "stamp_string": STAMP,
         "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
-        "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
+        "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "residual_term_hits": residual_hits, "nul_chars": pdf_text.count("\x00"),
         "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok)}
     if not pdf_ok:
         report["ok"] = False
@@ -243,7 +257,7 @@ def main():
         git_report = {"repo": True, "n_commits": int(commits) if commits.isdigit() else commits, "HEAD": sha,
                       "status_clean": status == "", "tracked_files": len(tracked),
                       "branch": g("rev-parse", "--abbrev-ref", "HEAD")}
-        git_ok = git_report["status_clean"] and git_report["n_commits"] in (1, 2)
+        git_ok = git_report["status_clean"] and isinstance(git_report["n_commits"], int) and git_report["n_commits"] >= 1
     else:
         git_report = {"repo": False, "note": "no .git yet (commit after verification)"}
         git_ok = True
@@ -270,7 +284,7 @@ def main():
         print(f"  [{'ok' if v.get('ok') else 'FAIL'}] {k}")
     p = report["checks"]["pdf"]
     print(f"\nPDF: pages={p['pages']} bytes={p['bytes']} sha256={p['sha256']}")
-    print(f"     stamp {p['update_stamp_pages']} | margin violations {p['margin_out_of_bounds_blocks']} | glyph missing {len(p['glyph_missing'])} | forbidden {p['forbidden_hits']}")
+    print(f"     stamp {p['update_stamp_pages']} | margin violations {p['margin_out_of_bounds_blocks']} | glyph missing {len(p['glyph_missing'])} | forbidden {p['forbidden_hits']} | residual {p['residual_term_hits']}")
     j = report["checks"]["verified_numbers"]
     print(f"JSON: models={j['n_models']} conditions={j['n_conditions']} ma_template={j['ma_template_rows_total']} "
           f"template_dirs={j['n_template_dirs']} has_clash0={j['has_clash_zero_models']}/20 "

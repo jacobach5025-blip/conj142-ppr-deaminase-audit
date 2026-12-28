@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 16:00 KST
-"""04_make_fig3_zn_clash.py — Figure 3: ZN→RNA closest distance (with the unfolding illusion warning)
+# 업데이트: 2026-12-28 23:20 KST
+"""04_make_fig3_zn_clash.py — Figure 3: ZN→RNA closest distance (with the low-confidence-deaminase warning)
 and the has_clash = 0.0 vs recomputed heavy-atom overlap audit (15/15 RNA models; 20 models total).
 
 Reads results/verified_numbers.json; writes figures/fig3_zn_distance_and_clash_audit.{png,pdf}.
@@ -55,10 +55,10 @@ ax.set_xlim(-0.5, 2.55)
 ax.grid(axis="y", alpha=0.16)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-ax.annotate("ILLUSION WARNING — unedA's 5.8–13.6 Å is not active-site reach:\n"
-            "the deaminase module is unfolded (pLDDT 41.6–45.3; ZN 49.9–52.2),\n"
-            "so the Zn is dragged toward RNA. In the folded edit/shuf models\n"
-            "the Zn sits 45.6–49.1 / 32.2–39.7 Å from RNA.",
+ax.annotate("LOW-CONFIDENCE WARNING — unedA's 5.8–13.6 Å is not active-site reach:\n"
+            "the deaminase module has low prediction confidence (pLDDT 41.6–45.3;\n"
+            "ZN 49.9–52.2), so the Zn sits near the RNA. In the higher-confidence\n"
+            "edit/shuf models the Zn sits 45.6–49.1 / 32.2–39.7 Å from the RNA.",
             xy=(2.0, 8.5), xytext=(0.42, 15.5), fontsize=6.2, color="#7A2F1C",
             bbox=dict(boxstyle="round,pad=0.35", fc="#FBEFE8", ec="#B04A32", lw=0.7),
             arrowprops=dict(arrowstyle="->", color="#B04A32", lw=0.9))
@@ -121,7 +121,7 @@ ax.text(0.015, 0.955,
         "top clash residues: W120 (59), I49 (14), H267 (8), M300 (8), R521 (7)",
         transform=ax.transAxes, fontsize=5.9, va="top", color="#33465C")
 
-# ---------- D: deam pLDDT vs ZN->RNA distance (the illusion) ----------
+# ---------- D: deam pLDDT vs ZN->RNA distance (low-confidence deaminase) ----------
 ax = fig.add_subplot(gs[1, 1])
 for cond in ORDER_RNA:
     rr = rna_rows(cond)
@@ -130,7 +130,7 @@ for cond in ORDER_RNA:
     ax.scatter(x, y, s=56, color=COL[cond], edgecolors="white", linewidths=0.8, label=LAB[cond], zorder=4)
 ax.set_xlabel("closest ZN → RNA distance (Å)", fontsize=8.0)
 ax.set_ylabel("deaminase module pLDDT (450–576)", fontsize=8.0)
-ax.set_title("D  Short ZN–RNA distance comes only with a collapsed deaminase (illusion)", loc="left",
+ax.set_title("D  Short ZN–RNA distance occurs only with low-confidence deaminase", loc="left",
              fontweight="bold", fontsize=9.0)
 ax.set_xlim(0, 56)
 ax.set_ylim(35, 90)
@@ -142,13 +142,13 @@ ax.annotate("unedA: close Zn–RNA (5.8–13.6 Å)\nbut deaminase pLDDT 41.6–4
             xy=(10.0, 43.5), xytext=(20.0, 50.5), fontsize=6.3, color="#7A2F1C",
             bbox=dict(boxstyle="round,pad=0.3", fc="#FBEFE8", ec="#B04A32", lw=0.7),
             arrowprops=dict(arrowstyle="->", color="#B04A32", lw=0.9))
-ax.annotate("folded deaminase (pLDDT 78.6–81.8)\nZn stays 32–49 Å from RNA",
+ax.annotate("higher-confidence deaminase (pLDDT 78.6–81.8)\nZn stays 32–49 Å from RNA",
             xy=(44.0, 80.0), xytext=(20.5, 70.5), fontsize=6.3, color="#12364F",
             bbox=dict(boxstyle="round,pad=0.3", fc="#EEF4F9", ec="#1F5F8B", lw=0.7),
             arrowprops=dict(arrowstyle="->", color="#1F5F8B", lw=0.9))
 
-fig.suptitle("AF3 #142 — ZN→RNA distance (with unfolding-illusion warning) and the has_clash = 0.0 vs heavy-atom overlap audit "
-             "(15 RNA models; 20 models total, template-free)", fontsize=10.0, fontweight="bold", y=0.98)
+fig.suptitle("AF3 #142 — ZN→RNA distance (low-confidence warning) and has_clash = 0.0 vs heavy-atom overlap audit "
+             "(15 RNA models; 20 models total, template-free)", fontsize=9.6, fontweight="bold", y=0.98)
 fig.text(0.5, 0.018,
          "has_clash in summary_confidences is 0.0 for all 20 models (20/20), yet every RNA job model (15/15) has protein–RNA heavy-atom pairs < 2.0 Å "
          "(minimum 0.52 Å in edit m0: I49 CD1 – U2 C4). apo_ZN has no RNA and therefore no protein–RNA pairs.\n"

@@ -1,0 +1,85 @@
+{
+ "file": "results/independent_audit_v1_2_0.json",
+ "version": "1.2.0",
+ "update": "2026-12-28 23:20 KST",
+ "source": {
+  "independent_audit": "Independent mathematical/statistical audit of publish/conj142-ppr-deaminase-audit at commit cffb921b (reported 2026-12-28 21:59 KST; Korean audit report, 6 pp., and independent code — not redistributed in this package)",
+  "audited_commit": "cffb921b",
+  "audit_timestamp_kst": "2026-12-28 21:59 KST",
+  "local_reverification": "The reading-frame table, the editing-site records (data/phase1/mt_edits_genbank.json; HE610721-HE610773 GenBank records), the PF14424 domain e-values (data/phase1/pf14424_hits.json) and the residue contact-frequency rounding fixes (raw AF3 mmCIF coordinates) were re-verified locally when v1.2.0 was built. The 970-candidate selection-bias / false-positive null table is CITED from the independent audit; it was NOT recomputed in this package."
+ },
+ "reading_frame_retraction": {
+  "claim_retracted": "same-spacing 1-mismatch (4/5) hypothesis target of the 576-aa protein",
+  "reason": "The 8-column (state-37) PPR-code readout AUCU?C?? was decoded from the 610-aa sibling GEMP01010681|+2 (family 12) reading frame and then applied to the 576-aa AF3 input protein GEMP01013975|+2. Applying the 610-aa reading frame to the 576-aa protein shifted the RNA window by 2 nt.",
+  "readouts": {
+   "610_aa_sibling_GEMP01010681": "AUCU?C?? (8 columns; state-37; retained only with the 610-aa sibling)",
+   "576_aa_AF3_input_GEMP01013975": "AUCU?C (6 columns; state-37)"
+  },
+  "rna_12nt_cob378edit": "AUCUUUAUUAUA",
+  "table": [
+   {"reading": "610 aa · existing spacing", "rna_window": "AUCUUUAU", "positions_1based": "1-8", "matches": "4/5", "note": "applies to the 610-aa sibling GEMP01010681 only; NOT the 576-aa AF3 input"},
+   {"reading": "576 aa · existing spacing", "rna_window": "CUUUAU", "positions_1based": "3-8", "matches": "2/5", "note": "same-spacing readout of the 576-aa protein — NOT 1-mismatch"},
+   {"reading": "576 aa · end -3", "rna_window": "UUUAUU", "positions_1based": "4-9", "matches": "1/5", "note": "window-end alternative"},
+   {"reading": "576 aa · spacing 5", "rna_window": "AUCUUU", "positions_1based": "1-6", "matches": "4/5", "note": "requires a 5-nt spacing, not the 3-nt spacing used to build the 12-nt RNA"}
+  ],
+  "known_candidate_note": "cob 378 was already a known candidate in the original conjecture: it ranked first for an H. perezi fusion and second for its Hematodinium sp. ortholog (conjecture page, ev-map block). It is therefore NOT an independent novel prediction of this audit."
+ },
+ "editing_site_audit": {
+  "a_to_g": {
+   "verdict": "retained — all 15 sites",
+   "n_sites": 15,
+   "sites": ["cox1 574", "cox1 592", "cox1 754", "cox1 805", "cox1 1048", "cox1 1227", "cox1 1303", "cob 283", "cob 301", "cob 378", "cob 442", "cob 565", "cob 715", "cob 832", "cob 957"],
+   "cob378": "strengthened — independent DNA A confirmation in both HE610756 (dna_pos 280) and HE610757 (dna_pos 261) fragments"
+  },
+  "cox1_c_to_u": {
+   "verdict": "retained as candidate sites",
+   "n_sites": 4,
+   "sites": ["cox1 476", "cox1 720", "cox1 1229", "cox1 1304"],
+   "note": "Jackson et al. 2012 (Genome Biol. Evol. doi:10.1093/gbe/evr122) counts 4 C-to-U sites in total; the full coordinates are unpublished, so exact identity with these 4 positions cannot be asserted."
+  },
+  "cob523_588": {
+   "verdict": "recommended EXCLUDED",
+   "reason": "arises only from alignments with a 289-nt gap (HE610744 and HE610763); another DNA fragment (HE610757) covers both positions without gaps and matches the cDNA 31/31 at each position (checked locally in HE610757.1)"
+  },
+  "cox3_670": {
+   "verdict": "unresolved / deferred",
+   "reason": "single short alignment (HE610746, score 591); held as unresolved pending independent coverage"
+  }
+ },
+ "selection_bias_null_970": {
+  "design": "970 candidate mitochondrial transcriptome positions; exact probabilities preserving per-gene edit counts (independent audit, not recomputed locally)",
+  "table": [
+   {"null_model": "Uniform single window", "p_random_match_percent": 1.56},
+   {"null_model": "Composition + terminal A fixed", "p_random_match_percent": 3.18},
+   {"null_model": "Actual context + 15-site scan", "p_random_match_percent": 34.09},
+   {"null_model": "+ codon phase preserved", "p_random_match_percent": 37.75},
+   {"null_model": "+ local context preserved", "p_random_match_percent": 25.00},
+   {"null_model": "11-spacing scan", "p_random_match_percent": 98.48, "observed_hits": 3, "expected_hits": 3.58, "p_ge_3_percent": 73.71},
+   {"null_model": "Repeat symbol permutation + 15-site + 11-spacing", "p_random_match_percent": 99.64}
+  ],
+  "framing": "Shows that simple mismatch-based target selection lacks statistical specificity. It does NOT falsify the original conjecture's custom ranking test."
+ },
+ "planned_followup_controls_not_run": [
+  {
+   "label": "Edit_C3A",
+   "status": "PENDING — NOT YET RUN",
+   "background": "cob378edit",
+   "rna_sequence": "AUAUUUAUUAUA",
+   "substitution": "C3->A (from AUCUUUAUUAUA)",
+   "composition": "A5/U7/C0",
+   "seed": "142001",
+   "input_json": "research/conjecture-142/inputs/af3_142_G13975_Edit_C3A_ZN.json"
+  },
+  {
+   "label": "Uned_A3C",
+   "status": "PENDING — NOT YET RUN",
+   "background": "cob382unedA",
+   "rna_sequence": "UUCUUAUAUUAA",
+   "substitution": "A3->C (from UUAUUAUAUUAA)",
+   "composition": "A4/U7/C1",
+   "seed": "142003",
+   "input_json": "research/conjecture-142/inputs/af3_142_G13975_Uned_A3C_ZN.json"
+  }
+ ],
+ "planned_followup_design_note": "Reciprocal substitution of base 3 in the two backgrounds (both flanked by U); the other 11 bases are kept and each background keeps its paired seed (142001 edit background, 142003 unedited background). Outcome reading: both change in the same direction -> common substitution effect; neither changes -> context/seed effect; one-sided change -> context-by-seed interaction. C increase and A decrease remain coupled, so an independent causal effect of C alone is not separable."
+}
