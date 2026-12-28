@@ -1,0 +1,1012 @@
+{
+ "checked_at": "2026-12-28 14:26 KST",
+ "queries": {
+  "zenodo": {
+   "Claude Conjectures": {
+    "total": 43117,
+    "sample": [
+     {
+      "id": 25456726,
+      "doi": "10.5281/zenodo.25456726",
+      "title": "Independent Primary-Data Audit of 46 'Claude Conjectures'",
+      "pub": "2026-12-20",
+      "type": "software"
+     },
+     {
+      "id": 25514642,
+      "doi": "10.5281/zenodo.25514642",
+      "title": "Where the Proof Enters",
+      "pub": "2026-12-22",
+      "type": "publication"
+     },
+     {
+      "id": 24771175,
+      "doi": "10.5281/zenodo.24771175",
+      "title": "Bala's First Conjecture Holds for Every Prime in OEIS A003625: Bala's First Conjecture for OEIS A079727 and a Weighted Congruence Modulo p^3",
+      "pub": "2026-12-03",
+      "type": "publication"
+     },
+     {
+      "id": 24706681,
+      "doi": "10.5281/zenodo.24706681",
+      "title": "Prime counts in OEIS A196697: a sharper subsequence bound and simultaneous prime divisors",
+      "pub": "2026-12-01",
+      "type": "publication"
+     },
+     {
+      "id": 24769482,
+      "doi": "10.5281/zenodo.24769482",
+      "title": "Sun's A208425 Sum Congruence Holds for All Powers of Primes ≡ 1 Modulo 3: A coefficientwise prime-power lift for Sun's truncated sums (OEIS A208425)",
+      "pub": "2026-12-03",
+      "type": "publication"
+     },
+     {
+      "id": 22927593,
+      "doi": "10.5281/zenodo.22927593",
+      "title": "chatGPT verification Lean verification Claude pfs narrow EM 1998 conjectures",
+      "pub": "2026-09-24",
+      "type": "software"
+     },
+     {
+      "id": 25676755,
+      "doi": "10.5281/zenodo.25676755",
+      "title": "The Conditions of Independent Discovery: Artificial Intelligence and the Discovery Made Twice",
+      "pub": "2026-12-27",
+      "type": "publication"
+     },
+     {
+      "id": 24697593,
+      "doi": "10.5281/zenodo.24697593",
+      "title": "Covering divisors for almost all candidates 2^n2^k1 in OEIS A196697,  and a(n)=O\\!(n/( n)^{1/3) along a subsequence",
+      "pub": "2026-11-30",
+      "type": "publication"
+     },
+     {
+      "id": 24805832,
+      "doi": "10.5281/zenodo.24805832",
+      "title": "Sun's A234694(iv) Conjecture: Block Witness Density Implies a Twin-Prime Counting Lower Bound: Sun's Conjecture in OEIS A234694(iv): A Conditional Twin-Prime Bound from Sparse Blocks",
+      "pub": "2026-12-04",
+      "type": "publication"
+     },
+     {
+      "id": 24707161,
+      "doi": "10.5281/zenodo.24707161",
+      "title": "An aggregate lower bound for Sun's prime-index conjecture (OEIS A237578)",
+      "pub": "2026-12-01",
+      "type": "publication"
+     },
+     {
+      "id": 24700459,
+      "doi": "10.5281/zenodo.24700459",
+      "title": "Sharipov's Third Cuboid Conjecture: An Irreducibility Family Modulo \\(77\\)",
+      "pub": "2026-11-30",
+      "type": "publication"
+     },
+     {
+      "id": 24803576,
+      "doi": "10.5281/zenodo.24803576",
+      "title": "Sun's Conjecture Holds for Prime-Power Bases with Even m and n > 3: Sun's conjecture in OEIS A232616: the prime-power base case for even powers",
+      "pub": "2026-12-03",
+      "type": "publication"
+     }
+    ],
+    "error": null
+   },
+   "Hematodinium PPR deaminase": {
+    "total": 947,
+    "sample": [
+     {
+      "id": 10149095,
+      "doi": "10.5281/zenodo.10149095",
+      "title": "Prevalence of Hematodinium sp. infecting Norway lobsters (Nephrops norvegicus) from the Clyde Sea Area: Compiled data from 1988-2019",
+      "pub": "2024",
+      "type": "dataset"
+     },
+     {
+      "id": 11284845,
+      "doi": "10.5281/zenodo.11284845",
+      "title": "Investigation of Adenosine Deaminase Activity in Tuberculosis Pleural Effusion",
+      "pub": "2023-10-30",
+      "type": "publication"
+     },
+     {
+      "id": 8192831,
+      "doi": "10.5281/zenodo.8192831",
+      "title": "Revue du Réseau Interuniversitaire pour la Recherche et la Science",
+      "pub": "2023-07-28",
+      "type": "publication"
+     },
+     {
+      "id": 22237778,
+      "doi": "10.5281/zenodo.22237778",
+      "title": "La Revue du Réseau Interuniversitaire pour la Recherche et la Science (RIRS)",
+      "pub": "2026-09-01",
+      "type": "publication"
+     },
+     {
+      "id": 14938927,
+      "doi": "10.5281/zenodo.14938927",
+      "title": "La Revue du Réseau Interuniversitaire pour la Recherche et la Science (RIRS)",
+      "pub": "2025-02-27",
+      "type": "publication"
+     },
+     {
+      "id": 18819169,
+      "doi": "10.5281/zenodo.18819169",
+      "title": "La Revue du Réseau Interuniversitaire pour la Recherche et la Science (RIRS)",
+      "pub": "2026-02-28",
+      "type": "publication"
+     },
+     {
+      "id": 10700567,
+      "doi": "10.5281/zenodo.10700567",
+      "title": "Le Revue du Réseau Interuniversitaire pour la Recherche et la Science (RIRS)",
+      "pub": "2024-02-24",
+      "type": "publication"
+     },
+     {
+      "id": 19655357,
+      "doi": "10.5281/zenodo.19655357",
+      "title": "Revue du Réseau Interuniversitaire pour la Recherche et la Science",
+      "pub": "2023-02-22",
+      "type": "publication"
+     },
+     {
+      "id": 5010456,
+      "doi": "10.5061/dryad.17h1b",
+      "title": "Data from: ACC deaminase-producing rhizosphere bacteria modulate plant responses to flooding",
+      "pub": "2017-12-01",
+      "type": "dataset"
+     },
+     {
+      "id": 13155521,
+      "doi": "10.5281/zenodo.13155521",
+      "title": "Le Revue du Réseau Interuniversitaire pour la Recherche et la Science (RIRS)",
+      "pub": "2024-08-01",
+      "type": "publication"
+     },
+     {
+      "id": 6944401,
+      "doi": "10.5281/zenodo.6944401",
+      "title": "La Revue du Réseau Interuniversitaire pour la Recherche et la Science",
+      "pub": "2022-07-28",
+      "type": "publication"
+     },
+     {
+      "id": 3888349,
+      "doi": "10.3390/life10060077",
+      "title": "The Hypopiezotolerant Bacterium, Serratia liquefaciens, Failed to Grow in Mars Analog Soils under Simulated Martian Conditions at 7 hPa.",
+      "pub": "2020-05-26",
+      "type": "publication"
+     }
+    ],
+    "error": null
+   },
+   "Hematodinium RNA editing": {
+    "total": 36695,
+    "sample": [
+     {
+      "id": 7615493,
+      "doi": "10.5281/zenodo.7615493",
+      "title": "DeepEdit: single-molecule detection and phasing of A-to-I RNA editing events using Nanopore direct RNA sequencing",
+      "pub": "2023-02-07",
+      "type": "publication"
+     },
+     {
+      "id": 31145,
+      "doi": "10.5281/zenodo.31145",
+      "title": "Analysis of RNA editing in non-human primates",
+      "pub": "2015-09-18",
+      "type": "poster"
+     },
+     {
+      "id": 5791216,
+      "doi": "10.5061/dryad.g1jwstqp3",
+      "title": "Variation in frequency of plastid RNA editing within Adiantum (Pteridaceae) implies rapid evolution in fern plastomes",
+      "pub": "2021-12-18",
+      "type": "dataset"
+     },
+     {
+      "id": 14943885,
+      "doi": "10.5281/zenodo.14943885",
+      "title": "RE-Aging: A Functional Analysis Platform for Human RNA Editing Associated with Aging",
+      "pub": "2025-02-28",
+      "type": "dataset"
+     },
+     {
+      "id": 6303009,
+      "doi": "10.5281/zenodo.6303009",
+      "title": "Optimization of REDItools Package for investigating RNA Editing in Thousands of human deep sequencing Experiments",
+      "pub": "2017-08-25",
+      "type": "publication"
+     },
+     {
+      "id": 4563064,
+      "doi": "10.5281/zenodo.4563064",
+      "title": "kundajelab/PREUSS: PREUSS/1.0",
+      "pub": "2021-02-25",
+      "type": "software"
+     },
+     {
+      "id": 4936068,
+      "doi": "10.5061/dryad.nzs7h44ms",
+      "title": "The amount of RNA editing sites in liverwort organellar genes is correlated with GC content and nuclear PPR protein diversity",
+      "pub": "2019-11-19",
+      "type": "dataset"
+     },
+     {
+      "id": 4942763,
+      "doi": "10.5061/dryad.2hv7d",
+      "title": "Data from: The majority of transcripts in the squid nervous system are extensively recoded by A-to-I RNA editing",
+      "pub": "2015-01-13",
+      "type": "dataset"
+     },
+     {
+      "id": 8210145,
+      "doi": "10.5281/zenodo.8210145",
+      "title": "CRISPR-based engineering of RNA viruses",
+      "pub": "2023-08-02",
+      "type": "dataset"
+     },
+     {
+      "id": 14873200,
+      "doi": "10.5281/zenodo.14873200",
+      "title": "Leveraging GPT Continual Fine-Tuning for Improved RNA Editing Site Prediction",
+      "pub": "2025-02-14",
+      "type": "software"
+     },
+     {
+      "id": 11049523,
+      "doi": "10.5281/zenodo.11049523",
+      "title": "Supplementary file of A comprehensive atlas of pig RNA editome across 23 tissues reveals RNA editing affecting interaction mRNA-miRNAs",
+      "pub": "2024-04-23",
+      "type": "dataset"
+     },
+     {
+      "id": 20018025,
+      "doi": "10.5281/zenodo.20018025",
+      "title": "DDX6 induces immunosuppression in cancer by disrupting structural stability of endogenous double-stranded RNAs",
+      "pub": "2026-05-04",
+      "type": "publication"
+     }
+    ],
+    "error": null
+   },
+   "genome-gazing 142": {
+    "total": 73662,
+    "sample": [
+     {
+      "id": 11167278,
+      "doi": "10.5281/zenodo.11167278",
+      "title": "Gazing",
+      "pub": "2023-02-25",
+      "type": "image"
+     },
+     {
+      "id": 15644125,
+      "doi": "10.5281/zenodo.15644125",
+      "title": "github.com/genome/qc-analysis-pipeline",
+      "pub": "2024-06-19",
+      "type": "software"
+     },
+     {
+      "id": 23897312,
+      "doi": "10.32628/IJSRHSS26354",
+      "title": "A Study of the Effects of Trataka on Eye Health, Cognitive Abilities, And Both Psychological and Physical Well-Being",
+      "pub": "2026-10-04",
+      "type": "publication"
+     },
+     {
+      "id": 22130844,
+      "doi": "10.5281/zenodo.22130844",
+      "title": "What next for the  RSE movement in the UK?",
+      "pub": "2026-08-27",
+      "type": "presentation"
+     },
+     {
+      "id": 7696206,
+      "doi": "10.5281/zenodo.7696206",
+      "title": "The Psalms Project - discovering the spiritual awareness in the Psalms - Psalm 142",
+      "pub": "2023-03-03",
+      "type": "publication"
+     },
+     {
+      "id": 4967662,
+      "doi": "10.5061/dryad.m27qq",
+      "title": "Data from: Butterfly genome reveals promiscuous exchange of mimicry adaptations among species",
+      "pub": "2012-05-18",
+      "type": "dataset"
+     },
+     {
+      "id": 20164704,
+      "doi": "10.5281/zenodo.20164704",
+      "title": "Gazing over the sea full of feelings (abstract sculpture)",
+      "pub": "2026-05-12",
+      "type": "dataset"
+     },
+     {
+      "id": 7703696,
+      "doi": "10.5281/zenodo.7703696",
+      "title": "shohei-kojima/MEGAnE: v1.0.1.beta.zenodo",
+      "pub": "2023-03-07",
+      "type": "software"
+     },
+     {
+      "id": 14710942,
+      "doi": "10.5281/zenodo.14710942",
+      "title": "HANDBOOK AND GUIDANCE MATERIAL FOR IMPLEMENTATION OF THE MODULAR EARLY CHILDHOOD EDUCATOR AND YOUTH SPORT COACH EDUCATION AND TRAINING PROGRAMME",
+      "pub": "2024-12-19",
+      "type": "publication"
+     },
+     {
+      "id": 8210254,
+      "doi": "10.5281/zenodo.8210254",
+      "title": "ScRAPv20230731: Telomere-to-telomere assemblies of 142 strains characterize the genome structural landscape in Saccharomyces cerevisiae",
+      "pub": "2023-07-31",
+      "type": "dataset"
+     },
+     {
+      "id": 21527884,
+      "doi": "10.5281/zenodo.21527884",
+      "title": "Gazing over the sea full of feelings (abstract sculpture)",
+      "pub": "2026-07-24",
+      "type": "dataset"
+     },
+     {
+      "id": 22787817,
+      "doi": "10.5281/zenodo.22787817",
+      "title": "mprolls2019-142",
+      "pub": "2026-09-16",
+      "type": "dataset"
+     }
+    ],
+    "error": null
+   },
+   "hematodinium pentatricopeptide": {
+    "total": 33,
+    "sample": [
+     {
+      "id": 10149095,
+      "doi": "10.5281/zenodo.10149095",
+      "title": "Prevalence of Hematodinium sp. infecting Norway lobsters (Nephrops norvegicus) from the Clyde Sea Area: Compiled data from 1988-2019",
+      "pub": "2024",
+      "type": "dataset"
+     },
+     {
+      "id": 11323228,
+      "doi": "10.5281/zenodo.11323228",
+      "title": "smFRET and biochemical data for the study of PPR binding to single-stranded RNA",
+      "pub": "2024-05-26",
+      "type": "dataset"
+     },
+     {
+      "id": 8180641,
+      "doi": "10.5061/dryad.2ngf1vhtq",
+      "title": "Data for: A unique C-terminal domain contributes to the molecular function of restorer-of-fertility proteins in plant mitochondria",
+      "pub": "2023-07-24",
+      "type": "dataset"
+     },
+     {
+      "id": 5535124,
+      "doi": "10.5061/dryad.b8gtht7c6",
+      "title": "A synthetic RNA editing factor edits its target site in chloroplasts and bacteria",
+      "pub": "2022-03-27",
+      "type": "dataset"
+     },
+     {
+      "id": 15771370,
+      "doi": "10.5281/zenodo.15771370",
+      "title": "GRASP: a modular toolkit for building synthetic pentatricopeptide repeat RNA-binding proteins",
+      "pub": "2025-06-30",
+      "type": "publication"
+     },
+     {
+      "id": 4940358,
+      "doi": "10.5061/dryad.vdncjsxqf",
+      "title": "The expansion and diversification of pentatricopeptide repeat RNA editing factors in plants",
+      "pub": "2019-12-11",
+      "type": "dataset"
+     },
+     {
+      "id": 4998977,
+      "doi": "10.5061/dryad.52v62",
+      "title": "Data from: Primers for Castilleja and their utility across Orobanchaceae: II. Single-copy nuclear loci",
+      "pub": "2018-08-16",
+      "type": "dataset"
+     },
+     {
+      "id": 5594041,
+      "doi": "10.5281/zenodo.5594041",
+      "title": "New genomic regions for resistance to anthracnose (Colletotrichum lindemuthianum) through GBS-based genome-wide association study in common bean (Phaseolus vulgaris)",
+      "pub": "2021-10-30",
+      "type": "publication"
+     },
+     {
+      "id": 4086374,
+      "doi": "10.5061/dryad.mn058n7",
+      "title": "Cuscuta sect. Californicae (Convolvulaceae) revisited: 'cryptic' speciation and host range differentiation",
+      "pub": "2021-03-19",
+      "type": "dataset"
+     },
+     {
+      "id": 10684963,
+      "doi": "10.5281/zenodo.10684963",
+      "title": "Campanula bergomensis F. Mangili & L. Mangili 2024, sp. nov.",
+      "pub": "2024-02-20",
+      "type": "publication"
+     },
+     {
+      "id": 4946653,
+      "doi": "10.5061/dryad.59185",
+      "title": "Data from: WSL5, a pentatricopeptide repeat protein, is essential for chloroplast biogenesis in rice under cold stress",
+      "pub": "2019-06-04",
+      "type": "dataset"
+     },
+     {
+      "id": 13530587,
+      "doi": "10.5281/zenodo.13530587",
+      "title": "Dissection of Resistance Genes to Pseudomonas syringae pv. phaseolicola in UI3 Common Bean Cultivar",
+      "pub": "2017",
+      "type": "publication"
+     }
+    ],
+    "error": null
+   }
+  },
+  "datacite": {
+   "Hematodinium PPR deaminase": {
+    "total": 0,
+    "sample": [],
+    "error": null
+   },
+   "Hematodinium RNA editing": {
+    "total": 0,
+    "sample": [],
+    "error": null
+   },
+   "Claude Conjectures 142": {
+    "total": 8,
+    "sample": [
+     {
+      "doi": "10.5281/zenodo.25409140",
+      "title": "Direct Genomic, Catalytic-Site, Wobble-U34, Walker-A P-Loop, and Public Metaproteomics Audit of Coupled GAA and AAA Codon Usage in Solirubrobacterales (Follow-Up to Conjectures genome-gazing/4 and genome-gazing/127)",
+      "published": "2026-12-19T07:39:21Z"
+     },
+     {
+      "doi": "10.5281/zenodo.25409141",
+      "title": "Direct Genomic, Catalytic-Site, Wobble-U34, Walker-A P-Loop, and Public Metaproteomics Audit of Coupled GAA and AAA Codon Usage in Solirubrobacterales (Follow-Up to Conjectures genome-gazing/4 and genome-gazing/127)",
+      "published": "2026-12-19T07:39:21Z"
+     },
+     {
+      "doi": "10.5281/zenodo.25395512",
+      "title": "Unconditional Lean 4.36.0 formalization of C_53 <= 461/142 < 13/4 for the rank-three Davenport constant (Tao Constant 53a)",
+      "published": "2026-12-18T19:01:00Z"
+     },
+     {
+      "doi": "10.5281/zenodo.25395513",
+      "title": "Unconditional Lean 4.36.0 formalization of C_53 <= 461/142 < 13/4 for the rank-three Davenport constant (Tao Constant 53a)",
+      "published": "2026-12-18T19:00:59Z"
+     },
+     {
+      "doi": "10.5281/zenodo.18290141",
+      "title": "THE NEXUS RECURSIVE UNIVERSE: Vol 1 - Explanation, Examples and Toolkit",
+      "published": "2026-01-18T13:52:06Z"
+     },
+     {
+      "doi": "10.5281/zenodo.18359260",
+      "title": "The Nexus Recursive Harmonic Framework: Reality as Unbounded, Observerless Computation (SILR / RHA / CST) Ver 2",
+      "published": "2026-01-24T09:08:26Z"
+     },
+     {
+      "doi": "10.5281/zenodo.18358304",
+      "title": "The Nexus Recursive Harmonic Framework   ## Reality as Unbounded, Observerless Computation (SILR / RHA / CST)",
+      "published": "2026-01-24T08:22:06Z"
+     },
+     {
+      "doi": "10.5281/zenodo.17983566",
+      "title": "The Nexus Recursive Harmonic Framework: Formalizing Reality as Recursive Computation",
+      "published": "2025-12-19T05:33:44Z"
+     }
+    ],
+    "error": null
+   },
+   "genome-gazing conjecture 142": {
+    "total": 0,
+    "sample": [],
+    "error": null
+   },
+   "Hematodinium pentatricopeptide": {
+    "total": 0,
+    "sample": [],
+    "error": null
+   }
+  },
+  "github_repos": {
+   "claude conjecture 142": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "conjecture-142 hematodinium": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "hematodinium PPR deaminase": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "hematodinium RNA editing PPR": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "claude-conjectures hematodinium": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "genome-gazing 142": {
+    "total": 0,
+    "items": [],
+    "error": null
+   }
+  },
+  "github_issues": {
+   "hematodinium PPR deaminase": {
+    "total": 0,
+    "items": [],
+    "error": null
+   },
+   "claude conjecture 142": {
+    "total": 804539,
+    "items": [
+     {
+      "title": "Add analytical verification module for BSD gap identification",
+      "url": "https://github.com/motanova84/adelic-bsd/pull/142"
+     },
+     {
+      "title": "VISUAL-GRAMMAR-RESEARCH-01 — независимое исследование грамматической помощи при чтении (MVP)",
+      "url": "https://github.com/fukamatacob/spainish-reader-huider/issues/142"
+     },
+     {
+      "title": "Add reviewed computational conjecture: Half the local staggering (Nuclear physics)",
+      "url": "https://github.com/n1stal/conjecture-lab/pull/123"
+     },
+     {
+      "title": "Likely naive installation issue",
+      "url": "https://github.com/shirtsgroup/InterMol/issues/142"
+     },
+     {
+      "title": "Request: Support Windows agent installation",
+      "url": "https://github.com/DataDog/chef-datadog/issues/142"
+     },
+     {
+      "title": "As of Carbon dev build #32 banners no longer wave on old worlds as before.",
+      "url": "https://github.com/NavidK0/Carbon/issues/142"
+     },
+     {
+      "title": "JSONDocumentTest is not compatible with new JSON patch",
+      "url": "https://github.com/marklogic/java-client-api/issues/142"
+     },
+     {
+      "title": "GitRef in Github webhook",
+      "url": "https://github.com/rafecolton/docker-builder/issues/142"
+     },
+     {
+      "title": "Switch to FontAwesome",
+      "url": "https://github.com/mnot/redbot/issues/142"
+     },
+     {
+      "title": "Problem with ADs that require authentication",
+      "url": "https://github.com/BorisMorel/LdapBundle/issues/142"
+     }
+    ],
+    "error": null
+   }
+  },
+  "europepmc": {
+   "\"Claude Conjectures\"": {
+    "hitCount": 1,
+    "items": [
+     {
+      "title": "From 270 Claude Conjectures to Eight Questions for Cancer Genetics",
+      "journal": null,
+      "year": "2026",
+      "doi": "10.20944/preprints202612.2314.v1",
+      "src": "PPR"
+     }
+    ],
+    "error": null
+   },
+   "\"Hematodinium\" AND \"PPR\" AND deaminase": {
+    "hitCount": 3,
+    "items": [
+     {
+      "title": "RNA-Binding Proteins in Dinoflagellates.",
+      "journal": "Int J Mol Sci",
+      "year": "2026",
+      "doi": "10.3390/ijms27010462",
+      "src": "MED"
+     },
+     {
+      "title": "A decade of dinoflagellate genomics illuminating an enigmatic eukaryote cell.",
+      "journal": "BMC Genomics",
+      "year": "2024",
+      "doi": "10.1186/s12864-024-10847-5",
+      "src": "MED"
+     },
+     {
+      "title": "Diversified secondary metabolite biosynthesis gene repertoire revealed in symbiotic dinoflagellates.",
+      "journal": "Sci Rep",
+      "year": "2019",
+      "doi": "10.1038/s41598-018-37792-0",
+      "src": "MED"
+     }
+    ],
+    "error": null
+   },
+   "Hematodinium PPR editing": {
+    "hitCount": 3,
+    "items": [
+     {
+      "title": "RNA-Binding Proteins in Dinoflagellates.",
+      "journal": "Int J Mol Sci",
+      "year": "2026",
+      "doi": "10.3390/ijms27010462",
+      "src": "MED"
+     },
+     {
+      "title": "A decade of dinoflagellate genomics illuminating an enigmatic eukaryote cell.",
+      "journal": "BMC Genomics",
+      "year": "2024",
+      "doi": "10.1186/s12864-024-10847-5",
+      "src": "MED"
+     },
+     {
+      "title": "Diversified secondary metabolite biosynthesis gene repertoire revealed in symbiotic dinoflagellates.",
+      "journal": "Sci Rep",
+      "year": "2019",
+      "doi": "10.1038/s41598-018-37792-0",
+      "src": "MED"
+     }
+    ],
+    "error": null
+   },
+   "\"Hematodinium\" AND \"pentatricopeptide\"": {
+    "hitCount": 5,
+    "items": [
+     {
+      "title": "RNA-Binding Proteins in Dinoflagellates.",
+      "journal": "Int J Mol Sci",
+      "year": "2026",
+      "doi": "10.3390/ijms27010462",
+      "src": "MED"
+     },
+     {
+      "title": "A decade of dinoflagellate genomics illuminating an enigmatic eukaryote cell.",
+      "journal": "BMC Genomics",
+      "year": "2024",
+      "doi": "10.1186/s12864-024-10847-5",
+      "src": "MED"
+     },
+     {
+      "title": "Genomes of the dinoflagellate Polarella glacialis encode tandemly repeated single-exon genes with adaptive functions.",
+      "journal": "BMC Biol",
+      "year": "2020",
+      "doi": "10.1186/s12915-020-00782-8",
+      "src": "MED"
+     },
+     {
+      "title": "Gene fragmentation and RNA editing without borders: eccentric mitochondrial genomes of diplonemids.",
+      "journal": "Nucleic Acids Res",
+      "year": "2020",
+      "doi": "10.1093/nar/gkz1215",
+      "src": "MED"
+     },
+     {
+      "title": "Diversified secondary metabolite biosynthesis gene repertoire revealed in symbiotic dinoflagellates.",
+      "journal": "Sci Rep",
+      "year": "2019",
+      "doi": "10.1038/s41598-018-37792-0",
+      "src": "MED"
+     }
+    ],
+    "error": null
+   },
+   "\"Claude Conjecture\"": {
+    "hitCount": 0,
+    "items": [],
+    "error": null
+   }
+  },
+  "crossref": {
+   "Hematodinium PPR deaminase fusion": {
+    "total": 417388,
+    "sample": [
+     {
+      "title": "Hematodinium",
+      "doi": "10.1079/cabicompendium.101400",
+      "date": [
+       [
+        2017,
+        11,
+        7
+       ]
+      ]
+     },
+     {
+      "title": "Hematodinium perezi",
+      "doi": "10.1079/cabicompendium.80346",
+      "date": [
+       [
+        2017,
+        11,
+        7
+       ]
+      ]
+     },
+     {
+      "title": "Hematodinium perezi and Hematodinium sp. of Atlantic crabs",
+      "doi": "10.1079/cabicompendium.80345",
+      "date": [
+       [
+        2017,
+        7,
+        12
+       ]
+      ]
+     },
+     {
+      "title": "Hematodinium australis",
+      "doi": "10.1079/cabicompendium.80344",
+      "date": [
+       [
+        2017,
+        11,
+        7
+       ]
+      ]
+     },
+     {
+      "title": "Hematodinium spp. of crabs in Australia",
+      "doi": "10.1079/cabicompendium.80350",
+      "date": [
+       [
+        2017,
+        7,
+        12
+       ]
+      ]
+     },
+     {
+      "title": "Hematodinium sp. (bitter crab disease)",
+      "doi": "10.1079/cabicompendium.80351",
+      "date": [
+       [
+        2017,
+        7,
+        12
+       ]
+      ]
+     },
+     {
+      "title": "Plasmid used for transfection trails of Hematodinium  v1",
+      "doi": "10.17504/protocols.io.4nigvce",
+      "date": [
+       [
+        2019,
+        6,
+        24
+       ]
+      ]
+     },
+     {
+      "title": "A review of the parasitic dinoflagellates Hematodinium species and Hematodinium-like infections in marine crustaceans",
+      "doi": "10.3354/dao066047",
+      "date": [
+       [
+        2005
+       ]
+      ]
+     }
+    ],
+    "error": null
+   },
+   "Hematodinium RNA editing PPR code": {
+    "total": 551687,
+    "sample": [
+     {
+      "title": "Beyond a PPR-RNA recognition code: Many aspects matter for the multi-targeting properties of RNA editing factor PPR56",
+      "doi": "10.1371/journal.pgen.1010733",
+      "date": [
+       [
+        2023,
+        8,
+        21
+       ]
+      ]
+     },
+     {
+      "title": "Beyond a PPR-RNA recognition code: Many aspects matter for the multi-targeting properties of RNA editing factor PPR56",
+      "doi": "10.1101/2023.04.05.535663",
+      "date": [
+       [
+        2023,
+        4,
+        5
+       ]
+      ]
+     },
+     {
+      "title": "Genomic and transcriptomic analysis of plant PPR genes and organellar RNA editing",
+      "doi": "10.5353/th_991044001142203414",
+      "date": [
+       [
+        null
+       ]
+      ]
+     },
+     {
+      "title": "PPR proteins network as site-specific RNA editing factors in plant organelles",
+      "doi": "10.4161/rna.8.1.14298",
+      "date": [
+       [
+        2011,
+        1
+       ]
+      ]
+     },
+     {
+      "title": "The moss pentatricopeptide repeat protein with a DYW domain is responsible for RNA editing of mitochondrial ccmFc transcript",
+      "doi": "10.1111/j.1365-313x.2010.04175.x",
+      "date": [
+       [
+        2010,
+        2,
+        16
+       ]
+      ]
+     },
+     {
+      "title": "<i>De novo</i>\n                  RNA base editing in plant organelles with engineered synthetic P-type PPR editing factors",
+      "doi": "10.1101/2024.09.13.612905",
+      "date": [
+       [
+        2024,
+        9,
+        16
+       ]
+      ]
+     },
+     {
+      "title": "PPR Proteins Function as a Trans-Factor in Chloroplast RNA Editing",
+      "doi": "10.1007/978-1-4020-6709-9_263",
+      "date": [
+       [
+        2008
+       ]
+      ]
+     },
+     {
+      "title": "The SLO1 PPR protein is required for RNA editing at multiple sites with similar upstream sequences in Arabidopsis mitochondria",
+      "doi": "10.1111/j.1365-313x.2010.04258.x",
+      "date": [
+       [
+        2010,
+        5,
+        20
+       ]
+      ]
+     }
+    ],
+    "error": null
+   },
+   "Claude Conjectures 142": {
+    "total": 745317,
+    "sample": [
+     {
+      "title": "From 270 Claude Conjectures to Eight Questions for Cancer Genetics",
+      "doi": "10.20944/preprints202612.2314.v1",
+      "date": [
+       [
+        2026,
+        12,
+        22
+       ]
+      ]
+     },
+     {
+      "title": "Conjectures and Decisions",
+      "doi": "10.4324/9781351305686-13",
+      "date": [
+       [
+        2017,
+        9,
+        29
+       ]
+      ]
+     },
+     {
+      "title": "From 270 Claude Conjectures to eight questions for cancer genetics",
+      "doi": "10.1016/j.cancergen.2026.12.016",
+      "date": [
+       [
+        2026,
+        12
+       ]
+      ]
+     },
+     {
+      "title": "Conjectures on a constructive approach to induction",
+      "doi": "10.4324/9780203356531_chapter_6",
+      "date": [
+       [
+        null
+       ]
+      ]
+     },
+     {
+      "title": "Motivations and history of some of my conjectures",
+      "doi": "10.1016/s0012-365x(96)00161-6",
+      "date": [
+       [
+        1997,
+        3
+       ]
+      ]
+     },
+     {
+      "title": "Jones polynomial, Tait conjectures and amphicheirals",
+      "doi": "10.4171/lem/1050",
+      "date": [
+       [
+        2023,
+        6,
+        8
+       ]
+      ]
+     },
+     {
+      "title": "De la surprise du Dasein",
+      "doi": "10.4000/alter.421",
+      "date": [
+       [
+        2016
+       ]
+      ]
+     },
+     {
+      "title": "Consistent conjectures and the evolutionary stability of other-regarding preferences",
+      "doi": "10.1016/j.econlet.2016.03.004",
+      "date": [
+       [
+        2016,
+        5
+       ]
+      ]
+     }
+    ],
+    "error": null
+   }
+  },
+  "openalex": {
+   "Hematodinium PPR deaminase": {
+    "count": null,
+    "sample": [],
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   "Hematodinium mitochondrial RNA editing PPR": {
+    "count": null,
+    "sample": [],
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   "Claude Conjectures 142": {
+    "count": null,
+    "sample": [],
+    "error": "HTTP Error 429: Too Many Requests"
+   }
+  }
+ }
+}

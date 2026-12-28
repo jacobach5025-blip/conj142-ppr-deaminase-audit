@@ -1,0 +1,85 @@
+# 업데이트: 2026-12-28 16:00 KST
+# Status: local preprint build — single local git commit; DOI pending (local build); not published
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset or code, please cite this local preprint build (v1.0.0; DOI pending (local build); not yet peer reviewed; not published) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+type: software
+title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline"
+abstract: >-
+  Independent computational audit of Claude Conjecture #142 (A parasitic
+  dinoflagellate may use the plant PPR code to select adenosines for
+  mitochondrial RNA editing; Version 1, released 2026-12-17T16:20:24Z, status
+  conjecture/Open, section gene-editors). Phase 1 re-verifies the public
+  record: a 6-frame scan of the GEMP01 transcriptome (222,656 transcripts,
+  EukProt v3 EP00397) recovered 13 fusion families with a PF13041 PPR array +
+  PF14424 deaminase + H-x-E...C-x-x-C zinc motif; the representative
+  GEMP01013975|+2 is 576 aa (six PF13041 repeats, PF14424 12.3 bits,
+  HAE524...CISC549); GenBank HE610721-HE610773 re-confirm 15 A->G and 7 C->U
+  edits including cob 378, cox1 592 and cox1 1048; AFDB template circularity is
+  negative (A0A813FCG5 templates 5A79/1ZU1 only; TM-align 0.816/0.551 vs
+  A0A1Q4R5D6). No prior independent audit of #142 was found on 2026-12-28 in
+  the searched public indexes (0 teams; scoped index statement, not a priority
+  claim). Phase 2: four AlphaFold Server v3 complex jobs x 5 models = 20
+  models, all useStructureTemplate=false (0 templates/ directories; 0
+  _ma_template rows in 20/20 mmCIF; chains verified per model from mmCIF
+  sequences and full-data token/atom counts: A = 576-aa protein, B = ZN
+  (1 atom), C = 12-nt RNA in the three RNA jobs — AF3 reordered the chains
+  relative to the submitted order): cob378edit RNA AUCUUUAUUAUA (edited A at
+  cob 378; seed 142001), cob378shuf composition-matched shuffle UUUUAUUAUCAA
+  (seed 142002), cob382unedA unedited-A RNA UUAUUAUAUUAA (seed 142003), and
+  apo_ZN protein + ZN only (seed 142004). Results: (1) bidirectional pLDDT
+  branch relative to apo — deaminase module (450-576) 78.6-80.4 (edit) and
+  80.3-81.8 (shuffle) vs apo 64.7-65.6 vs unedA 41.6-45.3 (+14.4 / +15.8 vs
+  -21.4); ZN ion pLDDT 84.4-86.2 / 85.8-88.3 / 49.9-52.2 / apo 73.1-73.8;
+  PPR array (50-265) 91.0-91.9 / 87.9-89.0 / 87.9-88.8 / 86.9-87.2 (stays
+  folded in all four); (2) RNA interface — A-RNA ipTM 0.74-0.80 / 0.73-0.74 /
+  0.66-0.75; PAE A->RNA min 3.0-3.8 / 4.3-4.6 / 3.3-5.3 A; PAE median 10.6-12.1
+  / 13.3-14.1 / 11.6-13.6 A; RNA pLDDT 63.1-72.4 / 57.9-60.2 / 55.2-64.1; edit
+  outranks shuffle 25/25 with complete 5-model separation in PAE min/median,
+  RNA pLDDT, PPR pLDDT and whole-protein pLDDT (p=1/252 where separated) but
+  not in A-RNA ipTM (overlap at 0.74), and the deaminase/ZN pLDDT is higher in
+  the shuffle; (3) ZN->RNA closest distance 45.6-49.1 A (edit), 32.2-39.7 A
+  (shuffle), 5.8-13.6 A (unedA — unfolding illusion: deaminase pLDDT 41.6-45.3)
+  — no active-site reach; (4) has_clash = 0.0 in 20/20 models yet 15/15 RNA
+  models have protein-RNA heavy-atom pairs <2.0 A (11/15 <1.5 A; 151 pairs; 40
+  <1.5 A; minimum 0.52 A). The original custom scoring (3/17, 7/15, 5/16
+  matches) is not reproducible; the cob 378 RNA is a 1-mismatch hypothesis
+  target. No wet-lab data; not peer reviewed. Local preprint build (v1.0.0;
+  DOI pending (local build)).
+authors:
+  - name: "Gilboda (@gilboda1), Ph.D."
+    alias: gilboda1
+    orcid: "https://orcid.org/0009-0007-7658-6561"
+version: "1.0.0"
+date-released: 2026-12-28
+license: CC-BY-4.0
+keywords:
+  - Claude Conjecture 142
+  - Hematodinium
+  - PPR-deaminase fusion
+  - PF13041
+  - PF14424
+  - GEMP01013975
+  - HAE524...CISC549
+  - mitochondrial RNA editing
+  - AlphaFold 3
+  - AlphaFold Server
+  - template-free
+  - composition-matched shuffle control
+  - apo baseline
+  - structural audit
+# v1.0.0 (this version) — local preprint build, DOI pending (local build) — single local git commit; no GitHub push, no Release, no Zenodo deposit — 업데이트: 2026-12-28 16:00 KST
+doi: null
+url: "local package publish/conj142-ppr-deaminase-audit/"
+identifiers:
+  - type: other
+    value: "DOI pending (local build)"
+    description: "Local preprint build — DOI pending (local build); not published"
+repository-code: "local package publish/conj142-ppr-deaminase-audit/ (no remote)"
+references:
+  - type: article
+    title: "Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus"
+    authors:
+      - name: "Gilboda (@gilboda1), Ph.D."
+    doi: "10.5281/zenodo.25705162"
+    url: "https://doi.org/10.5281/zenodo.25705162"
+# 업데이트: 2026-12-28 16:00 KST · v1.0.0 local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

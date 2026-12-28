@@ -1,0 +1,4927 @@
+[
+ {
+  "gene": "cox1",
+  "dna_record": "HE610740.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   1373,
+   1410
+  ],
+  "dna_span": [
+   20,
+   42
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610740.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   822,
+   832
+  ],
+  "dna_span": [
+   321,
+   331
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610741.1",
+  "strand": "+",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610741.1",
+  "strand": "-",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   766,
+   781
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610742.1",
+  "strand": "+",
+  "score": 1269.0,
+  "mrna_span": [
+   469,
+   915
+  ],
+  "dna_span": [
+   282,
+   728
+  ],
+  "n_mismatch": 8,
+  "edits": [
+   {
+    "mrna_pos": 476,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 289
+   },
+   {
+    "mrna_pos": 574,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 387
+   },
+   {
+    "mrna_pos": 592,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 405
+   },
+   {
+    "mrna_pos": 720,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 533
+   },
+   {
+    "mrna_pos": 754,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 567
+   },
+   {
+    "mrna_pos": 805,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 618
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 476,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 289
+   },
+   {
+    "mrna_pos": 574,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 387
+   },
+   {
+    "mrna_pos": 592,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 405
+   },
+   {
+    "mrna_pos": 619,
+    "mrna": "G",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 432
+   },
+   {
+    "mrna_pos": 720,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 533
+   },
+   {
+    "mrna_pos": 754,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 567
+   },
+   {
+    "mrna_pos": 761,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 574
+   },
+   {
+    "mrna_pos": 805,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 618
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610742.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610743.1",
+  "strand": "+",
+  "score": 539.0,
+  "mrna_span": [
+   123,
+   306
+  ],
+  "dna_span": [
+   194,
+   376
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610743.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610744.1",
+  "strand": "+",
+  "score": 1047.0,
+  "mrna_span": [
+   999,
+   1365
+  ],
+  "dna_span": [
+   1032,
+   1398
+  ],
+  "n_mismatch": 6,
+  "edits": [
+   {
+    "mrna_pos": 1048,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1081
+   },
+   {
+    "mrna_pos": 1227,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1260
+   },
+   {
+    "mrna_pos": 1229,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1262
+   },
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1336
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1337
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1048,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1081
+   },
+   {
+    "mrna_pos": 1179,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1212
+   },
+   {
+    "mrna_pos": 1227,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1260
+   },
+   {
+    "mrna_pos": 1229,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1262
+   },
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1336
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 1337
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610744.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   306,
+   338
+  ],
+  "dna_span": [
+   1356,
+   1393
+  ],
+  "n_mismatch": 4,
+  "edits": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 1371
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 1371
+   },
+   {
+    "mrna_pos": 328,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 1383
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 1384
+   },
+   {
+    "mrna_pos": 335,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 1390
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610745.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   177,
+   210
+  ],
+  "dna_span": [
+   94,
+   136
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "+",
+    "dna_pos": 110
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "+",
+    "dna_pos": 110
+   },
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610745.1",
+    "strand": "+",
+    "dna_pos": 117
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610745.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   1326,
+   1347
+  ],
+  "dna_span": [
+   659,
+   680
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "-",
+    "dna_pos": 663
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "-",
+    "dna_pos": 668
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "-",
+    "dna_pos": 663
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610745.1",
+    "strand": "-",
+    "dna_pos": 668
+   },
+   {
+    "mrna_pos": 1340,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610745.1",
+    "strand": "-",
+    "dna_pos": 673
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610746.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   177,
+   210
+  ],
+  "dna_span": [
+   120,
+   162
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 136
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 136
+   },
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 143
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610746.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   1326,
+   1347
+  ],
+  "dna_span": [
+   752,
+   773
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "-",
+    "dna_pos": 756
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "-",
+    "dna_pos": 761
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "-",
+    "dna_pos": 756
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "-",
+    "dna_pos": 761
+   },
+   {
+    "mrna_pos": 1340,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610746.1",
+    "strand": "-",
+    "dna_pos": 766
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610747.1",
+  "strand": "+",
+  "score": 312.0,
+  "mrna_span": [
+   1324,
+   1430
+  ],
+  "dna_span": [
+   4,
+   110
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1338,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610747.1",
+    "strand": "+",
+    "dna_pos": 18
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610747.1",
+  "strand": "-",
+  "score": 42.0,
+  "mrna_span": [
+   1251,
+   1264
+  ],
+  "dna_span": [
+   417,
+   430
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610748.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   158,
+   183
+  ],
+  "dna_span": [
+   240,
+   261
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 169,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610748.1",
+    "strand": "+",
+    "dna_pos": 251
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610748.1",
+  "strand": "-",
+  "score": 228.0,
+  "mrna_span": [
+   104,
+   212
+  ],
+  "dna_span": [
+   432,
+   544
+  ],
+  "n_mismatch": 6,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 108,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 436
+   },
+   {
+    "mrna_pos": 179,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 507
+   },
+   {
+    "mrna_pos": 185,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 513
+   },
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 529
+   },
+   {
+    "mrna_pos": 199,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 531
+   },
+   {
+    "mrna_pos": 206,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 538
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610749.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   283,
+   298
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610749.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610750.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   251,
+   266
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610750.1",
+  "strand": "-",
+  "score": 126.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1410,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610750.1",
+    "strand": "-",
+    "dna_pos": 25
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610751.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   297,
+   312
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610751.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610752.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   470,
+   485
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610752.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610753.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   177,
+   210
+  ],
+  "dna_span": [
+   94,
+   136
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 110
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 110
+   },
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 117
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610753.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   1326,
+   1347
+  ],
+  "dna_span": [
+   229,
+   250
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "-",
+    "dna_pos": 233
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "-",
+    "dna_pos": 238
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "-",
+    "dna_pos": 233
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "-",
+    "dna_pos": 238
+   },
+   {
+    "mrna_pos": 1340,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610753.1",
+    "strand": "-",
+    "dna_pos": 243
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610754.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   667,
+   682
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610754.1",
+  "strand": "-",
+  "score": 285.0,
+  "mrna_span": [
+   1,
+   98
+  ],
+  "dna_span": [
+   239,
+   336
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 86,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 324
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610755.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   177,
+   210
+  ],
+  "dna_span": [
+   120,
+   162
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 136
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 188,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 136
+   },
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 143
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610755.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   1326,
+   1347
+  ],
+  "dna_span": [
+   517,
+   538
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "-",
+    "dna_pos": 521
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "-",
+    "dna_pos": 526
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1330,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "-",
+    "dna_pos": 521
+   },
+   {
+    "mrna_pos": 1335,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "-",
+    "dna_pos": 526
+   },
+   {
+    "mrna_pos": 1340,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610755.1",
+    "strand": "-",
+    "dna_pos": 531
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610756.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   1373,
+   1410
+  ],
+  "dna_span": [
+   20,
+   42
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610756.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   33,
+   48
+  ],
+  "dna_span": [
+   238,
+   253
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 38,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 243
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 38,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 243
+   },
+   {
+    "mrna_pos": 43,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 248
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610757.1",
+  "strand": "+",
+  "score": 1047.0,
+  "mrna_span": [
+   999,
+   1365
+  ],
+  "dna_span": [
+   648,
+   1014
+  ],
+  "n_mismatch": 6,
+  "edits": [
+   {
+    "mrna_pos": 1048,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 697
+   },
+   {
+    "mrna_pos": 1227,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 876
+   },
+   {
+    "mrna_pos": 1229,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 878
+   },
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 952
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 953
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1048,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 697
+   },
+   {
+    "mrna_pos": 1179,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 828
+   },
+   {
+    "mrna_pos": 1227,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 876
+   },
+   {
+    "mrna_pos": 1229,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 878
+   },
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 952
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 953
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610757.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   306,
+   338
+  ],
+  "dna_span": [
+   972,
+   1009
+  ],
+  "n_mismatch": 4,
+  "edits": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 987
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 987
+   },
+   {
+    "mrna_pos": 328,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 999
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 1000
+   },
+   {
+    "mrna_pos": 335,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 1006
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610758.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   1375,
+   1388
+  ],
+  "dna_span": [
+   242,
+   255
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1384,
+    "mrna": "C",
+    "dna": "G",
+    "dna_record": "HE610758.1",
+    "strand": "+",
+    "dna_pos": 251
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610758.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   771,
+   781
+  ],
+  "dna_span": [
+   137,
+   147
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610759.1",
+  "strand": "+",
+  "score": 273.0,
+  "mrna_span": [
+   1269,
+   1365
+  ],
+  "dna_span": [
+   199,
+   295
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 233
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 234
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1303,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 233
+   },
+   {
+    "mrna_pos": 1304,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 234
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610759.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   306,
+   338
+  ],
+  "dna_span": [
+   253,
+   290
+  ],
+  "n_mismatch": 4,
+  "edits": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 268
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 268
+   },
+   {
+    "mrna_pos": 328,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 280
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 281
+   },
+   {
+    "mrna_pos": 335,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 287
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610760.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   950,
+   973
+  ],
+  "dna_span": [
+   248,
+   271
+  ],
+  "n_mismatch": 4,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 960,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610760.1",
+    "strand": "+",
+    "dna_pos": 258
+   },
+   {
+    "mrna_pos": 963,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610760.1",
+    "strand": "+",
+    "dna_pos": 261
+   },
+   {
+    "mrna_pos": 964,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610760.1",
+    "strand": "+",
+    "dna_pos": 262
+   },
+   {
+    "mrna_pos": 965,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610760.1",
+    "strand": "+",
+    "dna_pos": 263
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610760.1",
+  "strand": "-",
+  "score": 34.0,
+  "mrna_span": [
+   718,
+   732
+  ],
+  "dna_span": [
+   173,
+   189
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610761.1",
+  "strand": "+",
+  "score": 322.0,
+  "mrna_span": [
+   4,
+   119
+  ],
+  "dna_span": [
+   196,
+   309
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 86,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610761.1",
+    "strand": "+",
+    "dna_pos": 278
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610761.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   306,
+   338
+  ],
+  "dna_span": [
+   340,
+   377
+  ],
+  "n_mismatch": 4,
+  "edits": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610761.1",
+    "strand": "-",
+    "dna_pos": 355
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 319,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610761.1",
+    "strand": "-",
+    "dna_pos": 355
+   },
+   {
+    "mrna_pos": 328,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610761.1",
+    "strand": "-",
+    "dna_pos": 367
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610761.1",
+    "strand": "-",
+    "dna_pos": 368
+   },
+   {
+    "mrna_pos": 335,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610761.1",
+    "strand": "-",
+    "dna_pos": 374
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610762.1",
+  "strand": "+",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610762.1",
+  "strand": "-",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   40,
+   55
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610763.1",
+  "strand": "+",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   681,
+   696
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610763.1",
+  "strand": "-",
+  "score": 135.0,
+  "mrna_span": [
+   1386,
+   1430
+  ],
+  "dna_span": [
+   1,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610764.1",
+  "strand": "+",
+  "score": 37.0,
+  "mrna_span": [
+   780,
+   795
+  ],
+  "dna_span": [
+   24,
+   41
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610764.1",
+  "strand": "-",
+  "score": 47.0,
+  "mrna_span": [
+   201,
+   242
+  ],
+  "dna_span": [
+   372,
+   400
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 215,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 385
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610765.1",
+  "strand": "+",
+  "score": 312.0,
+  "mrna_span": [
+   1324,
+   1430
+  ],
+  "dna_span": [
+   4,
+   110
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 1338,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610765.1",
+    "strand": "+",
+    "dna_pos": 18
+   }
+  ]
+ },
+ {
+  "gene": "cox1",
+  "dna_record": "HE610765.1",
+  "strand": "-",
+  "score": 48.0,
+  "mrna_span": [
+   1251,
+   1266
+  ],
+  "dna_span": [
+   451,
+   466
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610740.1",
+  "strand": "+",
+  "score": 570.0,
+  "mrna_span": [
+   99,
+   297
+  ],
+  "dna_span": [
+   1,
+   199
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610740.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610740.1",
+    "strand": "+",
+    "dna_pos": 129
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610740.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610740.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610740.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   1174,
+   1192
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610740.1",
+    "strand": "-",
+    "dna_pos": 1177
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610740.1",
+    "strand": "-",
+    "dna_pos": 1185
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610741.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   10,
+   20
+  ],
+  "dna_span": [
+   52,
+   62
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610741.1",
+  "strand": "-",
+  "score": 72.0,
+  "mrna_span": [
+   99,
+   122
+  ],
+  "dna_span": [
+   1,
+   24
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610742.1",
+  "strand": "+",
+  "score": 576.0,
+  "mrna_span": [
+   99,
+   299
+  ],
+  "dna_span": [
+   1,
+   201
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 129
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610742.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   955,
+   973
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610742.1",
+    "strand": "-",
+    "dna_pos": 958
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610742.1",
+    "strand": "-",
+    "dna_pos": 966
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610743.1",
+  "strand": "+",
+  "score": 537.0,
+  "mrna_span": [
+   99,
+   286
+  ],
+  "dna_span": [
+   1,
+   188
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610743.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610743.1",
+    "strand": "+",
+    "dna_pos": 129
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610743.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610743.1",
+    "strand": "+",
+    "dna_pos": 185
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610743.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   878,
+   896
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610743.1",
+    "strand": "-",
+    "dna_pos": 881
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610743.1",
+    "strand": "-",
+    "dna_pos": 889
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610744.1",
+  "strand": "+",
+  "score": 1847.0,
+  "mrna_span": [
+   3,
+   1063
+  ],
+  "dna_span": [
+   173,
+   944
+  ],
+  "n_mismatch": 12,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 453
+   },
+   {
+    "mrna_pos": 523,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 470
+   },
+   {
+    "mrna_pos": 588,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 493
+   },
+   {
+    "mrna_pos": 715,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 596
+   },
+   {
+    "mrna_pos": 832,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 713
+   },
+   {
+    "mrna_pos": 957,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 838
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 397
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 414
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 453
+   },
+   {
+    "mrna_pos": 523,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 470
+   },
+   {
+    "mrna_pos": 579,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 485
+   },
+   {
+    "mrna_pos": 588,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 493
+   },
+   {
+    "mrna_pos": 605,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 499
+   },
+   {
+    "mrna_pos": 615,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 505
+   },
+   {
+    "mrna_pos": 620,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 510
+   },
+   {
+    "mrna_pos": 715,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 596
+   },
+   {
+    "mrna_pos": 832,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 713
+   },
+   {
+    "mrna_pos": 957,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610744.1",
+    "strand": "+",
+    "dna_pos": 838
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610744.1",
+  "strand": "-",
+  "score": 42.0,
+  "mrna_span": [
+   264,
+   277
+  ],
+  "dna_span": [
+   1237,
+   1250
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610745.1",
+  "strand": "+",
+  "score": 231.0,
+  "mrna_span": [
+   3,
+   79
+  ],
+  "dna_span": [
+   616,
+   692
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610745.1",
+  "strand": "-",
+  "score": 42.0,
+  "mrna_span": [
+   264,
+   277
+  ],
+  "dna_span": [
+   88,
+   101
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610746.1",
+  "strand": "+",
+  "score": 37.0,
+  "mrna_span": [
+   316,
+   349
+  ],
+  "dna_span": [
+   158,
+   193
+  ],
+  "n_mismatch": 5,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 326,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 168
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 171
+   },
+   {
+    "mrna_pos": 330,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 172
+   },
+   {
+    "mrna_pos": 341,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 343,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 187
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610746.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   630,
+   640
+  ],
+  "dna_span": [
+   623,
+   633
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610747.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   1034,
+   1058
+  ],
+  "dna_span": [
+   41,
+   75
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610747.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   11,
+   21
+  ],
+  "dna_span": [
+   441,
+   451
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610748.1",
+  "strand": "+",
+  "score": 384.0,
+  "mrna_span": [
+   99,
+   226
+  ],
+  "dna_span": [
+   1,
+   128
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610748.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   565,
+   583
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 568
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 576
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610749.1",
+  "strand": "+",
+  "score": 156.0,
+  "mrna_span": [
+   99,
+   150
+  ],
+  "dna_span": [
+   1,
+   52
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610749.1",
+  "strand": "-",
+  "score": 36.0,
+  "mrna_span": [
+   149,
+   160
+  ],
+  "dna_span": [
+   216,
+   227
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610750.1",
+  "strand": "+",
+  "score": 147.0,
+  "mrna_span": [
+   99,
+   147
+  ],
+  "dna_span": [
+   1,
+   49
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610750.1",
+  "strand": "-",
+  "score": 41.0,
+  "mrna_span": [
+   396,
+   415
+  ],
+  "dna_span": [
+   7,
+   27
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 404,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610750.1",
+    "strand": "-",
+    "dna_pos": 15
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610751.1",
+  "strand": "+",
+  "score": 42.0,
+  "mrna_span": [
+   264,
+   277
+  ],
+  "dna_span": [
+   88,
+   101
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610751.1",
+  "strand": "-",
+  "score": 231.0,
+  "mrna_span": [
+   3,
+   79
+  ],
+  "dna_span": [
+   306,
+   382
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610752.1",
+  "strand": "+",
+  "score": 42.0,
+  "mrna_span": [
+   264,
+   277
+  ],
+  "dna_span": [
+   88,
+   101
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610752.1",
+  "strand": "-",
+  "score": 231.0,
+  "mrna_span": [
+   3,
+   79
+  ],
+  "dna_span": [
+   479,
+   555
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610753.1",
+  "strand": "+",
+  "score": 37.0,
+  "mrna_span": [
+   316,
+   349
+  ],
+  "dna_span": [
+   132,
+   167
+  ],
+  "n_mismatch": 5,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 326,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 142
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 145
+   },
+   {
+    "mrna_pos": 330,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 341,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 159
+   },
+   {
+    "mrna_pos": 343,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610753.1",
+    "strand": "+",
+    "dna_pos": 161
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610753.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   630,
+   640
+  ],
+  "dna_span": [
+   100,
+   110
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610754.1",
+  "strand": "+",
+  "score": 246.0,
+  "mrna_span": [
+   99,
+   183
+  ],
+  "dna_span": [
+   1,
+   85
+  ],
+  "n_mismatch": 1,
+  "edits": [
+   {
+    "mrna_pos": 134,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610754.1",
+    "strand": "+",
+    "dna_pos": 36
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 134,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610754.1",
+    "strand": "+",
+    "dna_pos": 36
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610754.1",
+  "strand": "-",
+  "score": 270.0,
+  "mrna_span": [
+   311,
+   403
+  ],
+  "dna_span": [
+   460,
+   552
+  ],
+  "n_mismatch": 1,
+  "edits": [
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 527
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 527
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610755.1",
+  "strand": "+",
+  "score": 37.0,
+  "mrna_span": [
+   316,
+   349
+  ],
+  "dna_span": [
+   158,
+   193
+  ],
+  "n_mismatch": 5,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 326,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 168
+   },
+   {
+    "mrna_pos": 329,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 171
+   },
+   {
+    "mrna_pos": 330,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 172
+   },
+   {
+    "mrna_pos": 341,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 343,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 187
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610755.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   630,
+   640
+  ],
+  "dna_span": [
+   388,
+   398
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610756.1",
+  "strand": "+",
+  "score": 867.0,
+  "mrna_span": [
+   99,
+   402
+  ],
+  "dna_span": [
+   1,
+   304
+  ],
+  "n_mismatch": 5,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 301,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 203
+   },
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 280
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 129
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 301,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 203
+   },
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "+",
+    "dna_pos": 280
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610756.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   416,
+   434
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 419
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 427
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610757.1",
+  "strand": "+",
+  "score": 942.0,
+  "mrna_span": [
+   311,
+   633
+  ],
+  "dna_span": [
+   194,
+   516
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 261
+   },
+   {
+    "mrna_pos": 442,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 325
+   },
+   {
+    "mrna_pos": 565,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 448
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 378,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 261
+   },
+   {
+    "mrna_pos": 442,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 325
+   },
+   {
+    "mrna_pos": 565,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 448
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610757.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   347,
+   359
+  ],
+  "dna_span": [
+   917,
+   929
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610758.1",
+  "strand": "+",
+  "score": 75.0,
+  "mrna_span": [
+   99,
+   123
+  ],
+  "dna_span": [
+   1,
+   25
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610758.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   133,
+   142
+  ],
+  "dna_span": [
+   142,
+   151
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610759.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   311,
+   322
+  ],
+  "dna_span": [
+   194,
+   205
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610759.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   347,
+   359
+  ],
+  "dna_span": [
+   198,
+   210
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610760.1",
+  "strand": "+",
+  "score": 147.0,
+  "mrna_span": [
+   99,
+   147
+  ],
+  "dna_span": [
+   1,
+   49
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610760.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   751,
+   769
+  ],
+  "dna_span": [
+   160,
+   178
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 756,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610760.1",
+    "strand": "-",
+    "dna_pos": 165
+   },
+   {
+    "mrna_pos": 759,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610760.1",
+    "strand": "-",
+    "dna_pos": 168
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610761.1",
+  "strand": "+",
+  "score": 630.0,
+  "mrna_span": [
+   3,
+   212
+  ],
+  "dna_span": [
+   393,
+   602
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610761.1",
+  "strand": "-",
+  "score": 42.0,
+  "mrna_span": [
+   264,
+   277
+  ],
+  "dna_span": [
+   221,
+   234
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610762.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   10,
+   20
+  ],
+  "dna_span": [
+   52,
+   62
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610762.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   11,
+   21
+  ],
+  "dna_span": [
+   64,
+   74
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610763.1",
+  "strand": "+",
+  "score": 884.0,
+  "mrna_span": [
+   99,
+   832
+  ],
+  "dna_span": [
+   1,
+   445
+  ],
+  "n_mismatch": 10,
+  "edits": [
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 523,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 202
+   },
+   {
+    "mrna_pos": 588,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 225
+   },
+   {
+    "mrna_pos": 715,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 328
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 227,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 129
+   },
+   {
+    "mrna_pos": 244,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 146
+   },
+   {
+    "mrna_pos": 283,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 185
+   },
+   {
+    "mrna_pos": 523,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 202
+   },
+   {
+    "mrna_pos": 579,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 217
+   },
+   {
+    "mrna_pos": 588,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 225
+   },
+   {
+    "mrna_pos": 605,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 231
+   },
+   {
+    "mrna_pos": 615,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 237
+   },
+   {
+    "mrna_pos": 620,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 242
+   },
+   {
+    "mrna_pos": 715,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "+",
+    "dna_pos": 328
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610763.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   889,
+   907
+  ],
+  "dna_span": [
+   702,
+   720
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 892,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 705
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 713
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610764.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   210,
+   224
+  ],
+  "dna_span": [
+   390,
+   404
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 218,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610764.1",
+    "strand": "+",
+    "dna_pos": 398
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610764.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   884,
+   908
+  ],
+  "dna_span": [
+   179,
+   203
+  ],
+  "n_mismatch": 4,
+  "edits": [
+   {
+    "mrna_pos": 903,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 198
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 889,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 184
+   },
+   {
+    "mrna_pos": 899,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 194
+   },
+   {
+    "mrna_pos": 900,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 195
+   },
+   {
+    "mrna_pos": 903,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610764.1",
+    "strand": "-",
+    "dna_pos": 198
+   }
+  ]
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610765.1",
+  "strand": "+",
+  "score": 38.0,
+  "mrna_span": [
+   1034,
+   1058
+  ],
+  "dna_span": [
+   41,
+   75
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cob",
+  "dna_record": "HE610765.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   11,
+   21
+  ],
+  "dna_span": [
+   475,
+   485
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610740.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   117,
+   135
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610740.1",
+  "strand": "-",
+  "score": 42.0,
+  "mrna_span": [
+   7,
+   23
+  ],
+  "dna_span": [
+   723,
+   739
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 11,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610740.1",
+    "strand": "-",
+    "dna_pos": 727
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610741.1",
+  "strand": "+",
+  "score": 30.0,
+  "mrna_span": [
+   11,
+   20
+  ],
+  "dna_span": [
+   700,
+   709
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610741.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   777,
+   787
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610742.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   117,
+   135
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610742.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   147,
+   184
+  ],
+  "dna_span": [
+   679,
+   710
+  ],
+  "n_mismatch": 3,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 153,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610742.1",
+    "strand": "-",
+    "dna_pos": 685
+   },
+   {
+    "mrna_pos": 159,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610742.1",
+    "strand": "-",
+    "dna_pos": 691
+   },
+   {
+    "mrna_pos": 176,
+    "mrna": "G",
+    "dna": "T",
+    "dna_record": "HE610742.1",
+    "strand": "-",
+    "dna_pos": 702
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610743.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   117,
+   135
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610743.1",
+  "strand": "-",
+  "score": 36.0,
+  "mrna_span": [
+   18,
+   29
+  ],
+  "dna_span": [
+   717,
+   728
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610744.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   385,
+   403
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610744.1",
+  "strand": "-",
+  "score": 41.0,
+  "mrna_span": [
+   191,
+   224
+  ],
+  "dna_span": [
+   778,
+   818
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 784
+   },
+   {
+    "mrna_pos": 198,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 785
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 784
+   },
+   {
+    "mrna_pos": 198,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 785
+   },
+   {
+    "mrna_pos": 215,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610744.1",
+    "strand": "-",
+    "dna_pos": 809
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610745.1",
+  "strand": "+",
+  "score": 522.0,
+  "mrna_span": [
+   588,
+   761
+  ],
+  "dna_span": [
+   1,
+   174
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610745.1",
+  "strand": "-",
+  "score": 48.0,
+  "mrna_span": [
+   736,
+   751
+  ],
+  "dna_span": [
+   529,
+   544
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610746.1",
+  "strand": "+",
+  "score": 591.0,
+  "mrna_span": [
+   562,
+   761
+  ],
+  "dna_span": [
+   1,
+   200
+  ],
+  "n_mismatch": 1,
+  "edits": [
+   {
+    "mrna_pos": 670,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 109
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 670,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610746.1",
+    "strand": "+",
+    "dna_pos": 109
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610746.1",
+  "strand": "-",
+  "score": 66.0,
+  "mrna_span": [
+   562,
+   583
+  ],
+  "dna_span": [
+   2,
+   23
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610747.1",
+  "strand": "+",
+  "score": 378.0,
+  "mrna_span": [
+   264,
+   389
+  ],
+  "dna_span": [
+   420,
+   545
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610747.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   13,
+   28
+  ],
+  "dna_span": [
+   198,
+   213
+  ],
+  "n_mismatch": 2,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 17,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610747.1",
+    "strand": "-",
+    "dna_pos": 202
+   },
+   {
+    "mrna_pos": 23,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610747.1",
+    "strand": "-",
+    "dna_pos": 208
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610748.1",
+  "strand": "+",
+  "score": 36.0,
+  "mrna_span": [
+   18,
+   29
+  ],
+  "dna_span": [
+   146,
+   157
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610748.1",
+  "strand": "-",
+  "score": 34.0,
+  "mrna_span": [
+   527,
+   564
+  ],
+  "dna_span": [
+   336,
+   362
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 556,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 354
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 533,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 342
+   },
+   {
+    "mrna_pos": 535,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 344
+   },
+   {
+    "mrna_pos": 556,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610748.1",
+    "strand": "-",
+    "dna_pos": 354
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610749.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   294,
+   304
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610749.1",
+  "strand": "-",
+  "score": 36.0,
+  "mrna_span": [
+   466,
+   480
+  ],
+  "dna_span": [
+   250,
+   264
+  ],
+  "n_mismatch": 1,
+  "edits": [
+   {
+    "mrna_pos": 470,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610749.1",
+    "strand": "-",
+    "dna_pos": 254
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 470,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610749.1",
+    "strand": "-",
+    "dna_pos": 254
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610750.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   262,
+   272
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610750.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   136,
+   145
+  ],
+  "dna_span": [
+   36,
+   45
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610751.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   308,
+   318
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610751.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   29,
+   57
+  ],
+  "dna_span": [
+   299,
+   322
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 44,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610751.1",
+    "strand": "-",
+    "dna_pos": 312
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610752.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   481,
+   491
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610752.1",
+  "strand": "-",
+  "score": 40.0,
+  "mrna_span": [
+   29,
+   57
+  ],
+  "dna_span": [
+   472,
+   495
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 44,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610752.1",
+    "strand": "-",
+    "dna_pos": 485
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610753.1",
+  "strand": "+",
+  "score": 522.0,
+  "mrna_span": [
+   588,
+   761
+  ],
+  "dna_span": [
+   1,
+   174
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610753.1",
+  "strand": "-",
+  "score": 48.0,
+  "mrna_span": [
+   736,
+   751
+  ],
+  "dna_span": [
+   99,
+   114
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610754.1",
+  "strand": "+",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   678,
+   688
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610754.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   141,
+   175
+  ],
+  "dna_span": [
+   517,
+   554
+  ],
+  "n_mismatch": 5,
+  "edits": [
+   {
+    "mrna_pos": 154,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 531
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 151,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 528
+   },
+   {
+    "mrna_pos": 154,
+    "mrna": "G",
+    "dna": "A",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 531
+   },
+   {
+    "mrna_pos": 156,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 533
+   },
+   {
+    "mrna_pos": 163,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 542
+   },
+   {
+    "mrna_pos": 164,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610754.1",
+    "strand": "-",
+    "dna_pos": 543
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610755.1",
+  "strand": "+",
+  "score": 591.0,
+  "mrna_span": [
+   562,
+   761
+  ],
+  "dna_span": [
+   1,
+   200
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 640,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610755.1",
+    "strand": "+",
+    "dna_pos": 79
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610755.1",
+  "strand": "-",
+  "score": 66.0,
+  "mrna_span": [
+   562,
+   583
+  ],
+  "dna_span": [
+   1,
+   22
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610756.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   117,
+   135
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610756.1",
+  "strand": "-",
+  "score": 29.0,
+  "mrna_span": [
+   4,
+   32
+  ],
+  "dna_span": [
+   404,
+   435
+  ],
+  "n_mismatch": 3,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 10,
+    "mrna": "C",
+    "dna": "G",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 410
+   },
+   {
+    "mrna_pos": 22,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 425
+   },
+   {
+    "mrna_pos": 27,
+    "mrna": "A",
+    "dna": "G",
+    "dna_record": "HE610756.1",
+    "strand": "-",
+    "dna_pos": 430
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610757.1",
+  "strand": "+",
+  "score": 39.0,
+  "mrna_span": [
+   360,
+   401
+  ],
+  "dna_span": [
+   458,
+   493
+  ],
+  "n_mismatch": 6,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 365,
+    "mrna": "C",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 463
+   },
+   {
+    "mrna_pos": 367,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 465
+   },
+   {
+    "mrna_pos": 370,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 468
+   },
+   {
+    "mrna_pos": 373,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 471
+   },
+   {
+    "mrna_pos": 376,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 474
+   },
+   {
+    "mrna_pos": 378,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610757.1",
+    "strand": "+",
+    "dna_pos": 476
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610757.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   600,
+   621
+  ],
+  "dna_span": [
+   19,
+   40
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 612,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 31
+   },
+   {
+    "mrna_pos": 617,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 36
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 607,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 26
+   },
+   {
+    "mrna_pos": 612,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 31
+   },
+   {
+    "mrna_pos": 617,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610757.1",
+    "strand": "-",
+    "dna_pos": 36
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610758.1",
+  "strand": "+",
+  "score": 42.0,
+  "mrna_span": [
+   349,
+   362
+  ],
+  "dna_span": [
+   471,
+   484
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610758.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   707,
+   716
+  ],
+  "dna_span": [
+   438,
+   447
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610759.1",
+  "strand": "+",
+  "score": 39.0,
+  "mrna_span": [
+   522,
+   557
+  ],
+  "dna_span": [
+   196,
+   225
+  ],
+  "n_mismatch": 2,
+  "edits": [
+   {
+    "mrna_pos": 553,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 221
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 538,
+    "mrna": "A",
+    "dna": "T",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 209
+   },
+   {
+    "mrna_pos": 553,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "+",
+    "dna_pos": 221
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610759.1",
+  "strand": "-",
+  "score": 39.0,
+  "mrna_span": [
+   600,
+   621
+  ],
+  "dna_span": [
+   19,
+   40
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 612,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 31
+   },
+   {
+    "mrna_pos": 617,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 36
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 607,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 26
+   },
+   {
+    "mrna_pos": 612,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 31
+   },
+   {
+    "mrna_pos": 617,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610759.1",
+    "strand": "-",
+    "dna_pos": 36
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610760.1",
+  "strand": "+",
+  "score": 42.0,
+  "mrna_span": [
+   349,
+   362
+  ],
+  "dna_span": [
+   618,
+   631
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610760.1",
+  "strand": "-",
+  "score": 30.0,
+  "mrna_span": [
+   61,
+   73
+  ],
+  "dna_span": [
+   140,
+   152
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 70,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610760.1",
+    "strand": "-",
+    "dna_pos": 149
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610761.1",
+  "strand": "+",
+  "score": 40.0,
+  "mrna_span": [
+   29,
+   57
+  ],
+  "dna_span": [
+   386,
+   409
+  ],
+  "n_mismatch": 1,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 44,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610761.1",
+    "strand": "+",
+    "dna_pos": 399
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610761.1",
+  "strand": "-",
+  "score": 57.0,
+  "mrna_span": [
+   371,
+   389
+  ],
+  "dna_span": [
+   580,
+   598
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610762.1",
+  "strand": "+",
+  "score": 42.0,
+  "mrna_span": [
+   349,
+   362
+  ],
+  "dna_span": [
+   112,
+   125
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610762.1",
+  "strand": "-",
+  "score": 33.0,
+  "mrna_span": [
+   303,
+   313
+  ],
+  "dna_span": [
+   51,
+   61
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610763.1",
+  "strand": "+",
+  "score": 44.0,
+  "mrna_span": [
+   182,
+   199
+  ],
+  "dna_span": [
+   117,
+   135
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610763.1",
+  "strand": "-",
+  "score": 41.0,
+  "mrna_span": [
+   191,
+   224
+  ],
+  "dna_span": [
+   414,
+   454
+  ],
+  "n_mismatch": 3,
+  "edits": [
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 420
+   },
+   {
+    "mrna_pos": 198,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 421
+   }
+  ],
+  "all_mismatch": [
+   {
+    "mrna_pos": 197,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 420
+   },
+   {
+    "mrna_pos": 198,
+    "mrna": "T",
+    "dna": "C",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 421
+   },
+   {
+    "mrna_pos": 215,
+    "mrna": "T",
+    "dna": "G",
+    "dna_record": "HE610763.1",
+    "strand": "-",
+    "dna_pos": 445
+   }
+  ]
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610764.1",
+  "strand": "+",
+  "score": 57.0,
+  "mrna_span": [
+   371,
+   389
+  ],
+  "dna_span": [
+   562,
+   580
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610764.1",
+  "strand": "-",
+  "score": 123.0,
+  "mrna_span": [
+   349,
+   389
+  ],
+  "dna_span": [
+   540,
+   580
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610765.1",
+  "strand": "+",
+  "score": 60.0,
+  "mrna_span": [
+   370,
+   389
+  ],
+  "dna_span": [
+   578,
+   597
+  ],
+  "n_mismatch": 0,
+  "edits": [],
+  "all_mismatch": []
+ },
+ {
+  "gene": "cox3",
+  "dna_record": "HE610765.1",
+  "strand": "-",
+  "score": 34.0,
+  "mrna_span": [
+   115,
+   140
+  ],
+  "dna_span": [
+   30,
+   53
+  ],
+  "n_mismatch": 3,
+  "edits": [],
+  "all_mismatch": [
+   {
+    "mrna_pos": 118,
+    "mrna": "T",
+    "dna": "A",
+    "dna_record": "HE610765.1",
+    "strand": "-",
+    "dna_pos": 33
+   },
+   {
+    "mrna_pos": 129,
+    "mrna": "A",
+    "dna": "C",
+    "dna_record": "HE610765.1",
+    "strand": "-",
+    "dna_pos": 42
+   },
+   {
+    "mrna_pos": 131,
+    "mrna": "C",
+    "dna": "T",
+    "dna_record": "HE610765.1",
+    "strand": "-",
+    "dna_pos": 44
+   }
+  ]
+ }
+]

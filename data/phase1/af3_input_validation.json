@@ -1,0 +1,50 @@
+{
+ "files": {
+  "af3_142_G13975_cob378edit_ZN.json": {
+   "json_ok": true,
+   "name_regex_ok": true,
+   "version": 3,
+   "dialect": "alphafoldserver",
+   "seed": "142001",
+   "tokens": 589,
+   "protein_seq_matches_ORF": true,
+   "useStructureTemplate": false,
+   "rna_seq": "AUCUUUAUUAUA"
+  },
+  "af3_142_G13975_cob378shuf_ZN.json": {
+   "json_ok": true,
+   "name_regex_ok": true,
+   "version": 3,
+   "dialect": "alphafoldserver",
+   "seed": "142002",
+   "tokens": 589,
+   "protein_seq_matches_ORF": true,
+   "useStructureTemplate": false,
+   "rna_seq": "UUUUAUUAUCAA"
+  },
+  "af3_142_G13975_cob382unedA_ZN.json": {
+   "json_ok": true,
+   "name_regex_ok": true,
+   "version": 3,
+   "dialect": "alphafoldserver",
+   "seed": "142003",
+   "tokens": 589,
+   "protein_seq_matches_ORF": true,
+   "useStructureTemplate": false,
+   "rna_seq": "UUAUUAUAUUAA"
+  },
+  "af3_142_G13975_apo_ZN.json": {
+   "json_ok": true,
+   "name_regex_ok": true,
+   "version": 3,
+   "dialect": "alphafoldserver",
+   "seed": "142004",
+   "tokens": 577,
+   "protein_seq_matches_ORF": true,
+   "useStructureTemplate": false,
+   "rna_seq": null
+  }
+ },
+ "ORF_sha256": "ba4321834674d9c27d9dc54db2119ad40b88eabed59cc0e00b5b8dd19081069e",
+ "all_tokens_le_800": true
+}

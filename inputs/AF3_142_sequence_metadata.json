@@ -1,0 +1,73 @@
+{
+ "GEMP01013975_ORF_576aa": {
+  "length": 576,
+  "sha256": "ba4321834674d9c27d9dc54db2119ad40b88eabed59cc0e00b5b8dd19081069e"
+ },
+ "RNA_edit_cob378": {
+  "length": 12,
+  "seq": "AUCUUUAUUAUA",
+  "sha256": "8c8312619fad6acc19de8cc5809fef1ecd580e13b651315c0e65eccdd69d8c93",
+  "composition": {
+   "A": 4,
+   "U": 7,
+   "C": 1
+  }
+ },
+ "RNA_shuf_compmatched": {
+  "length": 12,
+  "seq": "UUUUAUUAUCAA",
+  "sha256": "cf8783e02f1338c75578c4478dc07007c8b2545a6b7a7717202c20f26ef3bdfd",
+  "composition": {
+   "U": 7,
+   "A": 4,
+   "C": 1
+  }
+ },
+ "RNA_uneditedA_cob382": {
+  "length": 12,
+  "seq": "UUAUUAUAUUAA",
+  "sha256": "1630406e2e23774e6b8ab9d915b4db3f9d9a090d7de4cbbd471316290fa4dc1d",
+  "composition": {
+   "U": 7,
+   "A": 5
+  }
+ },
+ "source": {
+  "transcript": "GEMP01013975.1 (TSA GEMP01, EukProt v3 EP00397 transcriptome, Hematodinium sp. SG-2012)",
+  "mt_reference": "HE610722.1 (cob mRNA) positions 367-378 / 371-382; DNA edit proof HE610757.1"
+ },
+ "af3_files": {
+  "af3_142_G13975_cob378edit_ZN.json": {
+   "name": "AF3_142_G13975_cob378edit_ZN",
+   "seed": 142001,
+   "tokens": 589,
+   "desc": "① fusion + predicted target RNA (cob 378 edited-A included) + ZN",
+   "protein_len": 576,
+   "rna": "AUCUUUAUUAUA"
+  },
+  "af3_142_G13975_cob378shuf_ZN.json": {
+   "name": "AF3_142_G13975_cob378shuf_ZN",
+   "seed": 142002,
+   "tokens": 589,
+   "desc": "② fusion + composition-matched shuffled RNA + ZN (negative control)",
+   "protein_len": 576,
+   "rna": "UUUUAUUAUCAA"
+  },
+  "af3_142_G13975_cob382unedA_ZN.json": {
+   "name": "AF3_142_G13975_cob382unedA_ZN",
+   "seed": 142003,
+   "tokens": 589,
+   "desc": "③ fusion + unedited-A (cob 382) RNA + ZN (selectivity control)",
+   "protein_len": 576,
+   "rna": "UUAUUAUAUUAA"
+  },
+  "af3_142_G13975_apo_ZN.json": {
+   "name": "AF3_142_G13975_apo_ZN",
+   "seed": 142004,
+   "tokens": 577,
+   "desc": "④ fusion apo (protein + ZN, no RNA)",
+   "protein_len": 576,
+   "rna": null
+  }
+ }
+}

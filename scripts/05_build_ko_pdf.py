@@ -1,0 +1,956 @@
+#!/usr/bin/env python3
+# 업데이트: 2026-12-28 16:00 KST
+"""05_build_ko_pdf.py — Claude Conjecture #142 (Hematodinium PPR–deaminase fusion) 독립 감사논문
+국문 PDF 빌더 (ReportLab). 결과는 publish/conj142-ppr-deaminase-audit/MANUSCRIPT_KO.pdf.
+
+입력: results/verified_numbers.json (수치는 전부 이 JSON에서 포맷), figures/fig1–fig3 (*.png).
+폰트: reports/assets/fonts/Noto*KR*.ttf.
+"""
+import os
+import json
+
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor, white
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.enums import TA_LEFT, TA_JUSTIFY, TA_RIGHT
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.fonts import addMapping
+from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak,
+                                CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
+                                NextPageTemplate)
+
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS") or "2026-12-28 16:00 KST"
+VERSION = "v1.0.0"
+DATADATE = "2026-12-28"
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PKG = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(PKG))
+FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
+CHART_DIR = os.path.join(PKG, "figures")
+DATA_PATH = os.path.join(PKG, "results", "verified_numbers.json")
+OUT_PDF = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
+
+for name, fn in [
+    ("NotoSansKR", "NotoSansKR-Regular.ttf"),
+    ("NotoSansKR-Medium", "NotoSansKR-Medium.ttf"),
+    ("NotoSansKR-Bold", "NotoSansKR-Bold.ttf"),
+    ("NotoSerifKR-Regular", "NotoSerifKR-Regular.ttf"),
+    ("NotoSerifKR-SemiBold", "NotoSerifKR-SemiBold.ttf"),
+    ("NotoSerifKR-Bold", "NotoSerifKR-Bold.ttf"),
+    ("NotoSerifKR-Black", "NotoSerifKR-Black.ttf"),
+]:
+    pdfmetrics.registerFont(TTFont(name, os.path.join(FONT_DIR, fn)))
+addMapping("NotoSansKR", 0, 0, "NotoSansKR")
+addMapping("NotoSansKR", 1, 0, "NotoSansKR-Bold")
+addMapping("NotoSansKR", 0, 1, "NotoSansKR")
+addMapping("NotoSansKR", 1, 1, "NotoSansKR-Bold")
+addMapping("NotoSerifKR", 0, 0, "NotoSerifKR-Regular")
+addMapping("NotoSerifKR", 1, 0, "NotoSerifKR-Bold")
+
+NAVY = HexColor("#1B2A41")
+NAVY_SOFT = HexColor("#2C4360")
+SLATE = HexColor("#54657A")
+INK = HexColor("#1F2937")
+MUTED = HexColor("#6B7A8C")
+LIGHT = HexColor("#8A97A8")
+RULE = HexColor("#CBD3DD")
+RULE_LIGHT = HexColor("#E1E6EC")
+PANEL = HexColor("#F4F7FA")
+GOLD = HexColor("#C8A45C")
+GOLD_DARK = HexColor("#8A6A2C")
+GREEN = HexColor("#2B6654")
+RED_DARK = HexColor("#8E4139")
+TERRA = HexColor("#B05A3C")
+TERRA_DARK = HexColor("#8D452C")
+TEAL = HexColor("#1F6F8B")
+
+W, H = A4
+LM = 46
+RM = 46
+CONTENT_W = W - LM - RM
+
+# ------------------------------------------------------------------ data
+D = json.load(open(DATA_PATH))
+RGM = D["ranges_means"]
+CMP = D["comparisons"]
+CL = D["clash_analysis"]
+MODELS = D["models"]
+DV = D["delta_vs_apo"]
+ZNG = D["zn_geometry"]
+
+
+def R(cond, key, fmt="{:.2f}"):
+    r = RGM[cond]["ranges"].get(key)
+    if r is None:
+        return "—"
+    return f"{fmt.format(r[0])}–{fmt.format(r[1])}"
+
+
+def M(cond, key, fmt="{:.2f}"):
+    v = RGM[cond]["means"].get(key)
+    if v is None:
+        return "—"
+    return fmt.format(v)
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+# ------------------------------------------------------------------ styles
+S = {}
+S["body"] = ParagraphStyle("body", fontName="NotoSansKR", fontSize=8.35, leading=13.05,
+                           textColor=INK, alignment=TA_JUSTIFY, wordWrap="CJK", spaceAfter=3.4)
+S["abstract"] = ParagraphStyle("abstract", fontName="NotoSansKR", fontSize=8.15, leading=12.7,
+                               textColor=INK, alignment=TA_JUSTIFY, wordWrap="CJK", spaceAfter=3.4)
+S["kw"] = ParagraphStyle("kw", fontName="NotoSansKR", fontSize=7.55, leading=11.3,
+                         textColor=NAVY_SOFT, alignment=TA_LEFT, wordWrap="CJK")
+S["ref"] = ParagraphStyle("ref", fontName="NotoSansKR", fontSize=6.2, leading=8.4,
+                          textColor=INK, alignment=TA_LEFT, wordWrap="CJK", leftIndent=15,
+                          firstLineIndent=-15, spaceAfter=1.3)
+S["caption"] = ParagraphStyle("caption", fontName="NotoSansKR", fontSize=7.2, leading=10.0,
+                              textColor=INK, wordWrap="CJK", alignment=TA_LEFT, spaceAfter=4)
+S["note"] = ParagraphStyle("note", fontName="NotoSansKR", fontSize=6.4, leading=8.9,
+                           textColor=MUTED, wordWrap="CJK", alignment=TA_LEFT, spaceAfter=6, spaceBefore=2.5)
+S["figcap"] = ParagraphStyle("figcap", fontName="NotoSansKR", fontSize=7.15, leading=10.0,
+                             textColor=INK, wordWrap="CJK", alignment=TA_LEFT, spaceBefore=2.5, spaceAfter=5)
+S["h1"] = ParagraphStyle("H1", fontName="NotoSerifKR-Bold", fontSize=16.0, leading=21.0,
+                         textColor=NAVY, wordWrap="CJK", spaceBefore=0, spaceAfter=2, alignment=TA_LEFT)
+S["h1plain"] = ParagraphStyle("H1plain", fontName="NotoSerifKR-Bold", fontSize=16.0, leading=21.0,
+                              textColor=NAVY, wordWrap="CJK", spaceBefore=0, spaceAfter=2, alignment=TA_LEFT)
+S["h2"] = ParagraphStyle("H2", fontName="NotoSerifKR-Bold", fontSize=11.6, leading=15.8,
+                         textColor=NAVY, wordWrap="CJK", spaceBefore=5.5, spaceAfter=2.1, alignment=TA_LEFT,
+                         keepWithNext=1)
+S["cell"] = ParagraphStyle("cell", fontName="NotoSansKR", fontSize=6.9, leading=9.55,
+                           textColor=INK, wordWrap="CJK", alignment=TA_LEFT)
+S["cellr"] = ParagraphStyle("cellr", parent=S["cell"], alignment=TA_RIGHT)
+S["cellh"] = ParagraphStyle("cellh", fontName="NotoSansKR-Bold", fontSize=6.9, leading=9.55,
+                            textColor=white, wordWrap="CJK", alignment=TA_LEFT)
+S["cellf"] = ParagraphStyle("cellf", fontName="NotoSansKR-Bold", fontSize=6.9, leading=9.55,
+                            textColor=NAVY, wordWrap="CJK", alignment=TA_LEFT)
+
+
+class Rule(Flowable):
+    def __init__(self, width, thickness=1.0, color=GOLD, space_before=4, space_after=6, align="left"):
+        Flowable.__init__(self)
+        self.width = width
+        self.thickness = thickness
+        self.color = color
+        self.sb = space_before
+        self.sa = space_after
+        self.align = align
+        self.height = thickness + space_before + space_after
+
+    def draw(self):
+        c = self.canv
+        c.saveState()
+        c.setFillColor(self.color)
+        y = self.sa
+        if self.align == "left":
+            x = 0
+        elif self.align == "center":
+            x = (CONTENT_W - self.width) / 2.0
+        else:
+            x = CONTENT_W - self.width
+        c.rect(x, y, self.width, self.thickness, fill=1, stroke=0)
+        c.restoreState()
+
+
+def P(text, style="body"):
+    return Paragraph(text, S[style])
+
+
+def h1(num, title, need=330):
+    return [CondPageBreak(need),
+            Paragraph(f'<font name="NotoSansKR-Bold" size="8" color="#C8A45C">{num}</font>',
+                      ParagraphStyle("h1num", fontName="NotoSansKR-Bold", fontSize=8.5, leading=11,
+                                     textColor=GOLD, spaceAfter=1)),
+            Paragraph(title, S["h1"]),
+            Rule(64, 2.2, NAVY, 2, 10, "left")]
+
+
+def h2(text):
+    return [CondPageBreak(260), Paragraph(f'<font color="#C8A45C">▍</font> {text}', S["h2"])]
+
+
+def make_table(data, widths, header=True, first_bold=True, font_size=7.4, leading=10.5,
+               aligns=None, zebra=True, header_bg=NAVY, top_pad=1.8, bottom_pad=1.8, pad_lr=3.6):
+    rows = []
+    for i, row in enumerate(data):
+        rr = []
+        for j, val in enumerate(row):
+            if isinstance(val, Paragraph):
+                rr.append(val)
+                continue
+            if header and i == 0:
+                st = S["cellh"]
+            elif j == 0 and first_bold:
+                st = S["cellf"]
+            elif aligns and j < len(aligns) and aligns[j] == "r":
+                st = S["cellr"]
+            else:
+                st = S["cell"]
+            st = ParagraphStyle(st.name + "_x", parent=st, fontSize=font_size, leading=leading)
+            rr.append(Paragraph(str(val), st))
+        rows.append(rr)
+    t = Table(rows, colWidths=widths, repeatRows=1 if header else 0, hAlign="LEFT")
+    cmds = [
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), pad_lr),
+        ("RIGHTPADDING", (0, 0), (-1, -1), pad_lr),
+        ("TOPPADDING", (0, 0), (-1, -1), top_pad),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), bottom_pad),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.4, HexColor("#DCE2E9")),
+        ("LINEABOVE", (0, 0), (-1, 0), 0.9, NAVY),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.9, NAVY),
+        ("BACKGROUND", (0, 0), (-1, 0), header_bg),
+        ("TEXTCOLOR", (0, 0), (-1, 0), white),
+    ]
+    if zebra and len(rows) > 2:
+        for r in range(1, len(rows)):
+            if r % 2 == 0:
+                cmds.append(("BACKGROUND", (0, r), (-1, r), HexColor("#F5F7FA")))
+    if header:
+        cmds.append(("LINEBELOW", (0, 0), (-1, 0), 0.9, NAVY))
+    t.setStyle(TableStyle(cmds))
+    return t
+
+
+def table_block(num, title, table, note=None):
+    items = [Spacer(1, 2),
+             Paragraph(f'<font color="#1B2A41"><b>표 {num}.</b></font>  {title}', S["caption"]),
+             table]
+    items.append(Paragraph(note, S["note"]) if note else Spacer(1, 8))
+    return KeepTogether(items)
+
+
+def table_split(num, title, table, note=None):
+    items = [Spacer(1, 2),
+             Paragraph(f'<font color="#1B2A41"><b>표 {num}.</b></font>  {title}', S["caption"]),
+             table]
+    items.append(Paragraph(note, S["note"]) if note else Spacer(1, 6))
+    return items
+
+
+def figure_block(num, fname, caption, width=None):
+    width = width or CONTENT_W
+    path = os.path.join(CHART_DIR, fname)
+    img = Image(path)
+    ratio = img.imageHeight / img.imageWidth
+    img.drawWidth = width
+    img.drawHeight = width * ratio
+    img.hAlign = "CENTER"
+    return KeepTogether([
+        Spacer(1, 4), img,
+        Paragraph(f'<font color="#1B2A41"><b>그림 {num}.</b></font>  {caption} · 파일: <code>figures/{fname}</code>', S["figcap"]),
+    ])
+
+
+TITLE_KO = "Claude Conjecture #142 독립 컴퓨테이션 감사 — Hematodinium PPR–deaminase 융합의 AF3 20모델"
+
+
+def draw_cover(c, doc):
+    c.saveState()
+    c.setFillColor(HexColor("#FBFAF7"))
+    c.rect(0, 0, W, H, fill=1, stroke=0)
+    c.setFillColor(NAVY)
+    c.rect(0, H - 10, W, 12, fill=1, stroke=0)
+    c.rect(0, 0, 7, H, fill=1, stroke=0)
+
+    c.setFillColor(NAVY)
+    c.setFont("NotoSansKR-Bold", 8.4)
+    c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
+    c.setFillColor(SLATE)
+    c.setFont("NotoSansKR", 7.2)
+    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 빌드(미투고 · DOI pending)")
+    c.setStrokeColor(RULE)
+    c.setLineWidth(0.7)
+    c.line(LM + 4, H - 84, W - LM, H - 84)
+
+    c.setFillColor(NAVY)
+    c.roundRect(LM + 4, H - 126, 500, 22, 2, fill=1, stroke=0)
+    c.setFillColor(white)
+    c.setFont("NotoSansKR-Bold", 6.6)
+    c.drawCentredString(LM + 4 + 250, H - 119.5,
+                        "CLAUDE CONJECTURE #142  ·  HEMATODINIUM PPR–DEAMINASE FUSION GEMP01013975  ·  AF3 4 CONDITIONS × 5 MODELS = 20  ·  TEMPLATE-FREE")
+
+    c.setFillColor(NAVY)
+    c.setFont("NotoSerifKR-Black", 22.4)
+    c.drawString(LM + 2, H - 188, "Claude Conjecture #142")
+    c.setFont("NotoSerifKR-Black", 18.2)
+    c.drawString(LM + 2, H - 224, "독립 컴퓨테이션 감사 — Hematodinium")
+    c.drawString(LM + 2, H - 256, "PPR–deaminase 융합 단백질의 AF3 20모델")
+    c.setFillColor(SLATE)
+    c.setFont("NotoSansKR-Medium", 7.0)
+    c.drawString(LM + 4, H - 280,
+                 "GEMP01013975|+2 (576 aa; PF13041 6반복 · PF14424 12.3 bits · HAE524…CISC549) × 12-nt RNA 3종(편집-A · 조성 동일 셔플 · 비편집-A) + apo_ZN")
+    c.setFillColor(TERRA_DARK)
+    c.setFont("NotoSansKR-Medium", 6.3)
+    c.drawString(LM + 4, H - 297,
+                 "— “C를 포함한 RNA에서 deaminase 모듈 +14~16 안정화 · C 없는 unedited-A RNA에서 −21 붕괴 · 그러나 ZN→RNA 45.6–49.1 Å(활성부위 도달 아님) · has_clash 모순”")
+    c.setFillColor(MUTED)
+    c.setFont("NotoSansKR", 6.4)
+    c.drawString(LM + 4, H - 314,
+                 "체인 검증(20/20): A = 단백질 (576 aa) · B = ZN (1원자) · C = 12 nt RNA (RNA 3작업) — 입력 순서(protein, RNA, ZN)와 다른 AF3 체인 재배치 적발")
+    c.setFillColor(GOLD)
+    c.rect(LM + 4, H - 332, 54, 2.4, fill=1, stroke=0)
+
+    c.setFillColor(NAVY)
+    c.setFont("NotoSansKR-Bold", 8.0)
+    c.drawString(LM + 4, H - 352, "핵심 수치 — AF3 4조건 × 5모델 = 20모델 (전수 재계산)", charSpace=0.6)
+
+    px, py, pw, ph = LM + 4, H - 508, W - 2 * LM - 8, 124
+    c.setFillColor(white)
+    c.setStrokeColor(RULE_LIGHT)
+    c.setLineWidth(0.7)
+    c.roundRect(px, py, pw, ph, 3, fill=1, stroke=1)
+    stats = [
+        ("deam 모듈 pLDDT (450–576)", "78.6–80.4 | 80.3–81.8",
+         "cob382unedA 41.6–45.3 · apo 64.7–65.6\napo 대비 +14.4 / +15.8 vs −21.4", TEAL),
+        ("ZN 이온 pLDDT (chain B)", "84.4–86.2 | 85.8–88.3",
+         "cob382unedA 49.9–52.2 · apo 73.1–73.8\n같은 양방향 분기 (+11.7 / +13.4 / −22.4)", GREEN),
+        ("A–RNA ipTM · PAE 최소", "0.74–0.80 · 3.0–3.8 Å",
+         "shuf 0.73–0.74 · 4.3–4.6 Å\nPAE·RNA pLDDT 5/5 우세, ipTM은 겹침", SLATE),
+        ("has_clash=0.0 vs <2.0 Å", "15/15 모델 <2.0 Å",
+         "151쌍 · 11/15 <1.5 Å · 최소 0.52 Å\nW120 59쌍 · I49 14쌍 · R521 7쌍", TERRA),
+    ]
+    colw = pw / 4.0
+    for i, (nm, val, sub, col) in enumerate(stats):
+        cx = px + colw * i
+        if i > 0:
+            c.setStrokeColor(RULE_LIGHT)
+            c.line(cx, py + 12, cx, py + ph - 12)
+        c.setFillColor(col)
+        c.setFont("NotoSansKR-Bold", 5.9)
+        c.drawString(cx + 7, py + ph - 20, nm)
+        c.setFillColor(NAVY)
+        c.setFont("NotoSerifKR-Bold", 9.4 if len(val) > 17 else 11.2)
+        c.drawString(cx + 6, py + ph - 49, val)
+        c.setFillColor(MUTED)
+        c.setFont("NotoSansKR", 4.5)
+        for k, line in enumerate(sub.split("\n")):
+            c.drawString(cx + 7, py + ph - 66 - k * 8.5, line)
+        c.setFillColor(col)
+        c.rect(cx + 7, py + 14, 28, 1.8, fill=1, stroke=0)
+
+    c.setFillColor(GOLD)
+    c.rect(LM + 4, H - 588, 2.2, 44, fill=1, stroke=0)
+    c.setFillColor(HexColor("#33465C"))
+    c.setFont("NotoSerifKR-Regular", 7.0)
+    c.drawString(LM + 18, H - 548,
+                 "“정확한 주장은 ‘C를 포함한 12-nt RNA에서 deaminase 모듈과 Zn 자리가 접힌 상태로 안정화된다(+14~16)’까지다 — edit vs shuffle의")
+    c.drawString(LM + 18, H - 561,
+                 "A–RNA ipTM은 겹치고(0.74–0.80 vs 0.73–0.74), shuffle의 deaminase/ZN pLDDT가 더 높으며, edit에서도 Zn은 RNA에서 45.6–49.1 Å")
+    c.drawString(LM + 18, H - 574,
+                 "떨어져 활성부위에 닿지 않는다. cob 378 RNA는 1-mismatch 가설 표적이고 원문의 3/17·7/15·5/16 통계는 재현되지 않는다.”  — Ⅳ장")
+    c.setFillColor(SLATE)
+    c.setFont("NotoSansKR", 6.4)
+    c.drawString(LM + 18, H - 588, "본 논문 Ⅳ장 논의 요지")
+
+    c.setFillColor(NAVY)
+    c.setFont("NotoSansKR-Bold", 8.0)
+    c.drawString(LM + 4, H - 604, "가설 판정 한눈에", charSpace=0.6)
+    vx, vy, vw, vh = LM + 4, H - 670, W - 2 * LM - 8, 56
+    c.setFillColor(PANEL)
+    c.setStrokeColor(RULE_LIGHT)
+    c.roundRect(vx, vy, vw, vh, 2, fill=1, stroke=1)
+    verdicts = [
+        ("C=1 RNA ↔ deam 모듈 안정화", "+14~16 (가설)", "edit 78.6–80.4 · shuf 80.3–81.8\napo 64.7–65.6 · unedA 41.6–45.3", GREEN),
+        ("표적 특이성 (edit vs shuf)", "부분 · 기저 특이성 아님", "PAE·RNA·PPR pLDDT 5/5\nA–RNA ipTM 0.74–0.80 vs 0.73–0.74", TEAL),
+        ("활성부위 도달 (ZN→RNA)", "미지지 · 착시 경고", "edit 45.6–49.1 Å · shuf 32.2–39.7 Å\nunedA 5.8–13.6 Å = 폴딩 붕괴 착시", TERRA),
+        ("has_clash = 0.0", "모순 적발", "15/15 <2.0 Å · 151쌍\n최소 0.52 Å (I49–U2)", RED_DARK),
+    ]
+    vw4 = vw / 4.0
+    for i, (h, deg, verdict, col) in enumerate(verdicts):
+        cx = vx + vw4 * i
+        if i > 0:
+            c.setStrokeColor(RULE_LIGHT)
+            c.line(cx, vy + 8, cx, vy + vh - 8)
+        c.setFillColor(col)
+        c.setFont("NotoSansKR-Bold", 6.4)
+        c.drawString(cx + 8, vy + vh - 14, h)
+        c.setFillColor(NAVY)
+        c.setFont("NotoSansKR-Medium", 6.2)
+        c.drawString(cx + 8, vy + vh - 27, deg)
+        c.setFillColor(col)
+        c.setFont("NotoSansKR-Bold", 5.0)
+        for k, line in enumerate(verdict.split("\n")):
+            c.drawString(cx + 8, vy + 17 - k * 7.2, line)
+
+    c.setStrokeColor(RULE)
+    c.setLineWidth(0.7)
+    c.line(LM + 4, 172, W - LM, 172)
+    meta = [
+        ("데이터 기준일", "2026-12-28 (KST)", LM + 4),
+        ("작성일", "2026-12-28", LM + 104),
+        ("업데이트", UPDATE_TS, LM + 176),
+        ("버전", VERSION, LM + 340),
+        ("작성", "Gilboda (@gilboda1), Ph.D.", LM + 394),
+    ]
+    for lab, val, x in meta:
+        c.setFillColor(MUTED)
+        c.setFont("NotoSansKR-Bold", 6.2)
+        c.drawString(x, 152, lab)
+        c.setFillColor(GOLD_DARK if lab == "업데이트" else NAVY)
+        c.setFont("NotoSansKR-Bold" if lab == "업데이트" else "NotoSansKR-Medium", 6.8 if lab != "작성" else 6.0)
+        c.drawString(x, 135, val)
+    c.setFillColor(MUTED)
+    c.setFont("NotoSansKR-Bold", 6.6)
+    c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
+    c.setFillColor(NAVY)
+    c.setFont("NotoSansKR-Medium", 7.2)
+    c.drawString(LM + 4, 89, "로컬 프리프린트 패키지(Preprint, 미투고 · DOI pending) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · 작성: Gilboda (@gilboda1), Ph.D.")
+    c.setFillColor(GOLD_DARK)
+    c.setFont("NotoSansKR-Bold", 5.9)
+    c.drawString(LM + 4, 72,
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  local build / DOI pending")
+    c.setStrokeColor(RULE_LIGHT)
+    c.line(LM + 4, 56, W - LM, 56)
+    c.setFillColor(LIGHT)
+    c.setFont("NotoSansKR", 5.9)
+    c.drawString(LM + 4, 40,
+                 "모든 수치는 scripts/01_analyze_af3_20models.py로 원시 AF3 출력에서 재계산 · AF3 출력은 Output Terms 적용 (좌표 재배포 없음)")
+    c.drawRightString(W - LM, 40, "2026 © Gilboda")
+    c.restoreState()
+
+
+def _header_footer(c, doc):
+    if doc.page == 1:
+        return
+    c.saveState()
+    c.setFillColor(MUTED)
+    c.setFont("NotoSansKR", 6.2)
+    c.drawString(LM, H - 46, "Claude Conjecture #142 독립 감사 · Hematodinium PPR–deaminase 융합 GEMP01013975 · AF3 4조건 20모델")
+    c.drawRightString(W - RM, H - 46, f"PREPRINT · 업데이트 {UPDATE_TS}")
+    c.setStrokeColor(RULE_LIGHT)
+    c.setLineWidth(0.6)
+    c.line(LM, H - 54, W - RM, H - 54)
+    c.line(LM, 46, W - RM, 46)
+    c.setFillColor(LIGHT)
+    c.setFont("NotoSansKR", 5.9)
+    c.drawString(LM, 33,
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 패키지(미투고 · DOI pending)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+    c.setFillColor(SLATE)
+    c.setFont("NotoSansKR-Bold", 7.7)
+    c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
+    c.restoreState()
+
+
+class PaperDoc(BaseDocTemplate):
+    def __init__(self, filename, **kw):
+        BaseDocTemplate.__init__(self, filename, pagesize=A4,
+                                 leftMargin=LM, rightMargin=RM, topMargin=68, bottomMargin=62,
+                                 title=TITLE_KO,
+                                 author="Gilboda (@gilboda1), Ph.D.",
+                                 subject="Claude Conjecture #142 독립 감사 — Hematodinium PPR–deaminase fusion GEMP01013975, AF3 4 conditions x 5 models = 20 models",
+                                 keywords="Claude Conjecture 142; Hematodinium; PPR; deaminase; PF13041; PF14424; GEMP01013975; AlphaFold 3; template-free; shuffle control; apo",
+                                 creator="Gilboda (@gilboda1), Ph.D.")
+        frame_cover = Frame(LM, 56, CONTENT_W, H - 112, id="cover", leftPadding=0, rightPadding=0,
+                            topPadding=0, bottomPadding=0)
+        frame_body = Frame(LM, 56, CONTENT_W, H - 56 - 56, id="body", leftPadding=0, rightPadding=0,
+                           topPadding=0, bottomPadding=0)
+        self.addPageTemplates([
+            PageTemplate(id="cover", frames=[frame_cover], onPage=draw_cover),
+            PageTemplate(id="body", frames=[frame_body], onPage=_header_footer),
+        ])
+
+
+# ------------------------------------------------------------------ content
+def build_story():
+    st = []
+    st.append(NextPageTemplate("body"))
+    st.append(Spacer(1, 1))
+    st.append(PageBreak())
+
+    # ================= abstract =================
+    st.append(Paragraph('<font name="NotoSansKR-Bold" size="8" color="#8C6A2C">ABSTRACT · 초록</font>',
+                        ParagraphStyle("ab_label", fontName="NotoSansKR-Bold", fontSize=8.5, leading=11,
+                                       textColor=GOLD_DARK, spaceAfter=2)))
+    st.append(Paragraph("초록", S["h1plain"]))
+    st.append(Rule(64, 2.2, NAVY, 2, 9, "left"))
+    st.append(P(
+        "<b>배경.</b> Claude Conjecture #142(버전 1, 2026-12-17T16:20:24Z; <code>conjectures.claude.com/genome-gazing/142</code>; "
+        "<code>content_sha256 97dfaa3d…0989a</code>; status conjecture/Open, section gene-editors)는 «기생성 와편모충 <i>Hematodinium</i>이 식물의 PPR 코드를 써서 "
+        "미토콘드리아 RNA 편집 대상 아데노신을 선택할 수 있다»고 제안한다[1]. 동일 저자의 1단계 감사[9]는 공개 기록을 재검증했다: GEMP01 전사체"
+        "(222,656개, EukProt v3 EP00397) 6-frame 스캔에서 PF13041 PPR 배열 + PF14424 deaminase + H-x-E…C-x-x-C 징크 모티프를 가진 <b>융합 family 13개</b>를 회수했고, "
+        "대표 <b>GEMP01013975|+2는 576 aa</b>(PF13041 6반복, PF14424 12.3 bits, <b>HAE524…CISC549</b>)이며, GenBank mRNA/DNA(HE610721–HE610773) 정렬로 "
+        "<b>A→G 15부위 + C→U 7부위</b>(cob 378, cox1 592, cox1 1048 포함)를 독립 확인했다. 2026-12-28 검색한 공개 인덱스에서 #142 선행 독립 감사는 <b>0팀</b>이었다"
+        "(범위 한정 인덱스 진술; 우선권 주장 아님).", "abstract"))
+    st.append(P(
+        "<b>방법.</b> AlphaFold Server v3 복합체 작업 <b>4조건 × 5모델 = 20모델</b>, 전부 <code>useStructureTemplate: false</code>: "
+        "(E) <b>cob378edit</b> — 576 aa GEMP01013975 + 12-nt RNA <code>AUCUUUAUUAUA</code>(cob 367–378, 편집 A 378) + ZN 1개, seed <b>142001</b>; "
+        "(S) <b>cob378shuf</b> — 같은 단백질 + 조성 동일 셔플 <code>UUUUAUUAUCAA</code>(A4·U7·C1) + ZN, seed <b>142002</b>; "
+        "(U) <b>cob382unedA</b> — 같은 단백질 + 비편집-A RNA <code>UUAUUAUAUUAA</code>(cob 371–382, A382 비편집, C=0) + ZN, seed <b>142003</b>; "
+        "(A) <b>apo_ZN</b> — 단백질 + ZN만(RNA 없음), seed <b>142004</b>. "
+        "출력 폴더 4개 모두 <code>templates/</code> 디렉터리 <b>0개</b>, 20/20 mmCIF에서 <code>_ma_template</code> 행 <b>0줄</b>. "
+        "체인 동일성은 모델마다 mmCIF 서열과 full-data 토큰·원자 수로 assert했다: <b>A = 576-aa 단백질, B = ZN(1원자), C = 12-nt RNA</b>(RNA 작업). "
+        "RNA 작업 3건 모두에서 AF3는 제출 순서(protein, RNA, ZN)와 달리 <b>체인을 재배치</b>해 A = 단백질, B = ZN, C = RNA가 되었다. 모든 지표는 mmCIF 좌표·full-data JSON·summary confidences에서 재계산했다.", "abstract"))
+    st.append(P(
+        f"<b>결과.</b> (1) <b>apo 대비 양방향 pLDDT 분기.</b> C-말단 deaminase 모듈(450–576, all-atom 평균 pLDDT)은 cob378edit <b>{R('cob378edit','plddt_deam_module','{:.1f}')}</b>, "
+        f"cob378shuf <b>{R('cob378shuf','plddt_deam_module','{:.1f}')}</b>(둘 다 C=1 RNA)인데, apo_ZN은 {R('apo','plddt_deam_module','{:.1f}')}이고 "
+        f"cob382unedA(C=0 RNA)는 <b>{R('cob382uneda','plddt_deam_module','{:.1f}')}</b>로 붕괴한다 — apo 대비 <b>+{DV['deam_module_plddt']['cob378edit']:.1f} / +{DV['deam_module_plddt']['cob378shuf']:.1f} vs {DV['deam_module_plddt']['cob382uneda']:.1f}</b>. "
+        f"ZN 이온 pLDDT도 같은 분기({R('cob378edit','plddt_zn','{:.1f}')} / {R('cob378shuf','plddt_zn','{:.1f}')} / {R('cob382uneda','plddt_zn','{:.1f}')} / apo {R('apo','plddt_zn','{:.1f}')}; "
+        f"+{DV['zn_plddt']['cob378edit']:.1f} / +{DV['zn_plddt']['cob378shuf']:.1f} / {DV['zn_plddt']['cob382uneda']:.1f}). PPR 배열(50–265)은 4조건 모두 접혀 있고(86.9–91.9), cob378edit에서 가장 높다({R('cob378edit','plddt_ppr_array','{:.1f}')} vs 셔플 {R('cob378shuf','plddt_ppr_array','{:.1f}')}, 5/5 분리). "
+        f"(2) <b>RNA 계면.</b> A–RNA chain-pair ipTM은 {R('cob378edit','pair_iptm_A_RNA')}(edit), {R('cob378shuf','pair_iptm_A_RNA')}(shuf), {R('cob382uneda','pair_iptm_A_RNA')}(unedA); "
+        f"PAE A→RNA 최소 {R('cob378edit','pae_min_A_to_RNA','{:.1f}')} / {R('cob378shuf','pae_min_A_to_RNA','{:.1f}')} / {R('cob382uneda','pae_min_A_to_RNA','{:.1f}')} Å; "
+        f"PAE 중앙값 {R('cob378edit','pae_median_A_to_RNA','{:.1f}')} / {R('cob378shuf','pae_median_A_to_RNA','{:.1f}')} / {R('cob382uneda','pae_median_A_to_RNA','{:.1f}')} Å; "
+        f"RNA pLDDT {R('cob378edit','plddt_rna','{:.1f}')} / {R('cob378shuf','plddt_rna','{:.1f}')} / {R('cob382uneda','plddt_rna','{:.1f}')}. "
+        f"<b>cob378edit은 PAE 최소·PAE 중앙값·RNA pLDDT·PPR pLDDT·단백질 전체 pLDDT에서 셔플을 25/25로 앞서고 5모델 범위가 완전 분리</b>(분리 시 정확 순열확률 1/252)되지만, "
+        f"<b>A–RNA ipTM은 분리되지 않으며</b>(0.74에서 겹침; 23/25 교차쌍) <b>deaminase 모듈·ZN pLDDT는 오히려 셔플이 더 높다</b>({R('cob378shuf','plddt_deam_module','{:.1f}')} vs {R('cob378edit','plddt_deam_module','{:.1f}')}). "
+        f"(3) <b>접힌 상태에서 ZN은 RNA에 닿지 않는다</b> — ZN→RNA 최인접 중원자 거리 {R('cob378edit','zn_rna_min','{:.1f}')} Å(edit), {R('cob378shuf','zn_rna_min','{:.1f}')} Å(shuf); "
+        f"unedA의 {R('cob382uneda','zn_rna_min','{:.1f}')} Å는 <b>폴딩 붕괴 착시</b>(deaminase pLDDT {R('cob382uneda','plddt_deam_module','{:.1f}')}, ZN {R('cob382uneda','plddt_zn','{:.1f}')})이다. "
+        f"(4) <b><code>has_clash = 0.0</code>이 20/20 모델이지만 15/15 RNA 모델에 2.0 Å 미만 단백질–RNA 중원자 쌍이 있다</b>(11/15 &lt;1.5 Å; 151쌍 &lt;2.0 Å, 40쌍 &lt;1.5 Å; "
+        f"최소 0.52 Å — edit m0 I49 CD1–U2 C4). 조건별 쌍 합: edit 42, shuffle 38, unedA 71; 다발 잔기 W120(59쌍), I49(14), H267(8), M300(8), R521(7).", "abstract"))
+    st.append(P(
+        "<b>결론.</b> AF3는 12-nt RNA를 GEMP01013975의 PPR 배열 면에 놓고(A–RNA ipTM 0.66–0.80, PAE 최소 3.0–5.3 Å), "
+        "<b>사이토신을 포함한 RNA(C=1, edit 또는 shuffle)에서 C-말단 deaminase 모듈과 Zn 자리가 apo 대비 +14~16 pLDDT로 안정화</b>되며 "
+        "<b>C가 없는 비편집-A RNA에서는 −21.4로 붕괴</b>하는 것과 연관된다. 그러나 염기 특이적 인식이나 촉매적 배치는 보이지 않는다: "
+        "edit와 shuffle은 A–RNA ipTM 범위가 같고(0.74–0.80 vs 0.73–0.74), shuffle의 deaminase 모듈 pLDDT가 edit보다 높으며, cob378edit에서도 Zn은 RNA에서 "
+        "45.6–49.1 Å 떨어져 활성부위에 닿지 않는다. cob 378 RNA는 <b>1-mismatch 가설 표적</b>(판독 가능 5위치 중 4일치)이며, 원문의 커스텀 점수화(3/17·7/15·5/16 일치)는 "
+        "공개 페이지만으로 재현되지 않는다. 정확한 주장은 <b>«in silico에서 C를 포함한 12-nt RNA가 Zn 자리가 온전한 PPR–deaminase 모듈의 안정화와 상관된다; "
+        "이 모델은 염기 특이적 RNA 인식·활성부위 배치·촉매를 입증하지 않는다»</b>까지다. 습식 실험 없음.", "abstract"))
+    st.append(Spacer(1, 2))
+    st.append(P(
+        "<b>키워드:</b> Claude Conjecture #142 · <i>Hematodinium</i> · PPR–deaminase 융합 · PF13041 · PF14424 · GEMP01013975 · HAE524…CISC549 · "
+        "미토콘드리아 RNA 편집 · AlphaFold 3 · AlphaFold Server · 템플릿-프리 · 조성 동일 셔플 대조 · apo 기저 · 구조 감사", "kw"))
+    st.append(Spacer(1, 8))
+
+    docinfo = [
+        ["항목", "값"],
+        ["제목", "Claude Conjecture #142 독립 컴퓨테이션 감사 — Hematodinium PPR–deaminase 융합 GEMP01013975: 편집-A · 조성 동일 셔플 · 비편집-A 12-nt RNA vs apo_ZN, AF3 4조건 20모델(template-free)"],
+        ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
+        ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · 로컬 git 저장소 <code>publish/conj142-ppr-deaminase-audit/</code>"],
+        ["상태 · DOI", "로컬 preprint 빌드 — 단일 로컬 커밋; <b>외부 push·Release·Zenodo·DOI 없음</b> (local build / DOI pending). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [10])"],
+        ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
+        ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷 + AF3 4작업 출력 저장(2026-12-28)"],
+        ["난제", "Claude Conjecture <b>#142</b> · 버전 1 (2026-12-17T16:20:24Z) · <b>conjecture (Open)</b> · section gene-editors · <code>content_sha256 97dfaa3d…0989a</code> · 관련 174, 93, 84, 148"],
+        ["대표 단백질", "<code>GEMP01013975|+2</code> (GEMP01 TSA; EukProt v3 EP00397, Hematodinium sp. SG-2012), 576 aa · PF13041 6반복(state-7 앵커 52/88/123/159/196/232) · PF14424 534–569 (12.3 bits) · Zn 모티프 HAE524…CISC549–552"],
+        ["AF3 입력", "제출 4작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code>): cob378edit(<b>142001</b>), cob378shuf(<b>142002</b>), cob382unedA(<b>142003</b>), apo_ZN(<b>142004</b>) — 각 5모델 = <b>20모델</b>"],
+        ["템플릿", "<b>4개 출력 폴더 모두 <code>templates/</code> 없음; 20/20 mmCIF에서 <code>_ma_template</code> 행 0</b>"],
+        ["체인 귀속 (모델별 검증)", "<b>A = 단백질(576 aa) · B = ZN(1원자) · C = 12-nt RNA(RNA 3작업)</b> — RNA 작업 3건 모두 입력 순서(protein, RNA, ZN)와 달리 <b>체인 재배치</b>(A=단백질, B=ZN, C=RNA)"],
+        ["라이선스", "문서·표·그림·스크립트·파생 데이터 CC BY 4.0 (<code>LICENSE</code>, <code>LICENSE-DATA</code>) · AF3 파생 지표는 AlphaFold Server Output Terms of Use(<code>terms_of_use.md</code>)"],
+        ["정직성 고지", "검색된 공개 인덱스에서 #142 선행 감사 0팀(우선권 주장 아님); 습식 실험 없음; cob 378 RNA는 1-mismatch 가설 표적; 단일 seed(의사반복); edit vs shuf A–RNA ipTM 미분리·deaminase/ZN pLDDT는 셔플 우세; Zn→RNA 45.6–49.1 Å로 활성부위 도달 아님; unedA 5.8–13.6 Å는 폴딩 붕괴 착시; <code>has_clash = 0.0</code>은 겹침 없음이 아님(15/15 RNA 모델 &lt;2.0 Å); 원문 3/17·7/15·5/16 미재현"],
+    ]
+    st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.8, leading=9.0)))
+
+    verhist = [
+        ["버전", "작성일 · 업데이트", "내용"],
+        ["<b>v1.0.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+         "초기 빌드(로컬 전용 패키지, <code>publish/conj142-ppr-deaminase-audit/</code>; 미투고 · DOI pending). "
+         "Phase 1 재검증 스냅샷(융합 family 13개; GEMP01013975|+2 576 aa, PF13041 6반복, PF14424 12.3 bits, HAE524…CISC549; GenBank 확인 A→G 15 + C→U 7; 선행 감사 0팀). "
+         "<b>AF3 4조건 × 5모델 = 20모델</b>(cob378edit 142001; cob378shuf 142002; cob382unedA 142003; apo_ZN 142004) — 전부 <code>useStructureTemplate: false</code>, "
+         "<code>_ma_template</code> 0행; 출력 mmCIF·토큰 수로 체인 귀속 확인(B=ZN, C=RNA 재배치 적발 포함). "
+         "전 지표 원시 출력에서 재계산 → <code>results/verified_numbers.json</code> (+ CSV). 그림 1–3(300 dpi PNG+PDF), 20모델 전체 표(부록 A), 판정표(부록 B), 용어(부록 C), 국문 PDF."],
+        ["—", f"<b>{UPDATE_TS}</b>",
+         "문서 최종 업데이트 시각 — 표지·문서정보표(표 1)·모든 페이지 머리글/꼬리글·본 버전 이력에 동일 기재. ORCID 0009-0007-7658-6561; AF3 4조건(20모델) 실행 명시."],
+    ]
+    st.append(table_block(2, "버전 이력", make_table(verhist, [40, 102, 361], font_size=6.8, leading=9.0)))
+
+    # ================= Ⅰ. 서론 =================
+    st.extend(h1("Ⅰ", "서론"))
+    st.extend(h2("1.1 난제 #142와 원문이 주장하는 것"))
+    st.append(P(
+        "Claude Conjecture #142(Anthropic, 버전 1, 2026-12-17T16:20:24Z; <code>conjectures.claude.com/genome-gazing/142</code>; status conjecture/Open; "
+        "section gene-editors; <code>content_sha256 97dfaa3dcb8f992d543e3be781dfd8a21893b7d70157d0113f035a79d240989a</code>)는 "
+        "«기생성 와편모충이 식물의 PPR 코드를 써서 미토콘드리아 RNA 편집을 위한 아데노신을 선택할 수 있다»고 적는다[1]. 카드 요지는 "
+        "«<i>Candidate mitochondrial RNA editors — 식물에서 알려진 RNA 인식 코드 아래에서, 소수 융합 단백질의 반복이 편집된 아데노신 바로 상류 염기와 맞는다</i>»이다. "
+        "원문 요약은 <i>Hematodinium</i> 미토콘드리아 mRNA의 광범위한 편집[2], PPR 단백질 역할의 미해결[3–5], 식물 PPR 반복의 편집 상류 서열 특정[8], "
+        "그리고 한 <i>Hematodinium</i> 전사체의 PPR–deaminase 융합에 식물 코드를 적용해 약 1,100개 편집 대상 아데노신 중 각 융합이 고를 것을 예측했다고 말한다. "
+        "세 가지 반복 탐색 프로그램으로 <b>3/17, 7/15, 5/16 융합</b>이 편집된 아데노신에 일치(기대 0.56, 1.0–1.5, 0.37)했고 <b>cox1 427·592·1048</b>이 반복 등장했다고 보고하지만, "
+        "그 페이지는 융합 서열·반복 경계·점수 함수·귀무분포를 공개하지 않으며 <b>구조 예측은 전혀 보고하지 않는다</b>.", "body"))
+    st.extend(h2("1.2 이 감사의 범위 — 4조건 × 5모델 = 20모델"))
+    st.append(P(
+        "1단계 감사[9](패키지 <code>docs/phase1-audit-2026-12-28.md</code>; 기계판독 스냅샷 <code>data/phase1/</code>)는 원자료를 확보해 공개 기록을 재확인했다. "
+        "EukProt v3 EP00397은 GEMP01 TSA(222,656 전사체, 246.5 Mb)이고, 6-frame PF14424 스캔 후 PF13041/PF01535/PF12854/PF13812 스캔으로 "
+        "PF13041 ≥4 반복 + PF14424 ≥10 bits + H-x-E…C-x-x-C를 가진 <b>융합 family 13개</b>를 회수했다. AF3에 쓴 대표는 <b>GEMP01013975|+2</b>(576 aa, 내부 stop 0)로, "
+        "PF13041 6반복(state-7 앵커 52/88/123/159/196/232), <b>PF14424 domain 12.3 bits</b>(534–569), 징크 모티프 <b>HAE524…CISC549</b>, "
+        "보수적 7쌍 코드 판독 <code>5′-AUCU?C-3′</code>을 가진다. GenBank DNA/mRNA 쌍 HE610721–HE610773은 <b>A→G 15부위·C→U 7부위</b>(cob 378, cox1 592, cox1 1048 포함)를 독립 확인했고, "
+        "AFDB 템플릿 순환성 점검은 A0A813FCG5에 비-deaminase 템플릿(5A79, 1ZU1)만 있으며 toxin-type deaminase A0A1Q4R5D6와의 TM-align <b>0.816 / 0.551</b>을 재현했다. "
+        "<b>원문의 커스텀 순위 통계(3/17·7/15·5/16)는 점수화 프로그램과 귀무모델이 비공개여서 재현하지 못했다.</b> "
+        "이 논문은 그 구조적 부분의 2단계 계산 검정이다: AF3 4작업 × 5모델 = <b>20모델</b>(전부 template-free)을 돌리고, 모든 수치를 패키지 스크립트로 출력 mmCIF·full-data·summary에서 재계산했다. "
+        "설계는 12-nt RNA만 다른 세 RNA 작업(모두 ZN 1개 포함 — cob378edit 편집-A 가설 표적 C=1, cob378shuf 조성 동일 셔플 C=1, cob382unedA 비편집-A 대조 C=0)과 "
+        "pLDDT 분기의 기저가 되는 <b>apo_ZN</b>(단백질+ZN, RNA 없음)이다.", "body"))
+
+    # ================= Ⅱ. 방법 =================
+    st.extend(h1("Ⅱ", "방법"))
+    st.extend(h2("2.1 Phase 1 — 공개 기록 재검증 (패키지 스냅샷)"))
+    st.append(P(
+        "Phase 1은 ENA/NCBI TSA(GEMP01 = GEMP01000001–GEMP01222656), NCBI GenBank(<code>HE610721</code>–<code>HE610773</code>), Pfam HMM(PF14424, PF13041, PF01535, PF12854, PF13812), "
+        "AlphaFold DB(<code>A0A813FCG5</code>, <code>A0A1Q4R5D6</code>), 난제 페이지 JSON(<code>page-142-v1.json</code>)을 조회하고 로컬 HMM 스캔(pyhmmer)·6-frame 번역·ORF 복원·군집·정렬을 수행했다. "
+        "§3.1의 모든 Phase 1 수치는 <code>data/phase1/</code> 스냅샷과 1단계 감사 보고서에서 읽었고 손으로 옮겨 적지 않았다.", "body"))
+    st.extend(h2("2.2 AlphaFold Server 작업·입력·템플릿-프리 검증·체인 동일성"))
+    st.append(P(
+        "AlphaFold Server(dialect <code>alphafoldserver</code>, version 3)에 복합체 작업 4건을 제출했다. 단백질 1체인, <code>useStructureTemplate: false</code>, 작업당 5모델. "
+        "패키지 <code>inputs/</code> JSON 4종은 각 작업의 <code>job_request.json</code>과 파싱 동등(4/4; <code>results/verified_numbers.json → input_checks</code>)이다.", "body"))
+    t_in = [
+        ["키", "작업 이름 · seed", "입력 → 출력 체인 (mmCIF 검증)", "서열 · 특징", "토큰", "모델"],
+        ["<b>E</b>", "<code>AF3_142_G13975_cob378edit_ZN</code> · <b>142001</b>", "단백질 + RNA 12 nt + ZN → <b>A=단백질 · B=ZN · C=RNA</b> (재배치)", "cob 367–378 편집-A RNA <code>AUCUUUAUUAUA</code> (A4/U7/C1)", "589", "5"],
+        ["<b>S</b>", "<code>AF3_142_G13975_cob378shuf_ZN</code> · <b>142002</b>", "단백질 + RNA 12 nt + ZN → <b>A=단백질 · B=ZN · C=RNA</b> (재배치)", "조성 동일 셔플 <code>UUUUAUUAUCAA</code> (A4/U7/C1)", "589", "5"],
+        ["<b>U</b>", "<code>AF3_142_G13975_cob382unedA_ZN</code> · <b>142003</b>", "단백질 + RNA 12 nt + ZN → <b>A=단백질 · B=ZN · C=RNA</b> (재배치)", "cob 371–382 비편집-A RNA <code>UUAUUAUAUUAA</code> (A5/U7, C=0)", "589", "5"],
+        ["<b>A</b>", "<code>AF3_142_G13975_apo_ZN</code> · <b>142004</b>", "단백질 + ZN → <b>A=단백질 · B=ZN</b>", "apo 단백질 + ZN 1개 (RNA 없음)", "577", "5"],
+    ]
+    st.append(table_block(3, "AF3 입력과 4조건의 출력 체인(조건당 5모델 = 20모델); 전부 <code>useStructureTemplate: false</code>",
+                          make_table(t_in, [18, 128, 110, 150, 30, 24], font_size=5.9, leading=7.9)))
+    st.append(P(
+        "<b>서열.</b> 단백질(576 aa, GEMP01013975|+2; ORF 서열 SHA-256 <code>ba4321834674…1069e</code>): "
+        "<font name='NotoSansKR' size='5.6'>" + D["protein"]["sequence"] + "</font><br/>"
+        "RNA(각 12 nt): cob378edit <code>AUCUUUAUUAUA</code>(cob 367–378; cob 378은 HE610757로 확인된 편집-A), cob378shuf <code>UUUUAUUAUCAA</code>(조성 A4/U7/C1 동일), "
+        "cob382unedA <code>UUAUUAUAUUAA</code>(cob 371–382, A382 비편집, A5/U7). 편집 표적 8-mer(cob 367–374 <code>ATCTTTAT</code>)는 보수적 코드 판독 <code>AUCU?C??</code>와 "
+        "판독 가능 5위치 중 4일치(1 mismatch, 372 C↔U) — 이 RNA는 <b>1-mismatch 가설 표적</b>이며 확정 표적이 아니다.", "body"))
+    st.append(P(
+        "<b>템플릿-프리 검증.</b> 제출 작업 요청 4/4에서 <code>useStructureTemplate: false</code>; 출력 폴더 4개 모두 <code>templates/</code> 없음; "
+        "20모델 mmCIF 전부에서 문자열 <code>_ma_template</code>이 <b>0회</b>(스크립트로 행별 확인).", "body"))
+    t_ch = [
+        ["역할", "출력 체인 (mmCIF)", "근거 (20/20 모델)", "토큰 · 원자", "판정"],
+        ["단백질", "A", "CA 원자 서열 = GEMP01013975|+2 (576 aa) 완전 일치", "576 · 4420", "통과"],
+        ["ZN 이온", "B", "모델마다 ZN 원자 정확히 1개 (원소 ZN)", "1 · 1", "통과"],
+        ["RNA (E, S, U)", "C", "P 원자 서열 = 입력 12-nt RNA (A/C/G/U)", "12 · 249 (U 251)", "통과"],
+    ]
+    st.append(table_block(4, "체인 동일성 검증 — 출력 mmCIF 서열과 full-data 토큰·원자 수로 확인(20/20 모델)",
+                          make_table(t_ch, [56, 56, 218, 80, 36], font_size=6.4, leading=8.6)))
+    st.append(P(
+        "<b>체인 재배치 적발.</b> RNA 작업 3건(seed 142001–142003)의 제출 순서는 단백질, RNA, ZN(3개 엔티티)이었지만 출력 mmCIF는 "
+        "<b>A = 단백질, B = ZN(1원자), C = RNA(12 nt)</b>이다. apo 작업은 A = 단백질, B = ZN이다. 모든 역할 기반 지표(단백질–RNA, ZN–RNA, ZN–단백질)는 입력 순서를 가정하지 않고 "
+        "검증된 역할 지도로 계산했다.", "body"))
+    st.extend(h2("2.3 지표·접촉 정의·통계"))
+    st.append(P(
+        "모든 지표는 <code>scripts/01_analyze_af3_20models.py</code>가 NumPy로 로컬 AF3 출력에서 재계산해 <code>results/verified_numbers.json</code>에 저장한다. "
+        "<b>AF3 신뢰도:</b> summary_confidences의 ipTM, pTM, ranking_score, <code>has_clash</code>, <code>fraction_disordered</code>, chain_iptm, chain-pair ipTM, chain-pair PAE 최소. "
+        "PAE 최소는 full-data PAE 행렬(tokens A × RNA, A × ZN)에서 재계산하고 summary와 교차 확인(20/20 모델에서 0.15 Å 이내 일치); <b>PAE 중앙값</b>도 A×RNA 행렬에서 보고한다. "
+        "<b>pLDDT:</b> mmCIF B-factor에서. 운용 영역(구간 all-atom 평균 pLDDT): <b>PPR 배열 50–265</b>(216 aa = PF13041 6반복), <b>deaminase 모듈 450–576</b>(127 aa, PF14424 534–569와 Zn 모티프 포함), "
+        "<b>PF14424 hit 534–569</b>, <b>ZN 이온</b>(chain B 단일 원자), <b>RNA</b>(chain C 12 nt 전체 원자), 단백질 전체(all-atom·Cα). "
+        "<b>거리·접촉:</b> mmCIF 중원자 유클리드 거리(수소 없음). «접촉 &lt;4.0 Å» = 단백질–RNA 중원자 쌍; «겹침» = &lt;2.0 Å·&lt;1.5 Å 쌍; 모델별 최소 원자 거리 기록. "
+        "<b>ZN 기하:</b> ZN 이온에서 모티프 H524·E526·C549·C552(HAE…CISC, 배위), H546(HRPC, 비배위), 최근접 단백질 원자, 최근접 RNA 원자(ZN→RNA)까지 거리. "
+        "<b>통계:</b> 조건당 5모델은 한 seed를 공유하는 의사반복이며 생물학적 반복이 아니다. 두 조건(5 vs 5) 비교는 범위·평균·완전 분리(5모델 범위 비겹침)·방향성 교차쌍 수(/25)와 "
+        "분리 시에만 교환가능성 가정의 정확 순열확률(단측 1/252 = 0.00397, 양측 2/252 = 0.00794)을 보고한다. 분리되지 않은 지표에는 p값을 붙이지 않는다. "
+        "<b>Phase 1</b> 수치는 여기서 재계산하지 않고 <code>data/phase1/</code> 스냅샷에서 읽는다.", "body"))
+
+    # ================= Ⅲ. 결과 =================
+    st.extend(h1("Ⅲ", "결과"))
+    st.extend(h2("3.1 Phase 1 — 공개 기록이 확립한 것 (요약)"))
+    t_p1 = [
+        ["항목", "검증값"],
+        ["난제 #142", "버전 1 · 2026-12-17T16:20:24Z · status conjecture (Open) · <code>content_sha256 97dfaa3d…0989a</code> · section gene-editors · 관련 174, 93, 84, 148"],
+        ["선행 독립 감사", "0팀 (2026-12-28 14:26 KST; Zenodo, DataCite, GitHub repo/issues, Europe PMC, Crossref; OpenAlex HTTP 429) — 범위 한정, 우선권 주장 아님"],
+        ["원 전사체", "EukProt v3 EP00397 = GEMP01 TSA: 222,656 전사체, 246,463,055 nt; ≥600 nt 121,534개 → 6-frame 423,143,794 aa"],
+        ["PF14424 스캔", "44 domain (E ≤ 1e-3), gathering threshold 29.6 bits 초과 9, domain score ≥17 bits 28"],
+        ["융합 family", "<b>13개</b> (PF13041 ≥4반복 + PF14424 ≥10 bits + H-x-E…C-x-x-C); 모티프 필터 전 28 군집(90% 동일성); PF14424 점수 상위 4개(42.0/41.6/40.6/40.5 bits)는 PPR 배열이 없어 deaminase-only"],
+        ["대표 융합", "<b>GEMP01013975|+2</b>: 576 aa, 내부 stop 0; PF13041 6반복(state-7 앵커 52/88/123/159/196/232); PF14424 <b>12.3 bits</b>(534–569); Zn 모티프 <b>HAE524…CISC549</b>; 보수적 코드 판독 <code>5′-AUCU?C-3′</code>"],
+        ["형제", "GEMP01010681|+2 610 aa(258 내부 stop)와 576/610 동일 — stop 없는 576 aa 판을 대표로 사용"],
+        ["미토콘드리아 편집 (GenBank DNA, 정렬 score ≥500)", "<b>A→G 15부위</b> — cox1 574, 592, 754, 805, 1048, 1227, 1303; cob 283, 301, 378, 442, 565, 715, 832, 957. <b>C→U 7부위</b> — cox1 476, 720, 1229, 1304; cob 523, 588; cox3 670 (<code>data/phase1/mt_edits_genbank.json</code>에서 재계산)"],
+        ["편집 표적 앵커", "cox1 592, cox1 1048, cob 378은 A→G 확인; cox1 427은 mRNA G이나 이 창을 덮는 GenBank DNA 조각이 없음(원문은 SRA reads 기반)"],
+        ["템플릿 순환성", "AFDB A0A813FCG5 62–262 평균 pLDDT <b>73.73</b>(원문 74), 템플릿은 5A79(BMSV cryo-EM)·1ZU1(Xenopus ZFa)뿐 → deaminase 템플릿 아님; A0A1Q4R5D6 131 aa pLDDT 90.62(원문 91), 템플릿은 APOBEC3G 구조; TM-align <b>0.816 / 0.551</b>, 125 정렬(원문 0.81/0.55, 124)"],
+        ["미재현", "원문 일치 통계 <b>3/17·7/15·5/16</b>(커스텀 점수화·귀무분포 비공개); 8부위 RNA/DNA read 비율(57% vs 0.3%)은 SRA reads 미조회(범위 밖); unfused PPR family 45–65는 군집 미수행"],
+    ]
+    st.append(table_block(5, "Phase 1 핵심 사실(출처: <code>docs/phase1-audit-2026-12-28.md</code>, <code>data/phase1/</code> 스냅샷)",
+                          make_table(t_p1, [90, 413], font_size=6.6, leading=8.8)))
+
+    st.extend(h2("3.2 템플릿-프리 검증과 체인 매핑"))
+    st.append(P(
+        "제출 작업 요청 4/4에서 <code>useStructureTemplate: false</code>; <code>templates/</code> 디렉터리 0개; 20/20 mmCIF 파일에서 <code>_ma_template</code> 행 0개. "
+        "모든 모델에서 <b>A = 576-aa GEMP01013975</b>(CA 서열 동일), <b>B = ZN 원자 1개</b>, <b>C = 제출한 12-nt RNA</b>(P 원자 서열)를 assert했고, 토큰 수 A=576, B=1, C=12(apo: A=576, B=1) "
+        "및 mmCIF 원자 수가 <code>full_data.atom_chain_ids</code>와 일치함을 확인했다. RNA 작업의 제출 순서(단백질, RNA, ZN)는 출력 순서 <b>(A = 단백질, B = ZN, C = RNA)</b>와 다른데, "
+        "이 AF3 체인 재배치는 RNA 모델 15/15에서 확인됐다.", "body"))
+
+    st.extend(h2("3.3 도메인 아키텍처와 apo_ZN 대비 양방향 pLDDT 분기 (그림 1)"))
+    t6 = [
+        ["지표 (5모델 범위; 괄호는 평균)", "<b>E</b> cob378edit · 142001", "<b>S</b> cob378shuf · 142002", "<b>U</b> cob382unedA · 142003", "<b>A</b> apo_ZN · 142004"],
+        ["deaminase 모듈 pLDDT (450–576)", f"<b>{R('cob378edit','plddt_deam_module','{:.1f}')}</b> ({M('cob378edit','plddt_deam_module','{:.1f}')})", f"<b>{R('cob378shuf','plddt_deam_module','{:.1f}')}</b> ({M('cob378shuf','plddt_deam_module','{:.1f}')})", f"<b>{R('cob382uneda','plddt_deam_module','{:.1f}')}</b> ({M('cob382uneda','plddt_deam_module','{:.1f}')})", f"{R('apo','plddt_deam_module','{:.1f}')} ({M('apo','plddt_deam_module','{:.1f}')})"],
+        ["Δ deaminase vs apo (평균)", f"<b>+{DV['deam_module_plddt']['cob378edit']:.1f}</b>", f"<b>+{DV['deam_module_plddt']['cob378shuf']:.1f}</b>", f"<b>{DV['deam_module_plddt']['cob382uneda']:.1f}</b>", "—"],
+        ["ZN 이온 pLDDT (chain B)", f"<b>{R('cob378edit','plddt_zn','{:.1f}')}</b>", f"<b>{R('cob378shuf','plddt_zn','{:.1f}')}</b>", f"<b>{R('cob382uneda','plddt_zn','{:.1f}')}</b>", R('apo', 'plddt_zn', '{:.1f}')],
+        ["Δ ZN vs apo (평균)", f"+{DV['zn_plddt']['cob378edit']:.1f}", f"+{DV['zn_plddt']['cob378shuf']:.1f}", f"{DV['zn_plddt']['cob382uneda']:.1f}", "—"],
+        ["PPR 배열 pLDDT (50–265)", f"<b>{R('cob378edit','plddt_ppr_array','{:.1f}')}</b>", R('cob378shuf', 'plddt_ppr_array', '{:.1f}'), R('cob382uneda', 'plddt_ppr_array', '{:.1f}'), R('apo', 'plddt_ppr_array', '{:.1f}')],
+        ["PF14424 hit pLDDT (534–569)", R('cob378edit', 'plddt_pf14424_hit', '{:.1f}'), R('cob378shuf', 'plddt_pf14424_hit', '{:.1f}'), R('cob382uneda', 'plddt_pf14424_hit', '{:.1f}'), R('apo', 'plddt_pf14424_hit', '{:.1f}')],
+        ["단백질 pLDDT all-atom (Cα)", f"{R('cob378edit','plddt_protein_all','{:.1f}')} ({R('cob378edit','plddt_protein_CA','{:.1f}')})", f"{R('cob378shuf','plddt_protein_all','{:.1f}')} ({R('cob378shuf','plddt_protein_CA','{:.1f}')})", f"{R('cob382uneda','plddt_protein_all','{:.1f}')} ({R('cob382uneda','plddt_protein_CA','{:.1f}')})", f"{R('apo','plddt_protein_all','{:.1f}')} ({R('apo','plddt_protein_CA','{:.1f}')})"],
+        ["전역 ipTM / pTM", f"{R('cob378edit','iptm')} / {R('cob378edit','ptm')}", f"{R('cob378shuf','iptm')} / {R('cob378shuf','ptm')}", f"{R('cob382uneda','iptm')} / {R('cob382uneda','ptm')}", f"{R('apo','iptm')} / {R('apo','ptm')}"],
+        ["chain-pair ipTM A–ZN", f"<b>{R('cob378edit','pair_iptm_A_ZN')}</b>", f"<b>{R('cob378shuf','pair_iptm_A_ZN')}</b>", f"<b>{R('cob382uneda','pair_iptm_A_ZN')}</b>", R('apo', 'pair_iptm_A_ZN')],
+        ["chain-pair ipTM A–RNA", f"<b>{R('cob378edit','pair_iptm_A_RNA')}</b>", R('cob378shuf', 'pair_iptm_A_RNA'), R('cob382uneda', 'pair_iptm_A_RNA'), "—"],
+        ["PAE 최소 A→ZN (중앙값) Å", f"{R('cob378edit','pae_min_A_to_ZN','{:.1f}')} ({R('cob378edit','pae_median_A_to_ZN','{:.1f}')})", f"{R('cob378shuf','pae_min_A_to_ZN','{:.1f}')} ({R('cob378shuf','pae_median_A_to_ZN','{:.1f}')})", f"{R('cob382uneda','pae_min_A_to_ZN','{:.1f}')} ({R('cob382uneda','pae_median_A_to_ZN','{:.1f}')})", f"{R('apo','pae_min_A_to_ZN','{:.1f}')} ({R('apo','pae_median_A_to_ZN','{:.1f}')})"],
+        ["PAE 최소 A→RNA (중앙값) Å", f"<b>{R('cob378edit','pae_min_A_to_RNA','{:.1f}')}</b> ({R('cob378edit','pae_median_A_to_RNA','{:.1f}')})", f"{R('cob378shuf','pae_min_A_to_RNA','{:.1f}')} ({R('cob378shuf','pae_median_A_to_RNA','{:.1f}')})", f"{R('cob382uneda','pae_min_A_to_RNA','{:.1f}')} ({R('cob382uneda','pae_median_A_to_RNA','{:.1f}')})", "—"],
+        ["RNA pLDDT (all atoms)", f"<b>{R('cob378edit','plddt_rna','{:.1f}')}</b>", R('cob378shuf', 'plddt_rna', '{:.1f}'), R('cob382uneda', 'plddt_rna', '{:.1f}'), "—"],
+        ["접촉 &lt;4 Å / &lt;2 Å / &lt;1.5 Å", f"{R('cob378edit','contacts_lt4','{:.0f}')} / {R('cob378edit','contacts_lt2','{:.0f}')} / {R('cob378edit','contacts_lt15','{:.0f}')}", f"{R('cob378shuf','contacts_lt4','{:.0f}')} / {R('cob378shuf','contacts_lt2','{:.0f}')} / {R('cob378shuf','contacts_lt15','{:.0f}')}", f"{R('cob382uneda','contacts_lt4','{:.0f}')} / {R('cob382uneda','contacts_lt2','{:.0f}')} / {R('cob382uneda','contacts_lt15','{:.0f}')}", "—"],
+        ["최소 단백질–RNA 거리 (Å)", R('cob378edit', 'min_prot_rna_dist'), R('cob378shuf', 'min_prot_rna_dist'), R('cob382uneda', 'min_prot_rna_dist'), "—"],
+        ["접촉 잔기 &lt;4 Å", R('cob378edit', 'n_contact_res', '{:.0f}'), R('cob378shuf', 'n_contact_res', '{:.0f}'), R('cob382uneda', 'n_contact_res', '{:.0f}'), "—"],
+        ["ZN→RNA 최인접 거리 (Å)", f"<b>{R('cob378edit','zn_rna_min','{:.1f}')}</b>", f"<b>{R('cob378shuf','zn_rna_min','{:.1f}')}</b>", f"<b>{R('cob382uneda','zn_rna_min','{:.1f}')}</b> (착시)", "—"],
+    ]
+    st.append(table_block(6, "조건별 pLDDT·계면 신뢰도 요약(5모델 범위, 괄호는 평균)",
+                          make_table(t6, [112, 102, 98, 100, 91], font_size=6.0, leading=8.1)))
+    st.append(P(
+        f"<b>deaminase 모듈은 apo 기저를 중심으로 두 방향으로 갈린다(그림 1B).</b> 사이토신을 포함한 RNA 두 조건(E·S, 각 C=1)은 apo_ZN보다 각각 <b>+{DV['deam_module_plddt']['cob378edit']:.1f}</b>, "
+        f"<b>+{DV['deam_module_plddt']['cob378shuf']:.1f}</b> pLDDT 높은 접힌 deaminase 모듈과 연관되지만, C가 없는 비편집-A RNA(U)는 모듈을 <b>{DV['deam_module_plddt']['cob382uneda']:.1f}</b> "
+        f"붕괴시킨다({R('cob382uneda','plddt_deam_module','{:.1f}')} vs apo {R('apo','plddt_deam_module','{:.1f}')}). 같은 분기가 ZN 이온(+11.7 / +13.4 / −22.4)과 "
+        f"단백질 전체 all-atom pLDDT(E {R('cob378edit','plddt_protein_all','{:.1f}')}, S {R('cob378shuf','plddt_protein_all','{:.1f}')}, U {R('cob382uneda','plddt_protein_all','{:.1f}')}, A {R('apo','plddt_protein_all','{:.1f}')})에서도 보인다. "
+        f"<b>PPR 배열 자체(50–265)는 4조건 모두 접혀 있고</b>(E {R('cob378edit','plddt_ppr_array','{:.1f}')}; S {R('cob378shuf','plddt_ppr_array','{:.1f}')}; U {R('cob382uneda','plddt_ppr_array','{:.1f}')}; A {R('apo','plddt_ppr_array','{:.1f}')}), "
+        f"따라서 붕괴는 C-말단 127-aa deaminase 모듈에 국한된다 — PPR 배열은 접힌 가대로 남고, deaminase 모듈과 Zn 자리는 RNA에 사이토신이 없을 때만 신뢰도를 잃는다.", "body"))
+    st.append(P(
+        "<b>분기에 대한 정직한 독해.</b> 이 분기는 12-nt RNA의 C 존재(E·S: C=1, U: C=0)와 상관되지만 edit와 shuffle은 C=1을 <b>공유</b>하고, 이 지표에서 셔플이 더 약하지 않다 — "
+        "셔플의 deaminase 모듈 pLDDT(80.3–81.8)와 ZN pLDDT(85.8–88.3)는 edit(78.6–80.4; 84.4–86.2)보다 <b>오히려 높다</b>(교차쌍 0/25, 2/25가 edit 우세). "
+        "조건당 한 seed(5 의사반복 모델)로는 C=1 vs C=0 대비가 <b>가설</b>(RNA 조성 의존적 deaminase 모듈 안정화)일 뿐 염기 특이적 효과와 분리되지 않으며, "
+        "추가 seed나 습식 실험 없이는 seed 간 변동과 구분할 수 없다.", "body"))
+    st.append(figure_block(1, "fig1_domain_and_ppr_scores.png",
+                           "AF3 #142 — (A) GEMP01013975|+2 (576 aa) 도메인 아키텍처: PF13041 PPR 배열 50–265(6반복, state-7 앵커 52/88/123/159/196/232) · linker 266–449 · "
+                           "deaminase 모듈 450–576(PF14424 534–569, 12.3 bits) · Zn 모티프 HAE524…CISC549–552. "
+                           "(B) deaminase 모듈 pLDDT, (C) ZN 이온 pLDDT, (D) PPR 배열 pLDDT — 4조건 × 5모델 점플롯(점 = 모델, 굵은 선 = 평균, 하단 라벨 = apo 대비 평균 차). "
+                           "기저 apo_ZN 대비 C=1 RNA 두 조건은 +14.4 / +15.8, C=0 비편집-A RNA는 −21.4의 양방향 분기. 출처: results/verified_numbers.json.", width=CONTENT_W))
+
+    st.extend(h2("3.4 RNA 계면 — ipTM·PAE·RNA pLDDT (그림 2)"))
+    t7 = [
+        ["지표 (5모델 범위; 평균)", "<b>E</b> cob378edit", "<b>S</b> cob378shuf", "<b>U</b> cob382unedA"],
+        ["chain-pair ipTM A–RNA", f"<b>{R('cob378edit','pair_iptm_A_RNA')}</b> ({M('cob378edit','pair_iptm_A_RNA')})", f"{R('cob378shuf','pair_iptm_A_RNA')} ({M('cob378shuf','pair_iptm_A_RNA')})", f"{R('cob382uneda','pair_iptm_A_RNA')} ({M('cob382uneda','pair_iptm_A_RNA')})"],
+        ["PAE 최소 A→RNA (Å)", f"<b>{R('cob378edit','pae_min_A_to_RNA','{:.1f}')}</b>", R('cob378shuf', 'pae_min_A_to_RNA', '{:.1f}'), R('cob382uneda', 'pae_min_A_to_RNA', '{:.1f}')],
+        ["PAE 중앙값 A→RNA (Å)", f"<b>{R('cob378edit','pae_median_A_to_RNA','{:.1f}')}</b>", R('cob378shuf', 'pae_median_A_to_RNA', '{:.1f}'), R('cob382uneda', 'pae_median_A_to_RNA', '{:.1f}')],
+        ["PAE 최소 RNA→A (Å)", R('cob378edit', 'pae_min_RNA_to_A', '{:.1f}'), R('cob378shuf', 'pae_min_RNA_to_A', '{:.1f}'), R('cob382uneda', 'pae_min_RNA_to_A', '{:.1f}')],
+        ["RNA pLDDT (all atoms)", f"<b>{R('cob378edit','plddt_rna','{:.1f}')}</b>", R('cob378shuf', 'plddt_rna', '{:.1f}'), R('cob382uneda', 'plddt_rna', '{:.1f}')],
+        ["RNA pLDDT (P atoms)", R('cob378edit', 'plddt_rna_P', '{:.1f}'), R('cob378shuf', 'plddt_rna_P', '{:.1f}'), R('cob382uneda', 'plddt_rna_P', '{:.1f}')],
+        ["접촉 &lt;4 Å", R('cob378edit', 'contacts_lt4', '{:.0f}'), R('cob378shuf', 'contacts_lt4', '{:.0f}'), R('cob382uneda', 'contacts_lt4', '{:.0f}')],
+        ["접촉 잔기 &lt;4 Å", R('cob378edit', 'n_contact_res', '{:.0f}'), R('cob378shuf', 'n_contact_res', '{:.0f}'), R('cob382uneda', 'n_contact_res', '{:.0f}')],
+    ]
+    st.append(table_block(7, "A–RNA 계면 지표(5모델 범위, 괄호는 평균)",
+                          make_table(t7, [120, 128, 128, 127], font_size=6.3, leading=8.5)))
+    st.append(P(
+        "세 12-nt RNA 모두 PPR 배열 면에 접촉한다(4 Å 이내 단백질 잔기 37–54개; RNA 뉴클레오타이드 1–12가 편집 m0의 12번을 빼고 전부 접촉). "
+        "계면은 세 RNA 작업 모두 중등도 신뢰도(A–RNA ipTM 0.66–0.80; PAE 최소 3.0–5.3 Å)이지만, <b>edit vs shuffle 특이성 대비는 갈린다</b>: "
+        "edit는 PAE 최소(3.0–3.8 vs 4.3–4.6 Å; 완전 분리, 교차쌍 25/25, 정확 순열확률 p = 1/252), PAE 중앙값(10.6–12.1 vs 13.3–14.1 Å; 완전 분리), "
+        "RNA pLDDT(63.1–72.4 vs 57.9–60.2; 완전 분리), PPR pLDDT(91.0–91.9 vs 87.9–89.0; 완전 분리), 단백질 전체 pLDDT에서 앞서며, "
+        "<b>A–RNA ipTM은 분리되지 않는다</b>(0.74–0.80 vs 0.73–0.74; 교차쌍 23/25, 0.74에서 겹침) — 그리고 셔플의 deaminase 모듈/ZN pLDDT가 더 높다. "
+        "unedA는 RNA pLDDT에서 edit보다 나쁘지만(교차쌍 24/25; 55.2–64.1) A–RNA ipTM은 둘 다와 겹치고(0.66–0.75), "
+        "<b>접촉 면적이 가장 크다</b>(&lt;4 Å 488접촉) — 폴딩이 풀린 deaminase 모듈이 RNA에 비특이적으로 감기 때문이다.", "body"))
+    st.append(figure_block(2, "fig2_rna_interface_and_pae.png",
+                           "AF3 #142 — RNA 계면과 PAE: cob378edit vs cob378shuf vs cob382unedA (3조건 × 5모델 = 15 RNA 모델). "
+                           "(A) chain-pair A–RNA ipTM(겹침 — 완전 분리 아님), (B) PAE 최소 A→RNA(edit &lt; shuf 25/25, 완전 분리, p = 1/252), "
+                           "(C) PAE 중앙값 A→RNA(edit &lt; shuf 25/25, 완전 분리), (D) RNA pLDDT(edit &gt; shuf 25/25, 완전 분리; unedA 55.2–64.1). "
+                           "출처: results/verified_numbers.json.", width=CONTENT_W))
+
+    st.extend(h2("3.5 ZN 배위 기하와 ZN→RNA 거리 (그림 3A·D)"))
+    t8 = [
+        ["ZN 거리 (Å) · 5모델 범위", "<b>E</b> cob378edit", "<b>S</b> cob378shuf", "<b>U</b> cob382unedA", "<b>A</b> apo_ZN"],
+        ["ZN–H524 (HAE)", R('cob378edit', 'zn_H524'), R('cob378shuf', 'zn_H524'), R('cob382uneda', 'zn_H524'), R('apo', 'zn_H524')],
+        ["ZN–E526 (HAE)", R('cob378edit', 'zn_E526'), R('cob378shuf', 'zn_E526'), R('cob382uneda', 'zn_E526'), R('apo', 'zn_E526')],
+        ["ZN–C549 (CISC)", R('cob378edit', 'zn_C549'), R('cob378shuf', 'zn_C549'), R('cob382uneda', 'zn_C549'), R('apo', 'zn_C549')],
+        ["ZN–C552 (CISC)", R('cob378edit', 'zn_C552'), R('cob378shuf', 'zn_C552'), R('cob382uneda', 'zn_C552'), R('apo', 'zn_C552')],
+        ["ZN–H546 (HRPC, 비배위)", R('cob378edit', 'zn_H546'), R('cob378shuf', 'zn_H546'), R('cob382uneda', 'zn_H546'), R('apo', 'zn_H546')],
+        ["ZN–최근접 단백질 원자", R('cob378edit', 'zn_protein_min'), R('cob378shuf', 'zn_protein_min'), R('cob382uneda', 'zn_protein_min'), R('apo', 'zn_protein_min')],
+        ["<b>ZN–최근접 RNA 원자</b>", f"<b>{R('cob378edit','zn_rna_min')}</b>", f"<b>{R('cob378shuf','zn_rna_min')}</b>", f"<b>{R('cob382uneda','zn_rna_min')}</b>", "—"],
+        ["ZN pLDDT", R('cob378edit', 'plddt_zn', '{:.1f}'), R('cob378shuf', 'plddt_zn', '{:.1f}'), R('cob382uneda', 'plddt_zn', '{:.1f}'), R('apo', 'plddt_zn', '{:.1f}')],
+    ]
+    st.append(table_block(8, "ZN 이온 기하(5모델 범위, Å; pLDDT는 0–100)",
+                          make_table(t8, [122, 100, 100, 100, 81], font_size=6.3, leading=8.5)))
+    st.append(P(
+        "<b>Zn 자리는 deaminase 모듈이 접혀 있는 곳에서 온전하다.</b> E·S·apo에서 ZN 이온은 HAE(H524, E526)와 CISC(C549, C552) 모티프에 배위한다"
+        "(최근접 단백질 원자 1.68–2.20 Å; CxxC 1.79–2.18 Å; H546은 7.8–8.5 Å로 비배위). unedA에서는 배위가 느슨해진다(최근접 1.85–2.31 Å; H524 2.23–3.92 Å; E526 3.33–4.14 Å) — "
+        "pLDDT 붕괴와 함께.", "body"))
+    st.append(P(
+        "<b>RNA에 대한 활성부위 도달 없음.</b> 접힌 edit·shuffle 모델에서 ZN 이온은 최근접 RNA 원자에서 <b>45.6–49.1 Å</b>(E), <b>32.2–39.7 Å</b>(S) 떨어져 있다 — "
+        "RNA는 PPR 배열에 있고 deaminase 모듈은 그와 떨어진 C-말단 모듈이다. 짧아 보이는 unedA 거리(<b>5.8–13.6 Å</b>)는 <b>폴딩 붕괴 착시</b>다: "
+        "unedA의 deaminase 모듈은 pLDDT 41.6–45.3, ZN pLDDT 49.9–52.2로 풀려 있어 Zn이 풀린 사슬 안에서 RNA 쪽으로 끌려온 것이지 RNA에 결합한 것이 아니다"
+        "(그림 3D: 짧은 ZN→RNA 거리는 deaminase 모듈 pLDDT가 ~43인 곳에서만 나타난다).", "body"))
+
+    st.extend(h2("3.6 <code>has_clash = 0.0</code> vs 2.0 Å 미만 중원자 겹침 (그림 3B·C)"))
+    t9 = [
+        ["조건", "has_clash = 0", "최소 거리 &lt;2.0 Å 모델", "겹침 &lt;2 Å 쌍(합)", "겹침 &lt;1.5 Å 쌍(합)", "최소 거리 범위 (Å)", "모델당 쌍 범위"],
+        ["E cob378edit", "5/5", "5/5", "42", "9", R('cob378edit', 'min_prot_rna_dist'), "4–18"],
+        ["S cob378shuf", "5/5", "5/5", "38", "10", R('cob378shuf', 'min_prot_rna_dist'), "3–12"],
+        ["U cob382unedA", "5/5", "5/5", "71", "21", R('cob382uneda', 'min_prot_rna_dist'), "3–23"],
+        ["A apo_ZN (RNA 없음)", "5/5", "—", "—", "—", "—", "—"],
+        ["<b>합계 (20모델; RNA 15)</b>", f"<b>{CL['n_models_has_clash_0']}/20</b>", f"<b>{CL['n_models_min_dist_lt2']}/15</b>", f"<b>{CL['total_sub2_pairs']}</b>", f"<b>{CL['total_sub15_pairs']}</b>", "<b>0.52</b>", "3–23"],
+    ]
+    st.append(table_block(9, "<code>has_clash</code> 플래그와 재계산 중원자 겹침(단백질–RNA) — 20모델(RNA 15모델)",
+                          make_table(t9, [76, 56, 72, 68, 68, 78, 55], font_size=6.2, leading=8.4)))
+    st.append(P(
+        "• AF3 <code>summary_confidences.has_clash</code>는 <b>20/20 모델 0.0</b>(<code>fraction_disordered</code> 0.00–0.02)이다.<br/>"
+        "• mmCIF 중원자 좌표로 재계산하면 <b>RNA 모델 15/15에 2.0 Å 미만 단백질–RNA 원자쌍</b>(총 151쌍), <b>11/15에 1.5 Å 미만 쌍</b>(40쌍), 전체 최소 <b>0.52 Å</b>가 있다"
+        "(cob378edit m0: I49 CD1–U2 C4). 조건별로 edit 42쌍(4–18/모델; 최소 0.52–1.78 Å), shuffle 38쌍(3–12; 0.71–1.58 Å), unedA 71쌍(3–23; 0.75–1.57 Å). apo 작업은 RNA가 없어 단백질–RNA 쌍이 없다.<br/>"
+        "• 151쌍 전체의 다발 잔기: <b>W120(59)</b>, I49(14), H267(8), M300(8), R521(7), K240(5), I85(4), E95(4), I193(4), R486(4). "
+        "전형적 예: edit m0 I49 CD1–U2 C4 0.52 Å; edit m2 K204 NZ–A10 OP1 1.17 Å; shuffle m4 I85 CG2–U3 O2 0.71 Å; unedA m1 R521 NH2–A12 N1 0.75 Å; unedA m2 W120 CZ3–A3 N1 0.77 Å.<br/>"
+        "• 따라서 <code>has_clash</code> 플래그는 이 겹침을 포착하지 못한다; 정적 AF3 인터페이스를 «겹침 없음»으로 문자 그대로 읽지 않도록 명시한다.", "body"))
+    st.append(figure_block(3, "fig3_zn_distance_and_clash_audit.png",
+                           "AF3 #142 — (A) ZN→12-nt RNA 최인접 거리(edit 45.6–49.1 Å; shuf 32.2–39.7 Å; unedA 5.8–13.6 Å — 폴딩 붕괴 착시 경고), "
+                           "(B) has_clash = 0.0(20/20) vs 재계산 최소 단백질–RNA 거리(점선 2.0 Å·1.5 Å; RNA 15/15 &lt;2.0 Å, 11/15 &lt;1.5 Å), "
+                           "(C) 모델별 2.0 Å 미만 중원자 쌍 수(합 151쌍; 40쌍 &lt;1.5 Å; 다발 잔기 W120 59쌍), "
+                           "(D) deaminase 모듈 pLDDT vs ZN→RNA 거리 산점도 — 짧은 ZN–RNA 거리는 붕괴한 deaminase(pLDDT ~43)에서만 나타난다. 출처: results/verified_numbers.json.", width=CONTENT_W))
+
+    st.extend(h2("3.7 두 조건 비교와 정확 순열 통계"))
+    t10 = [
+        ["비교", "지표", "A 범위", "B 범위", "완전 분리", "A&gt;B 교차쌍 /25"],
+    ]
+    rows10 = [("edit_vs_shuf", "E vs S"), ("edit_vs_uneda", "E vs U"), ("shuf_vs_uneda", "S vs U"), ("edit_vs_apo", "E vs A"), ("uneda_vs_apo", "U vs A")]
+    keys10 = [("pair_iptm_A_RNA", "{:.2f}"), ("pae_min_A_to_RNA", "{:.1f}"), ("pae_median_A_to_RNA", "{:.1f}"),
+              ("plddt_rna", "{:.1f}"), ("plddt_ppr_array", "{:.1f}"), ("plddt_deam_module", "{:.1f}"),
+              ("plddt_zn", "{:.1f}"), ("pair_iptm_A_ZN", "{:.2f}"), ("zn_rna_min", "{:.1f}")]
+    for nm, lab in rows10:
+        for k, fmt in keys10:
+            e = CMP[nm].get(k)
+            if not e:
+                continue
+            a = e["range_a"]
+            b = e["range_b"]
+            t10.append([lab, k, f"{fmt.format(a[0])}–{fmt.format(a[1])}", f"{fmt.format(b[0])}–{fmt.format(b[1])}",
+                        "<b>예</b>" if e["complete_separation"] else "아니오", str(e["n_cross_pairs_a_gt_b"])])
+    st.append(table_block(10, "두 조건 비교(5 vs 5모델; 완전 분리 = 범위 비겹침; 분리 시에만 정확 순열확률 단측 1/252 = 0.00397, 양측 2/252 = 0.00794)",
+                          make_table(t10, [60, 108, 76, 76, 62, 121], font_size=6.0, leading=8.0)))
+
+    # ================= Ⅳ. 논의 =================
+    st.extend(h1("Ⅳ", "논의 — AF3가 지지하는 것과 지지하지 않는 것"))
+    st.append(P(
+        "<b>1. 지지되는 것.</b> AF3는 잘 접힌 PPR 배열(잔기 50–265, pLDDT 86.9–91.9)을 주고 세 RNA 작업 모두에서 12-nt RNA를 그 안쪽 면에 놓는다"
+        "(A–RNA ipTM 0.66–0.80; PAE 최소 3.0–5.3 Å; 단백질 잔기 37–54개·RNA 뉴클레오타이드 11–12개 접촉). C-말단 deaminase 모듈의 Zn 자리는 edit·shuffle·apo에서 구조적으로 온전하다"
+        "(H524 1.7–2.1 Å, E526 2.7–3.3 Å, C549 2.3–2.5 Å, C552 1.7–2.2 Å; CxxC 1.68–2.18 Å). deaminase 모듈은 <b>결합한 12-nt RNA가 사이토신을 포함할 때 안정화된 상태</b>"
+        "(edit +14.4, shuffle +15.8 vs apo 65.1)이고 <b>RNA에 C가 없으면 붕괴</b>(unedA 41.6–45.3, −21.4; ZN 49.9–52.2)한다.", "body"))
+    st.append(P(
+        "<b>2. 지지되지 않는 것 — 염기 특이적 인식.</b> 편집 표적 RNA와 조성 동일 셔플은 염기 조성이 같고 A–RNA ipTM 범위도 같다(0.74–0.80 vs 0.73–0.74; 교차쌍 23/25, 범위 겹침). "
+        "edit는 PAE 최소·중앙값, RNA pLDDT, PPR pLDDT에서 shuffle보다 낫지만(완전 5/5 분리; p = 1/252), <b>deaminase 모듈·ZN pLDDT에서는 더 나쁘고</b>(교차쌍 0/25, 2/25), "
+        "접촉 수(321 vs 351쌍 &lt;4 Å)에서 다르지 않다. 즉 edit를 선호하는 계면 지표들은 계면 기하의 소폭 개선을 설명할 뿐 특이적 인식 신호가 아니다 — "
+        "편집 RNA가 1-mismatch 표적(판독 가능 코드 위치 4/5)이라는 점은 정확히 이런 미미한 선호를 예상하게 한다. "
+        "비편집-A RNA(C=0)는 접촉 면적이 가장 크지만(488쌍) 폴딩이 풀린 deaminase 모듈이 RNA 위에 비특이적으로 감긴 기하이므로 더 강한 결합으로 읽으면 안 된다.", "body"))
+    st.append(P(
+        "<b>3. 자기반증 ① — 활성부위 도달 없음.</b> 가장 잘 뒷받침되는 조건(cob378edit)에서도 ZN 이온은 최근접 RNA 원자에서 <b>45.6–49.1 Å</b>(shuffle 32.2–39.7 Å; apo는 RNA 없음) 떨어져 있다. "
+        "따라서 촉매 Zn 자리는 RNA에 접촉하지 않으며, 이 모델은 아데노신이 deaminase 활성부위에 놓인 모습을 보여주지 않는다. unedA의 짧은 ZN→RNA 거리(5.8–13.6 Å)는 "
+        "폴딩 붕괴한 deaminase 모듈(pLDDT 41.6–45.3)이 RNA 위로 끌려온 결과이지 촉매의 증거가 아니다. 이 20모델에서 «활성부위 도달»을 주장하면 거짓이다.", "body"))
+    st.append(P(
+        "<b>4. 자기반증 ② — C=1 안정화 vs 단일 seed 변동성.</b> ±14~16 vs −21 분기는 조건당 한 seed(각 5 의사반복 모델)에 기초한다. C=1 두 조건(edit·shuffle)은 부호와 크기가 일치하고"
+        "(+14.4, +15.8; 두 독립 seed 142001·142002로 일관), C=0 조건(seed 142003)은 붕괴하지만, 추가 seed와 습식 RNA 결합 검정 없이는 "
+        "C=1 vs C=0 대비가 <b>가설</b>(RNA 조성 의존적 deaminase 모듈 안정화)로 남는다. 또한 염기 특이적 인식과도 구분되지 않는다 — 두 C=1 RNA 모두 모듈을 똑같이 안정화한다.", "body"))
+    st.append(P(
+        "<b>5. 자기반증 ③ — <code>has_clash = 0.0</code>은 겹침 없음이 아니다.</b> 20모델 전부가 <code>has_clash = 0.0</code>을 보고하지만 RNA 15모델 전부에 2.0 Å 미만 단백질–RNA 중원자쌍이 있다"
+        "(151쌍; 40쌍 &lt;1.5 Å; 최소 0.52 Å). 독립 감사들에서 반복된 실패 양식[10]과 같으며 여기서 정량적으로 보고한다; AF3 clash 플래그는 정적 인터페이스가 입체화학적으로 깨끗하다는 근거로 쓸 수 없다.", "body"))
+    st.append(P(
+        "<b>6. 자기반증 ④ — Phase 1 재현 한계: 원문 통계 미재현.</b> 난제 페이지는 <b>3/17, 7/15, 5/16</b> 융합 일치(기대 0.56, 1.0–1.5, 0.37)와 8부위 RNA/DNA read 비율(57% vs 0.3%)을 보고하지만, "
+        "반복 탐색 프로그램·점수 함수·귀무분포가 공개되지 않아 페이지만으로는 재현할 수 없고, 8부위 SRA read 세기는 여기서 다시 조회하지 않았다. "
+        "Phase 1이 재현한 것은 서열 수준 근거다: 융합 family 13개, GEMP01013975|+2(576 aa, PF13041 6반복, PF14424 12.3 bits, HAE524…CISC549), "
+        "cob 378·cox1 592·cox1 1048을 포함한 GenBank 확인 A→G 15 + C→U 7부위.", "body"))
+    st.append(P(
+        "<b>7. 자기반증 ⑤ — cob 378 RNA는 1-mismatch 가설 표적.</b> 12-nt 편집 RNA는 cob 367–378과 편집 A 378, 3-nt 간격(식물 4-nt 규칙 −1)으로, 난제 페이지 배치를 따른 가설 표적이다. "
+        "상류 8염기는 보수적 코드 판독 <code>AUCU?C??</code>와 판독 가능 5위치 중 4일치(372 C↔U mismatch)다. 따라서 AF3 결과는 <b>가설 표적의 양립성 검정</b>이지 "
+        "PPR 코드의 독립 확증이 아니다. 12-nt RNA는 다중 반복 PPR 코드(6반복, ~6염기) 평가에 짧고, 모델은 3-nt 간격 규칙을 해상하지 못한다.", "body"))
+    st.append(P(
+        "<b>8. 주장을 진전시킬 것.</b> (i) 조건별 추가 seed AF3 작업(C=1 vs C=0 분기 검정); (ii) 판독된 반복 배열에서 얻은 0-mismatch 표적; "
+        "(iii) 소재 전체 길이·생리적 간격 RNA 기질(배열 발자국 이상)과 반복 변이 대조; (iv) <b>습식 RNA 결합(EMSA)·Zn 의존 deaminase 활성·편집 검정</b> — AF3는 ΔG도 촉매도 주지 않는다; "
+        "(v) 저자의 반복 탐색·점수화 코드 공개(3/17·7/15·5/16 재계산).", "body"))
+
+    # ================= Ⅴ. 한계 =================
+    st.extend(h1("Ⅴ", "한계와 정직한 범위"))
+    st.append(P(
+        "1. <b>습식 실험·화학 없음.</b> AF3 점수(ipTM/pTM/PAE/pLDDT)는 신뢰도 추정이지 친화도가 아니다; 결합·Zn 의존 탈아미노화·RNA 편집 검정은 하지 않았다.<br/>"
+        "2. <b>조건당 한 seed</b>(142001–142004)이며 5모델은 의사반복으로 독립 생물학적 반복이 아니다. 5 vs 5 범위 분리의 정확 순열확률 1/252(단측)은 교환가능성 가정에서만 성립한다.<br/>"
+        "3. <b>4조건만 시험</b>했다(12-nt RNA 3종 + apo_ZN). 반복 변이 대조, 다른 융합 family(예: GEMP01029709, PF14424 34.9 bits), 더 긴 RNA 기질, 다중 seed는 이 20모델 패키지에 없다.<br/>"
+        "4. <b>cob 378 RNA는 1-mismatch 가설 표적</b>(판독 가능 코드 위치 4/5); 12-nt RNA로는 3-nt 간격 규칙과 6반복 판독을 구조적으로 해상할 수 없다.<br/>"
+        "5. <b>원문 일치 통계(3/17·7/15·5/16)와 8부위 SRA read 수는 재현하지 못했다</b> — 커스텀 프로그램 비공개, SRA reads는 범위 밖.<br/>"
+        "6. <b>C=1 안정화는 가설이다.</b> 두 독립 seed(edit 142001, shuffle 142002)가 +14.4/+15.8을, C=0 seed(142003)가 −21.4를 주지만 단일 seed 변동을 배제할 수 없다.<br/>"
+        "7. <b>활성부위 도달 없음:</b> ZN→RNA 45.6–49.1 Å(edit), 32.2–39.7 Å(shuffle); unedA 5.8–13.6 Å는 폴딩 붕괴 착시(deaminase pLDDT 41.6–45.3).<br/>"
+        "8. <b><code>has_clash = 0.0</code>은 겹침 없음이 아니다:</b> RNA 15/15 모델에 &lt;2.0 Å 단백질–RNA 쌍(151쌍; 최소 0.52 Å).<br/>"
+        "9. <b>AF3 체인 재배치</b>(B = ZN, C = RNA)는 출력 mmCIF와 토큰 수로 적발했고 모든 수치가 검증된 역할 지도를 사용한다. 템플릿은 사용되지 않았다(<code>_ma_template</code> 0행; <code>templates/</code> 없음).<br/>"
+        "10. <b>우선권 주장 아님.</b> «선행 감사 0팀»은 2026-12-28에 검색한 공개 인덱스(Zenodo, DataCite, GitHub repo/issues, Europe PMC, Crossref; OpenAlex HTTP 429)에 한정된다.<br/>"
+        "11. <b>로컬 AF3 원시 출력은 재배포하지 않는다</b>(AlphaFold Server Output Terms of Use); 파생 수치는 모두 <code>results/verified_numbers.json</code>에 있다(좌표·PAE 행렬·MSA 없음). "
+        "이 패키지는 <b>로컬 빌드(DOI pending)</b> — 미공개, Release·Zenodo 예치 없음.", "body"))
+
+    # ================= Ⅵ. 데이터 =================
+    st.extend(h1("Ⅵ", "데이터·코드 가용성"))
+    st.append(P(
+        "• <b>단일 파생 수치 파일:</b> <code>results/verified_numbers.json</code> — 모델별 20행, 조건별 범위·평균, 6개 쌍별 비교, apo 대비 Δ 분기, ZN 기하, "
+        "<code>has_clash</code> vs 겹침 분석, 잔기 프로파일, 체인 검증·재배치 기록, 입력 검사, Phase 1 스냅샷(<code>data/phase1/</code>).<br/>"
+        "• <b>CSV 표:</b> <code>results/af3_20model_table.csv</code>, <code>results/per_residue_plddt_min_dist.csv</code>.<br/>"
+        "• <b>스크립트:</b> <code>scripts/01_analyze_af3_20models.py</code>(재계산; <code>--af3-root</code>로 원시 AF3 출력 경로 지정), "
+        "<code>scripts/02_make_fig1_domain_ppr.py</code>, <code>scripts/03_make_fig2_rna_interface.py</code>, <code>scripts/04_make_fig3_zn_clash.py</code>(그림 1–3, 300 dpi PNG+PDF), "
+        "<code>scripts/05_build_ko_pdf.py</code>(국문 PDF), <code>scripts/06_verify_package.py</code>(패키지 검증), <code>scripts/07_write_manuscript_md.py</code>(영문 원고).<br/>"
+        "• <b>입력:</b> <code>inputs/</code> — 제출한 AF3 작업 요청 JSON 4종(각 <code>job_request.json</code>과 파싱 동등), <code>FUSION_142_GEMP01013975_verified.fasta</code>, "
+        "<code>AF3_142_sequence_metadata.json</code>, <code>README_inputs.md</code>.<br/>"
+        "• <b>그림:</b> <code>figures/fig1_domain_and_ppr_scores.{png,pdf}</code>, <code>fig2_rna_interface_and_pae.{png,pdf}</code>, <code>fig3_zn_distance_and_clash_audit.{png,pdf}</code>.<br/>"
+        "• <b>Phase 1 보고서:</b> <code>docs/phase1-audit-2026-12-28.md</code>; 기계판독: <code>data/phase1/</code> (fusion_family_summary_13.json, template_circularity.json, "
+        "af3_input_validation.json, novelty_audit_2026-12-28.json, mt_edits_genbank.json, pf14424_hits.json).<br/>"
+        "• <b>약관:</b> <code>terms_of_use.md</code>(AlphaFold Server Output Terms of Use).", "body"))
+
+    # ================= Ⅶ. 참고문헌 =================
+    st.extend(h1("Ⅶ", "참고문헌"))
+    refs = [
+        "[1] Anthropic — <i>Claude Conjectures — Conjecture #142: A parasitic dinoflagellate may use the plant PPR code to select adenosines for mitochondrial RNA editing</i>, Version 1, 17 Dec 2026, <code>conjectures.claude.com/genome-gazing/142</code> (status conjecture/Open; section gene-editors; content_sha256 <code>97dfaa3dcb8f992d543e3be781dfd8a21893b7d70157d0113f035a79d240989a</code>).",
+        "[2] Jackson, C.J. et al. — <i>The Mitochondrial Genome and Transcriptome of the Basal Dinoflagellate Hematodinium sp.</i>, Genome Biol. Evol. 2012, doi:10.1093/gbe/evr122.",
+        "[3] Mungpakdee, S. et al. — <i>Massive Gene Transfer and Extensive RNA Editing of a Symbiotic Dinoflagellate Plastid Genome</i>, Genome Biol. Evol. 2014, doi:10.1093/gbe/evu109.",
+        "[4] Liew, Y.J. et al. — <i>Condition-specific RNA editing in the coral symbiont Symbiodinium microadriaticum</i>, PLoS Genet. 2017, doi:10.1371/journal.pgen.1006619.",
+        "[5] Berdieva, M. et al. — <i>RNA-Binding Proteins in Dinoflagellates</i>, Int. J. Mol. Sci. 2026, <code>pmc.ncbi.nlm.nih.gov/articles/PMC12787238</code>.",
+        "[6] Abramson, J. et al. — <i>Accurate structure prediction of biomolecular interactions with AlphaFold 3</i>, Nature 630, 493–500 (2024), doi:10.1038/s41586-024-07487-w.",
+        "[7] Valach, M. et al. — <i>A microeukaryotic PPR-DYW protein supports multisite C- and A-deamination RNA editing</i>, bioRxiv 2026, doi:10.64898/2026.09.04.749523.",
+        "[8] Barkan, A. et al. — <i>A combinatorial amino acid code for RNA recognition by pentatricopeptide repeat proteins</i>, PLoS Genet. 2012, doi:10.1371/journal.pgen.1002910; Yan, J. et al. — <i>Delineation of pentatricopeptide repeat codes for target RNA prediction</i>, Nucleic Acids Res. 2019, doi:10.1093/nar/gkz075.",
+        "[9] Gilboda (@gilboda1) — <i>Claude Conjecture #142 — Hematodinium PPR–deaminase 융합 · 1단계 정밀 해부 · AF3 입력 준비</i>, Phase 1 감사 보고서, 2026-12-28 14:30 KST (패키지 <code>docs/phase1-audit-2026-12-28.md</code>; 기계판독 <code>data/phase1/</code>).",
+        "[10] Gilboda (@gilboda1), Ph.D. — <i>Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus</i>, v1.0.0, 2026-12-28, DOI <code>10.5281/zenodo.25705162</code> (<code>doi.org/10.5281/zenodo.25705162</code>).",
+        "[11] EukProt v3 EP00397 (Hematodinium sp. SG-2012; GEMP01 TSA, NCBI TSA master <code>GEMP00000000.1</code>, PRJNA317731, 222,656 전사체), NCBI/ENA; GenBank <code>HE610721</code>–<code>HE610773</code>; Pfam <code>PF14424</code>, <code>PF13041</code>, <code>PF01535</code>, <code>PF12854</code>, <code>PF13812</code>; AlphaFold DB <code>A0A813FCG5</code>, <code>A0A1Q4R5D6</code> — 2026-12-28 조회.",
+        "[12] Google DeepMind — <i>AlphaFold Server Output Terms of Use</i>, <code>alphafoldserver.com/output-terms</code> (패키지 <code>terms_of_use.md</code>).",
+    ]
+    for r in refs:
+        st.append(P(r, "ref"))
+    st.append(Spacer(1, 6))
+
+    # ================= 부록 A =================
+    st.extend(h1("부록 A", "20모델 전체 표 (모든 값: results/verified_numbers.json → models)"))
+    cond_short = {"cob378edit": "E", "cob378shuf": "S", "cob382uneda": "U", "apo": "A"}
+    rows = [["조건", "모델", "seed", "ipTM", "A–RNA<br/>ipTM", "A–ZN<br/>ipTM", "PAE<br/>A→RNA", "PAE 중앙<br/>A→RNA", "deam<br/>pLDDT", "PPR<br/>pLDDT", "RNA<br/>pLDDT", "ZN<br/>pLDDT", "&lt;4 Å", "&lt;2 Å", "min<br/>Å", "ZN→RNA<br/>Å", "clash"]]
+    for r in MODELS:
+        rows.append([
+            f"<b>{cond_short[r['condition']]}</b>", f"m{r['model']}", r["seed"],
+            f"{r['iptm']:.2f}",
+            f"{r['pair_iptm_A_RNA']:.2f}" if r["pair_iptm_A_RNA"] is not None else "—",
+            f"{r['pair_iptm_A_ZN']:.2f}",
+            f"{r['pae_min_A_to_RNA']:.1f}" if r["pae_min_A_to_RNA"] is not None else "—",
+            f"{r['pae_median_A_to_RNA']:.1f}" if r["pae_median_A_to_RNA"] is not None else "—",
+            f"{r['plddt_deam_module']:.1f}", f"{r['plddt_ppr_array']:.1f}",
+            f"{r['plddt_rna']:.1f}" if r["plddt_rna"] is not None else "—",
+            f"{r['plddt_zn']:.1f}",
+            f"{int(r['contacts_lt4'])}" if r["contacts_lt4"] is not None else "—",
+            f"{int(r['contacts_lt2'])}" if r["contacts_lt2"] is not None else "—",
+            f"{r['min_prot_rna_dist']:.2f}" if r["min_prot_rna_dist"] is not None else "—",
+            f"{r['zn']['zn_rna_min']:.1f}" if r["zn"]["zn_rna_min"] is not None else "—",
+            f"{r['has_clash']:.1f}"])
+    st.extend(table_split(11, "AF3 20모델 전체 — 조건: E = cob378edit, S = cob378shuf, U = cob382unedA, A = apo_ZN. "
+                              "A–RNA/A–ZN ipTM = chain-pair ipTM; PAE 단위 Å; deam = deaminase 모듈 pLDDT(450–576); PPR = PPR 배열 pLDDT(50–265); "
+                              "RNA = chain C pLDDT; ZN = ZN 이온 pLDDT; &lt;2 Å = 2.0 Å 미만 단백질–RNA 중원자 쌍 수. <b>20모델 모두 has_clash = 0.0</b>.",
+                          make_table(rows, [20, 18, 26, 22, 24, 24, 27, 28, 27, 27, 27, 28, 18, 18, 20, 31, 22], font_size=5.5, leading=7.2)))
+    st.append(Spacer(1, 4))
+
+    # ================= 부록 B =================
+    st.extend(h1("부록 B", "주장별 판정표"))
+    t_verdict = [
+        ["#", "주장", "이 패키지의 시험", "결과", "판정"],
+        ["B1", "GEMP01이 PPR–deaminase 융합(PF13041 ≥4 + PF14424 + H-x-E…C-x-x-C)을 인코딩", "Phase 1 HMM 스캔[9]", "융합 family 13개; 대표 GEMP01013975|+2 576 aa, 6반복, PF14424 12.3 bits, HAE524…CISC549", "<b>지지</b>(Phase 1)"],
+        ["B2", "<i>Hematodinium</i> 미토콘드리아 mRNA가 지목 부위에서 A→G 편집", "Phase 1 GenBank DNA/mRNA 정렬", "A→G 15 + C→U 7 확인; cob 378·cox1 592·cox1 1048 확인; cox1 427은 GenBank DNA 커버 없음", "<b>지지</b>(A→G 15; cox1 427 미확인)"],
+        ["B3", "원문 융합 일치 통계 3/17·7/15·5/16", "—", "커스텀 프로그램 비공개; 페이지만으로 재현 불가", "<b>미재현</b>"],
+        ["B4", "12-nt RNA가 PPR 배열 면에 결합", "AF3 E/S/U, 15모델", "A–RNA ipTM 0.74–0.80 / 0.73–0.74 / 0.66–0.75; PAE 최소 3.0–3.8 / 4.3–4.6 / 3.3–5.3 Å; 접촉 잔기 37–54", "<b>지지</b>(계면 신뢰도; 특이성 아님)"],
+        ["B5", "편집-A RNA가 조성 동일 셔플보다 잘 인식됨", "AF3 E vs S, 5+5모델", "PAE 최소·중앙값, RNA pLDDT, PPR pLDDT: edit 25/25, 완전 분리(p = 1/252); <b>A–RNA ipTM 미분리</b>(0.74–0.80 vs 0.73–0.74); deaminase/ZN pLDDT는 셔플 우세", "<b>부분 — 기저 특이성 아님</b>"],
+        ["B6", "C를 포함한 RNA는 deaminase 모듈을 안정화, C 없는 비편집-A는 붕괴", "AF3 E/S/U vs apo, 20모델", "deaminase 모듈 78.6–80.4 / 80.3–81.8 vs apo 64.7–65.6 vs unedA 41.6–45.3 (+14.4/+15.8/−21.4); ZN pLDDT 같은 분기", "<b>in silico 지지</b>(단일 seed; 가설)"],
+        ["B7", "Zn 자리가 RNA에 닿아 촉매를 함의", "ZN→RNA 거리", "edit 45.6–49.1 Å, shuffle 32.2–39.7 Å; unedA 5.8–13.6 Å는 폴딩 붕괴 착시(deam pLDDT 41.6–45.3)", "<b>미지지 — 활성부위 도달 없음</b>"],
+        ["B8", "AF3 모델은 겹침 없음(<code>has_clash = 0.0</code>)", "20모델 중원자 거리 재계산", "RNA 15/15 &lt;2.0 Å; 11/15 &lt;1.5 Å; 151쌍; 최소 0.52 Å", "<b>반박(플래그 한계)</b>"],
+        ["B9", "생체 내 PPR 코드 방향 A→G 편집", "—", "습식 데이터 없음; 12-nt RNA는 1-mismatch 가설 표적", "<b>미결</b>"],
+    ]
+    st.extend(table_split(12, "주장별 판정표 — 지지/미지지/미결을 분리",
+                          make_table(t_verdict, [18, 108, 66, 196, 91], font_size=6.0, leading=8.1)))
+    st.append(Spacer(1, 6))
+
+    # ================= 부록 C =================
+    st.extend(h1("부록 C", "용어"))
+    st.append(P(
+        "• <b>ipTM / pTM / PAE / pLDDT</b> — AlphaFold 3 인터페이스 예측 TM-점수, 예측 TM-점수, 예측 정렬 오차(Å; 최소·중앙값 병기), 잔기별 신뢰도(0–100).<br/>"
+        "• <b>E / S / U / A</b> — cob378edit(편집-A RNA, C=1), cob378shuf(조성 동일 셔플, C=1), cob382unedA(비편집-A RNA, C=0), apo_ZN(RNA 없음).<br/>"
+        "• <b>deaminase 모듈</b> — GEMP01013975|+2의 잔기 450–576(127 aa; PF14424 hit 534–569와 Zn 모티프 HAE524…CISC549–552 포함); pLDDT는 구간 all-atom 평균.<br/>"
+        "• <b>PPR 배열</b> — 잔기 50–265(216 aa = PF13041 6반복; state-7 앵커 52/88/123/159/196/232); pLDDT는 구간 all-atom 평균.<br/>"
+        "• <b>ZN 기하</b> — ZN 이온(chain B)에서 H524·E526·C549·C552(배위), H546(비배위), 최근접 단백질 원자, 최근접 RNA 원자(ZN→RNA)까지 거리.<br/>"
+        "• <b>완전 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252.<br/>"
+        "• <b>폴딩 붕괴 착시</b> — deaminase 모듈이 풀려(pLDDT 낮음) RNA 위로 끌려오면서 생기는 짧은 ZN→RNA 거리; 활성부위 결합이 아님.<br/>"
+        "• <b>[미재현]</b> — 이 패키지에서 재현하지 못한 값(원문 통계·비공개 데이터).", "body"))
+
+    st.append(Spacer(1, 8))
+    st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
+    st.append(P(
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} (로컬 빌드; DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        "AF3 지표는 <code>scripts/01_analyze_af3_20models.py</code>가 <code>results/verified_numbers.json</code>으로 재계산.</i>", "note"))
+    return st
+
+
+def main():
+    doc = PaperDoc(OUT_PDF)
+    story = build_story()
+    doc.build(story)
+    print("wrote", OUT_PDF, os.path.getsize(OUT_PDF), "bytes")
+
+
+if __name__ == "__main__":
+    main()

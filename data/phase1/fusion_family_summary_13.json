@@ -1,0 +1,223 @@
+[
+ {
+  "rep": "GEMP01002386|+2",
+  "orf_len": 963,
+  "n13041": 7,
+  "pf14424": 12.3,
+  "pair": {
+   "hxe_pos": 907,
+   "hxe": "HAE",
+   "cxxc_pos": 934,
+   "cxxc": "CISC",
+   "gap": 27
+  },
+  "members": [
+   "GEMP01002386|+2",
+   "GEMP01002626|+2",
+   "GEMP01002715|+2",
+   "GEMP01002825|+2",
+   "GEMP01003020|+2",
+   "GEMP01003122|+2"
+  ]
+ },
+ {
+  "rep": "GEMP01007323|+0",
+  "orf_len": 875,
+  "n13041": 7,
+  "pf14424": 12.3,
+  "pair": {
+   "hxe_pos": 821,
+   "hxe": "HAE",
+   "cxxc_pos": 846,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01007323|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01006269|+0",
+  "orf_len": 858,
+  "n13041": 8,
+  "pf14424": 11.9,
+  "pair": {
+   "hxe_pos": 806,
+   "hxe": "HAE",
+   "cxxc_pos": 831,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01006269|+0",
+   "GEMP01012521|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01017444|+0",
+  "orf_len": 811,
+  "n13041": 10,
+  "pf14424": 14.8,
+  "pair": {
+   "hxe_pos": 758,
+   "hxe": "HAE",
+   "cxxc_pos": 784,
+   "cxxc": "CVSC",
+   "gap": 26
+  },
+  "members": [
+   "GEMP01017444|+0",
+   "GEMP01020002|+2"
+  ]
+ },
+ {
+  "rep": "GEMP01018700|-0",
+  "orf_len": 777,
+  "n13041": 10,
+  "pf14424": 14.1,
+  "pair": {
+   "hxe_pos": 725,
+   "hxe": "HSE",
+   "cxxc_pos": 750,
+   "cxxc": "CVSC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01018700|-0"
+  ]
+ },
+ {
+  "rep": "GEMP01006126|+0",
+  "orf_len": 764,
+  "n13041": 7,
+  "pf14424": 12.7,
+  "pair": {
+   "hxe_pos": 708,
+   "hxe": "HAE",
+   "cxxc_pos": 735,
+   "cxxc": "CISC",
+   "gap": 27
+  },
+  "members": [
+   "GEMP01006126|+0",
+   "GEMP01007031|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01017577|+0",
+  "orf_len": 763,
+  "n13041": 9,
+  "pf14424": 14.7,
+  "pair": {
+   "hxe_pos": 709,
+   "hxe": "HAE",
+   "cxxc_pos": 734,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01017577|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01020951|+0",
+  "orf_len": 758,
+  "n13041": 8,
+  "pf14424": 13.0,
+  "pair": {
+   "hxe_pos": 706,
+   "hxe": "HAE",
+   "cxxc_pos": 731,
+   "cxxc": "CVSC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01020951|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01017435|+2",
+  "orf_len": 671,
+  "n13041": 6,
+  "pf14424": 31.2,
+  "pair": {
+   "hxe_pos": 582,
+   "hxe": "HSE",
+   "cxxc_pos": 610,
+   "cxxc": "CISC",
+   "gap": 28
+  },
+  "members": [
+   "GEMP01017435|+2"
+  ]
+ },
+ {
+  "rep": "GEMP01019144|+2",
+  "orf_len": 659,
+  "n13041": 5,
+  "pf14424": 17.1,
+  "pair": {
+   "hxe_pos": 605,
+   "hxe": "HAE",
+   "cxxc_pos": 630,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01019144|+2"
+  ]
+ },
+ {
+  "rep": "GEMP01029709|+0",
+  "orf_len": 648,
+  "n13041": 8,
+  "pf14424": 34.9,
+  "pair": {
+   "hxe_pos": 588,
+   "hxe": "HAE",
+   "cxxc_pos": 618,
+   "cxxc": "CVGC",
+   "gap": 30
+  },
+  "members": [
+   "GEMP01029709|+0"
+  ]
+ },
+ {
+  "rep": "GEMP01010681|+2",
+  "orf_len": 610,
+  "n13041": 6,
+  "pf14424": 12.2,
+  "pair": {
+   "hxe_pos": 558,
+   "hxe": "HAE",
+   "cxxc_pos": 583,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01010681|+2",
+   "GEMP01011472|+2",
+   "GEMP01011772|+2",
+   "GEMP01012730|+2",
+   "GEMP01013975|+2"
+  ]
+ },
+ {
+  "rep": "GEMP01026414|+2",
+  "orf_len": 548,
+  "n13041": 5,
+  "pf14424": 17.3,
+  "pair": {
+   "hxe_pos": 494,
+   "hxe": "HAE",
+   "cxxc_pos": 519,
+   "cxxc": "CISC",
+   "gap": 25
+  },
+  "members": [
+   "GEMP01026414|+2",
+   "GEMP01027031|+2"
+  ]
+ }
+]
