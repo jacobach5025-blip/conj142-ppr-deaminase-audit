@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
+# 업데이트: 2026-12-29 21:00 KST
 """06_verify_package.py — verify the #142 local preprint package.
 
 Checks (no network, read-only except an optional --out JSON report):
-  * required files exist; 3 figures (PNG 300 dpi + PDF); 4 input JSONs
+  * required files exist; 5 figures (PNG 300 dpi + PDF); 8 input JSONs
   * results/verified_numbers.json internal consistency (4 conditions x 5 = 20 models,
     template-free, chain rearrangement 3 RNA conditions, clash totals 20/20 has_clash=0,
     15/15 RNA min<2.0 A, 151 pairs, 40 pairs <1.5 A, delta-vs-apo branch; v1.2.0 unchanged)
@@ -11,6 +11,12 @@ Checks (no network, read-only except an optional --out JSON report):
     models, template-free, 10/10 has_clash=0 yet 10/10 min<2.0 A, 113 pairs, 29 pairs <1.5 A,
     min 0.17 A, same-background Edit 0.760->0.670 / Uned 0.710->0.730, ZN-RNA +0.01 / +10.09 A,
     nearest ZN nucleotide nt11-12(A) not nt3(C 0/5), brief reference match, no p-values)
+  * results/supplement_v1_4_0.json internal consistency (v1.4.0 supplement: 2 conditions x 5 = 10
+    models at seed 142001, template-free, 10/10 has_clash=0 yet 10/10 min<2.0 A, 121 pairs,
+    41 pairs <1.5 A, min 0.16 A, medians Uned_orig 0.740/3.63/0.96/42.24 and Uned_A3C
+    0.800/2.66/0.96/40.41, seed correction (cob382uneda and uned_a3c both 142003),
+    C-bearing minus A-bearing 3/3 positive, seed variation 31.28/19.36 A, deaminase pLDDT
+    seed shift 43.54->75.82 and 54.90->75.94, parents' SHA unchanged, no p-values)
   * MANUSCRIPT_KO.pdf: pages, bytes, SHA-256, per-page update stamp, text margin check,
     glyph coverage per embedded font (0 missing), forbidden string / secret scan
   * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
@@ -34,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 13:30 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 21:00 KST")
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points so that the literal strings never occur in this package
@@ -48,7 +54,8 @@ REQUIRED = [
     "results/verified_numbers.json", "results/af3_20model_table.csv", "results/per_residue_plddt_min_dist.csv",
     "results/independent_audit_v1_2_0.json", "results/supplement_v1_3_0.json",
     "results/supplement_10model_table.csv",
-    "scripts/MANUSCRIPT_template_v1_3_0.md",
+    "results/supplement_v1_4_0.json", "results/supplement_v1_4_0_10model_table.csv",
+    "scripts/MANUSCRIPT_template_v1_3_0.md", "scripts/MANUSCRIPT_template_v1_4_0.md",
     "data/phase1/fusion_family_summary_13.json", "data/phase1/template_circularity.json",
     "data/phase1/af3_input_validation.json", "data/phase1/novelty_audit_2026-12-28.json",
     "data/phase1/mt_edits_genbank.json", "data/phase1/pf14424_hits.json",
@@ -58,15 +65,18 @@ REQUIRED = [
     "inputs/af3_142_G13975_cob378edit_ZN.json", "inputs/af3_142_G13975_cob378shuf_ZN.json",
     "inputs/af3_142_G13975_cob382unedA_ZN.json", "inputs/af3_142_G13975_apo_ZN.json",
     "inputs/af3_142_G13975_Edit_C3A_ZN.json", "inputs/af3_142_G13975_Uned_A3C_ZN.json",
+    "inputs/af3_142_G13975_Uned_orig_ZN_seed142001.json", "inputs/af3_142_G13975_Uned_A3C_ZN_seed142001.json",
     "scripts/01_analyze_af3_20models.py", "scripts/02_make_fig1_domain_ppr.py",
     "scripts/03_make_fig2_rna_interface.py", "scripts/04_make_fig3_zn_clash.py",
     "scripts/05_build_ko_pdf.py", "scripts/06_verify_package.py", "scripts/07_write_manuscript_md.py",
     "scripts/08_analyze_af3_supplement_v1_3_0.py", "scripts/09_make_fig4_cross_substitution.py",
+    "scripts/10_analyze_af3_supplement_v1_4_0.py", "scripts/11_make_fig5_two_seed.py",
     "scripts/README.md",
     "figures/fig1_domain_and_ppr_scores.png", "figures/fig1_domain_and_ppr_scores.pdf",
     "figures/fig2_rna_interface_and_pae.png", "figures/fig2_rna_interface_and_pae.pdf",
     "figures/fig3_zn_distance_and_clash_audit.png", "figures/fig3_zn_distance_and_clash_audit.pdf",
     "figures/fig4_cross_substitution_controls.png", "figures/fig4_cross_substitution_controls.pdf",
+    "figures/fig5_v140_two_seed_c_vs_a.png", "figures/fig5_v140_two_seed_c_vs_a.pdf",
 ]
 
 TEXT_FILES = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -75,7 +85,9 @@ TEXT_FILES = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENS
               "scripts/02_make_fig1_domain_ppr.py", "scripts/03_make_fig2_rna_interface.py",
               "scripts/04_make_fig3_zn_clash.py", "requirements.txt", ".gitignore",
               "results/independent_audit_v1_2_0.json", "scripts/MANUSCRIPT_template_v1_3_0.md",
-              "scripts/08_analyze_af3_supplement_v1_3_0.py", "scripts/09_make_fig4_cross_substitution.py"]
+              "scripts/MANUSCRIPT_template_v1_4_0.md",
+              "scripts/08_analyze_af3_supplement_v1_3_0.py", "scripts/09_make_fig4_cross_substitution.py",
+              "scripts/10_analyze_af3_supplement_v1_4_0.py", "scripts/11_make_fig5_two_seed.py"]
 
 SECRET_PATTERNS = {
     "github_token": r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b",
@@ -114,7 +126,7 @@ def main():
     figs = {}
     try:
         from PIL import Image
-        for name in ["fig1_domain_and_ppr_scores", "fig2_rna_interface_and_pae", "fig3_zn_distance_and_clash_audit", "fig4_cross_substitution_controls"]:
+        for name in ["fig1_domain_and_ppr_scores", "fig2_rna_interface_and_pae", "fig3_zn_distance_and_clash_audit", "fig4_cross_substitution_controls", "fig5_v140_two_seed_c_vs_a"]:
             p = os.path.join(PKG, "figures", name + ".png")
             im = Image.open(p)
             dpi = im.info.get("dpi", (0, 0))
@@ -235,6 +247,98 @@ def main():
         "parent_v1_2_0_sha_unchanged": S["parent_v1_2_0"]["sha256"] == vn_sha,
         "boltz2_recomputed": s_boltz.get("recomputed_from_raw"), "ok": bool(supp_ok)}
     if not supp_ok:
+        report["ok"] = False
+
+    # ---------- supplement_v1_4_0.json (v1.4.0)
+    s3_sha = sha256(os.path.join(PKG, "results", "supplement_v1_3_0.json"))
+    S4 = json.load(open(os.path.join(PKG, "results", "supplement_v1_4_0.json")))
+    m4 = S4["models"]
+    c4 = sorted(set(m["condition"] for m in m4))
+    med4 = S4["medians"]
+    cva = S4["c_vs_a_comparison"]
+    sr = S4["seed_replication"]
+    zc = S4["zn_catalyst_check"]
+    sc = S4["seed_correction"]
+    cl4 = S4["clash_analysis"]
+    in4_ok = all(v.get("packaged_input_identical") and v.get("useStructureTemplate") is False
+                 and v.get("protein_equals_ORF") and v.get("rna_seq_matches")
+                 and v.get("template_dir_present") is False
+                 and str(v.get("seed")) == "142001"
+                 for v in S4["input_checks"].values())
+    br4_ok = all(v.get("matches") is True for v in S4["brief_reference_check"].values())
+    med4_ok = (med4["uned_orig_142001"]["pair_iptm_A_RNA_median"] == 0.74
+               and med4["uned_orig_142001"]["pae_min_A_to_RNA_median"] == 3.63
+               and med4["uned_orig_142001"]["pair_iptm_A_ZN_median"] == 0.96
+               and med4["uned_orig_142001"]["zn_rna_min_median"] == 42.24
+               and med4["uned_a3c_142001"]["pair_iptm_A_RNA_median"] == 0.8
+               and med4["uned_a3c_142001"]["pae_min_A_to_RNA_median"] == 2.66
+               and med4["uned_a3c_142001"]["pair_iptm_A_ZN_median"] == 0.96
+               and med4["uned_a3c_142001"]["zn_rna_min_median"] == 40.41)
+    sc_ok = (sc["evidence"]["cob382uneda"]["seeds_in_models"] == ["142003"]
+             and sc["evidence"]["uned_a3c"]["seeds_in_models"] == ["142003"]
+             and sc["evidence"]["cob378edit"]["seeds_in_models"] == ["142001"]
+             and sc["evidence"]["edit_c3a"]["seeds_in_models"] == ["142001"])
+    cva_s = cva["summary"]
+    cva_ok = (cva_s["n_comparisons"] == 3 and cva_s["n_c_higher_ipTM_median"] == 3
+              and cva_s["n_c_lower_PAE_min_median"] == 3 and cva_s["n_c_higher_RNA_plddt_median"] == 3
+              and cva_s["ipTM_median_deltas"] == [0.09, 0.06, 0.02]
+              and cva_s["pae_min_median_deltas"] == [-1.84, -0.97, -1.08]
+              and cva_s["ipTM_cross_pairs_gt"] == [24, 25, 15]
+              and cva_s["pae_cross_pairs_lt"] == [25, 24, 20]
+              and cva["no_inferential_p_values"] is True)
+    sr0, sr1 = sr["pairs"][0]["metrics"], sr["pairs"][1]["metrics"]
+    sr_ok = (sr0["zn_rna_min"]["delta_median_142001_minus_142003"] == 31.28
+             and sr1["zn_rna_min"]["delta_median_142001_minus_142003"] == 19.36
+             and sr0["pair_iptm_A_RNA"]["seed_142003"]["median"] == 0.71
+             and sr0["pair_iptm_A_RNA"]["seed_142001"]["median"] == 0.74
+             and sr1["pair_iptm_A_RNA"]["seed_142003"]["median"] == 0.73
+             and sr1["pair_iptm_A_RNA"]["seed_142001"]["median"] == 0.8
+             and sr0["plddt_deam_module"]["seed_142003"]["median"] == 43.54
+             and sr0["plddt_deam_module"]["seed_142001"]["median"] == 75.82
+             and sr1["plddt_deam_module"]["seed_142003"]["median"] == 54.9
+             and sr1["plddt_deam_module"]["seed_142001"]["median"] == 75.94)
+    zc_ok = (zc["substitution_shift_within_seed"]["seed_142001_a3c_minus_orig"] == -1.83
+             and zc["substitution_shift_within_seed"]["seed_142003_a3c_minus_orig"] == 10.09
+             and zc["substituted_nt3_closest_count_seed_142001"] == 0
+             and zc["cob378_nt8_closest_count_seed_142001"] == 0)
+    cl4_ok = (cl4["n_models_has_clash_0"] == 10 and cl4["n_models_min_dist_lt2"] == 10
+              and cl4["n_models_min_dist_lt1_5"] == 8 and cl4["total_sub2_pairs"] == 121
+              and cl4["total_sub15_pairs"] == 41 and cl4["min_distance"] == 0.16)
+    par4_ok = (S4["prior_versions"]["v1_2_0"]["sha256"] == vn_sha
+               and S4["prior_versions"]["v1_3_0"]["sha256"] == s3_sha
+               and S4["prior_versions"]["v1_2_0"]["version"] == "1.2.0"
+               and S4["prior_versions"]["v1_3_0"]["version"] == "1.3.0")
+    supp4_ok = (S4.get("version") == "1.4.0" and len(m4) == 10
+                and c4 == ["uned_a3c_142001", "uned_orig_142001"]
+                and S4["template_free"]["ma_template_rows_total"] == 0
+                and S4["template_free"]["template_dirs_present"] == 0
+                and S4["template_free"]["job_requests_useStructureTemplate_false"] == "2/2"
+                and S4["chain_verification"]["n_models_verified"] == 10
+                and S4["chain_verification"]["all_verified"] is True
+                and len(S4["input_checks"]) == 2 and in4_ok
+                and all(m["has_clash"] == 0.0 for m in m4)
+                and len(S4["brief_reference_check"]) == 2 and br4_ok and med4_ok
+                and sc_ok and cva_ok and sr_ok and zc_ok and cl4_ok and par4_ok
+                and S4["design"]["no_inferential_p_values"] is True)
+    report["checks"]["supplement_v1_4_0"] = {
+        "n_models": len(m4), "conditions": c4, "medians": med4,
+        "seed_correction_cob382uneda": sc["evidence"]["cob382uneda"]["seeds_in_models"],
+        "seed_correction_uned_a3c": sc["evidence"]["uned_a3c"]["seeds_in_models"],
+        "c_vs_a_direction": {
+            "ipTM": cva_s["n_c_higher_ipTM_median"], "pae": cva_s["n_c_lower_PAE_min_median"],
+            "rna_plddt": cva_s["n_c_higher_RNA_plddt_median"],
+            "ipTM_deltas": cva_s["ipTM_median_deltas"], "pae_deltas": cva_s["pae_min_median_deltas"]},
+        "seed_zn_deltas": [sr0["zn_rna_min"]["delta_median_142001_minus_142003"],
+                           sr1["zn_rna_min"]["delta_median_142001_minus_142003"]],
+        "seed_deam_shift": [sr0["plddt_deam_module"]["seed_142003"]["median"],
+                            sr0["plddt_deam_module"]["seed_142001"]["median"],
+                            sr1["plddt_deam_module"]["seed_142003"]["median"],
+                            sr1["plddt_deam_module"]["seed_142001"]["median"]],
+        "has_clash0": cl4["n_models_has_clash_0"], "min_lt2": cl4["n_models_min_dist_lt2"],
+        "sub2_pairs": cl4["total_sub2_pairs"], "sub15_pairs": cl4["total_sub15_pairs"],
+        "min_distance": cl4["min_distance"], "brief_match": br4_ok,
+        "parents_sha_unchanged": par4_ok, "ok": bool(supp4_ok)}
+    if not supp4_ok:
         report["ok"] = False
 
     # ---------- PDF
@@ -367,6 +471,8 @@ def main():
           f"min<2A={j['min_dist_lt2_models']}/15 min<1.5A={j['min_dist_lt1_5_models']}/15 sub2={j['sub2_pairs_total']} sub1.5={j['sub15_pairs_total']} rearranged={j['rearranged_conditions']}")
     sp = report["checks"]["supplement_v1_3_0"]
     print(f"SUPPLEMENT v1.3.0: models={sp['n_models']} conds={sp['conditions']} has_clash0={sp['has_clash0']}/10 min<2A={sp['min_lt2']}/10 pairs<2A={sp['sub2_pairs']} pairs<1.5A={sp['sub15_pairs']} min={sp['min_distance']} brief={sp['brief_match']} parent_sha_unchanged={sp['parent_v1_2_0_sha_unchanged']} boltz2={sp['boltz2_recomputed']}")
+    sp4 = report["checks"]["supplement_v1_4_0"]
+    print(f"SUPPLEMENT v1.4.0: models={sp4['n_models']} conds={sp4['conditions']} seed_correction={sp4['seed_correction_cob382uneda']}/{sp4['seed_correction_uned_a3c']} C-vs-A={sp4['c_vs_a_direction']} seed_zn_deltas={sp4['seed_zn_deltas']} seed_deam_shift={sp4['seed_deam_shift']} has_clash0={sp4['has_clash0']}/10 min<2A={sp4['min_lt2']}/10 pairs<2A={sp4['sub2_pairs']} pairs<1.5A={sp4['sub15_pairs']} min={sp4['min_distance']} brief={sp4['brief_match']} parents_sha_unchanged={sp4['parents_sha_unchanged']}")
     print("TEXT:", {k: v["forbidden"] for k, v in text_report.items() if any(v["forbidden"].values())} or "forbidden 0 in all scanned text files")
     print("SECRETS:", secret_hits or "0 hits")
     print("GIT:", git_report)

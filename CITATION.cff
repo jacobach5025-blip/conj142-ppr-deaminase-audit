@@ -1,16 +1,17 @@
-# 업데이트: 2026-12-29 13:30 KST
-# Status: v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0/v1.3.0 Release/Zenodo record; main 20-model v1.2.0 values unchanged). Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25708579 · Concept DOI 10.5281/zenodo.25708578
+# 업데이트: 2026-12-29 21:00 KST
+# Status: v1.4.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0/v1.3.0/v1.4.0 Release/Zenodo record; main 20-model v1.2.0 and v1.3.0 supplement values unchanged). Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25708579 · Concept DOI 10.5281/zenodo.25708578
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.3.0 local supplement, 2026-12-29; not pushed — GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578; Zenodo record https://zenodo.org/records/25708579; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.4.0 local supplement, 2026-12-29; not pushed — GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578; Zenodo record https://zenodo.org/records/25708579; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
-title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline — with a v1.3.0 cross-substitution supplement (Edit_C3A / Uned_A3C, 10 models)"
+title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline — with a v1.3.0 cross-substitution supplement (Edit_C3A / Uned_A3C, 10 models) and a v1.4.0 second-independent-seed supplement (Uned_orig / Uned_A3C, seed 142001, 10 models)"
 abstract: >-
   Independent computational audit of Claude Conjecture #142 (A parasitic
   dinoflagellate may use the plant PPR code to select adenosines for
   mitochondrial RNA editing; Version 1, released 2026-12-17T16:20:24Z, status
-  conjecture/Open, section gene-editors). v1.3.0 local supplement
+  conjecture/Open, section gene-editors). v1.4.0 local supplement
   (2026-12-29; not pushed — GitHub main stays at v1.1.0; Release v1.0.0
-  and existing DOI unchanged; main 20-model v1.2.0 values unchanged).
+  and existing DOI unchanged; main 20-model v1.2.0 and v1.3.0 supplement
+  values unchanged).
   Single-seed limitation: each
   condition was run with one seed (5 diffusion samples = effectively n = 1
   per condition; condition and seed effects are not separated), so 5/5 and
@@ -86,7 +87,27 @@ abstract: >-
   <1.5 A; min 0.17 A). Boltz-2 cross-engine: global ipTM median +0.014
   (mean -0.023, sign reversed), pair [1][0] median 0.781 identical, Zn
   geometry not reproduced. README ipTM median typo 0.77 -> 0.76 (mean
-  0.77) corrected. No wet-lab data; not peer reviewed. Public record v1.0.0 (Version
+  0.77) corrected. The v1.4.0 supplement adds a SECOND INDEPENDENT SEED
+  (seed 142001) replication of the two uned-background RNAs: Uned_orig_142001
+  (UUAUUAUAUUAA, = cob382unedA RNA) and Uned_A3C_142001 (UUCUUAUAUUAA,
+  = Uned_A3C RNA), 2 conditions x 5 models = 10 models, template-free.
+  Seed correction: the pre-existing cob382unedA (v1.2.0) and Uned_A3C
+  (v1.3.0) were BOTH seed 142003, so the seed-142001 pair is the second
+  independent seed for both RNAs. C-bearing minus A-bearing interface
+  confidence is positive in 3/3 same-background comparisons (Edit 142001
+  dIPtm +0.090 / PAE -1.84 A; Uned 142001 +0.060 / -0.97 A; Uned 142003
+  +0.020 / -1.08 A; ipTM cross-pairs 24/25, 25/25, 15/25; PAE cross-pairs
+  25/25, 24/25, 20/25) but C gain + A loss + local sequence change co-occur
+  (no causal claim; no inferential p-values). Zn->RNA catalytic-distance
+  rejection maintained: seed variation 31.28 A (Uned_orig 42.24 vs 10.96)
+  and 19.36 A (Uned_A3C 40.41 vs 21.05) >> substitution shift (-1.83 A at
+  seed 142001; +10.09 A at seed 142003); closest nucleotide always
+  nt11-12(A), never nt3 or cob 378 = nt8 (0/5). Deaminase/ZN pLDDT strongly
+  seed-dependent: Uned_orig 43.54 -> 75.82, Uned_A3C 54.90 -> 75.94, ZN
+  51.65 -> 81.40 and 62.07 -> 80.57; at seed 142001 all four conditions
+  are high (75.8-83.3), so the low unedA branch is seed-142003-specific.
+  10/10 new models has_clash=0.0 yet 10/10 local overlaps <2.0 A (121 pairs;
+  41 <1.5 A; min 0.16 A). No wet-lab data; not peer reviewed. Public record v1.0.0 (Version
   DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578); local
   v1.3.0 supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0
   and existing DOI unchanged; main 20-model v1.2.0 values unchanged).
@@ -94,7 +115,7 @@ authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.3.0"
+version: "1.4.0"
 date-released: 2026-12-29
 license: CC-BY-4.0
 keywords:
@@ -115,7 +136,8 @@ keywords:
   - interface prediction confidence
   - structural audit
   - v1.3.0 cross-substitution supplement (Edit_C3A, Uned_A3C)
-# v1.3.0 = local supplement (2026-12-29 13:30 KST; not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.3.0 Release/Zenodo record; main 20-model v1.2.0 unchanged). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25708579 — Concept DOI (all versions): 10.5281/zenodo.25708578 — Zenodo record (v1.0.0): https://zenodo.org/records/25708579 — GitHub: https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit — Release v1.0.0 (id 500478475): https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-29 13:30 KST
+  - v1.4.0 second independent seed replication (seed 142001; Uned_orig_142001, Uned_A3C_142001)
+# v1.4.0 = local supplement (2026-12-29 21:00 KST; not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.4.0 Release/Zenodo record; main 20-model v1.2.0 and v1.3.0 supplement unchanged). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25708579 — Concept DOI (all versions): 10.5281/zenodo.25708578 — Zenodo record (v1.0.0): https://zenodo.org/records/25708579 — GitHub: https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit — Release v1.0.0 (id 500478475): https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-29 21:00 KST
 doi: "10.5281/zenodo.25708579"
 url: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit"
 identifiers:
@@ -142,4 +164,4 @@ references:
       - name: "Gilboda (@gilboda1), Ph.D."
     doi: "10.5281/zenodo.25705162"
     url: "https://doi.org/10.5281/zenodo.25705162"
-# 업데이트: 2026-12-29 13:30 KST · v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0·existing DOI unchanged; main v1.2.0 unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-29 21:00 KST · v1.4.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0·existing DOI unchanged; main v1.2.0 and v1.3.0 values unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

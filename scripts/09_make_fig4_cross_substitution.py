@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
+# 업데이트: 2026-12-29 21:00 KST
 """09_make_fig4_cross_substitution.py — Figure 4 (v1.3.0 supplement): AF3 cross-substitution
 controls Edit_C3A (seed 142001) and Uned_A3C (seed 142003) against the v1.2.0 parent conditions
 cob378edit / cob378shuf / cob382unedA (5 models each; 10 new models).
@@ -8,7 +8,8 @@ Panels:
   A  chain-pair A-RNA ipTM (5 RNA conditions; medians/means labelled)
   B  deaminase-module pLDDT (450-576) and ZN pLDDT — the branch tracks the RNA background, not position 3
   C  ZN geometry: closest ZN-RNA, ZN-substituted nt3, ZN-cob378 position (nt12 edit bg / nt8 uned bg)
-  D  PAE minimum A->RNA (summary chain_pair_pae_min) — opposite interface shifts in the two backgrounds
+  D  PAE minimum A->RNA (summary chain_pair_pae_min) — C-bearing lower than A-bearing in both backgrounds
+     (same direction when framed as C-bearing minus A-bearing; corrected wording in v1.4.0)
 
 Reads results/supplement_v1_3_0.json and results/verified_numbers.json (parent rows only);
 writes figures/fig4_cross_substitution_controls.{png,pdf}.
@@ -187,7 +188,7 @@ ax.text(0.985, 0.965,
 # ---------- D: PAE minimum A->RNA (summary) ----------
 ax = fig.add_subplot(gs[1, 1])
 dot_panel(ax, paemin, "PAE minimum A→RNA (Å; summary, lower = better)",
-          "D  PAE minimum A→RNA — opposite shifts in the two backgrounds",
+          "D  PAE minimum A→RNA — C-bearing lower than A-bearing in both backgrounds",
           (2.5, 8.0), "{:.2f}", note=None)
 
 fig.suptitle("AF3 #142 v1.3.0 supplement — cross-substitution Edit_C3A / Uned_A3C (10 new + 20 main models, template-free)",

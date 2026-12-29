@@ -84,6 +84,22 @@
    "desc": "v1.3.0 supplement: Uned background cob 371-382 + cob373 A3->C RNA (UUCUUAUAUUAA) + ZN",
    "protein_len": 576,
    "rna": "UUCUUAUAUUAA"
+  },
+  "af3_142_G13975_Uned_orig_ZN_seed142001.json": {
+   "name": "AF3_142_G13975_Uned_orig_ZN_seed142001",
+   "seed": 142001,
+   "tokens": 589,
+   "desc": "v1.4.0 supplement: second independent seed (142001) of the uned-background RNA UUAUUAUAUUAA (= cob382unedA RNA) + ZN",
+   "protein_len": 576,
+   "rna": "UUAUUAUAUUAA"
+  },
+  "af3_142_G13975_Uned_A3C_ZN_seed142001.json": {
+   "name": "AF3_142_G13975_Uned_A3C_ZN_seed142001",
+   "seed": 142001,
+   "tokens": 589,
+   "desc": "v1.4.0 supplement: second independent seed (142001) of the uned-background A3C RNA UUCUUAUAUUAA (= v1.3.0 Uned_A3C RNA) + ZN",
+   "protein_len": 576,
+   "rna": "UUCUUAUAUUAA"
   }
  },
  "RNA_Edit_C3A_cob369": {
@@ -121,5 +137,5 @@
   },
   "overlap_8nt_seq": "UUAUUAUA (identical in cob378edit, Edit_C3A, cob382unedA; UUCUUAUA in Uned_A3C due to cob373 nt3 A->C)"
  },
- "version_note": "v1.3.0 supplement adds RNA_Edit_C3A_cob369, RNA_Uned_A3C_cob373, coordinate_map_v1_3_0 and the two af3_files entries; original v1.2.0 entries unchanged."
+ "version_note": "v1.3.0 supplement adds RNA_Edit_C3A_cob369, RNA_Uned_A3C_cob373, coordinate_map_v1_3_0 and the two af3_files entries; v1.4.0 supplement adds two af3_files entries (seed 142001 second-seed replication of the same two uned-background RNAs); original v1.2.0 entries unchanged."
 }
