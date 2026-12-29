@@ -1,0 +1,6459 @@
+{
+ "update": "2026-12-29 13:30 KST",
+ "package": "conj142-ppr-deaminase-audit",
+ "version": "1.3.0",
+ "supplement_title": "AF3 cross-substitution controls Edit_C3A and Uned_A3C (2 conditions x 5 models = 10 models, template-free) — v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged)",
+ "scope": "v1.3.0 local supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json, version 1.2.0) is unchanged and not rewritten by this script; 20 + 10 = 30 AF3 models in the package.",
+ "parent_v1_2_0": {
+  "file": "results/verified_numbers.json",
+  "version": "1.2.0",
+  "update": "2026-12-28 23:20 KST",
+  "n_models": 20,
+  "sha256": "77556f34f69108fd1b386243e0380ca685a04f9f2e8073025d93a6d0340d634c",
+  "unchanged_during_supplement": true
+ },
+ "design": {
+  "pairs": [
+   {
+    "background": "edit (cob 367-378, seed 142001)",
+    "pos3_C": "cob378edit (E), AUCUUUAUUAUA, A4/U7/C1 [v1.2.0]",
+    "pos3_A": "Edit_C3A, AUAUUUAUUAUA, A5/U7/C0 [v1.3.0]"
+   },
+   {
+    "background": "uned (cob 371-382, seed 142003)",
+    "pos3_A": "cob382unedA (U), UUAUUAUAUUAA, A5/U7/C0 [v1.2.0]",
+    "pos3_C": "Uned_A3C, UUCUUAUAUUAA, A4/U7/C1 [v1.3.0]"
+   }
+  ],
+  "two_by_two_table": {
+   "edit_bg_C3": {
+    "condition": "cob378edit",
+    "rna": "AUCUUUAUUAUA",
+    "seed": "142001",
+    "freq": "A4/U7/C1"
+   },
+   "edit_bg_A3": {
+    "condition": "edit_c3a",
+    "rna": "AUAUUUAUUAUA",
+    "seed": "142001",
+    "freq": "A5/U7/C0"
+   },
+   "uned_bg_A3": {
+    "condition": "cob382uneda",
+    "rna": "UUAUUAUAUUAA",
+    "seed": "142003",
+    "freq": "A5/U7/C0"
+   },
+   "uned_bg_C3": {
+    "condition": "uned_a3c",
+    "rna": "UUCUUAUAUUAA",
+    "seed": "142003",
+    "freq": "A4/U7/C1"
+   }
+  },
+  "composition_crossed": true,
+  "seeds": "each condition has ONE seed (edit background 142001; uned background 142003); 5 models = 5 diffusion samples of that seed = pseudo-replicates; background and seed are confounded",
+  "no_inferential_p_values": true,
+  "pseudo_replication_note": "no exact permutation p-values, no complete-separation p-values; 8-nt window overlap and single-seed pseudo-replication make inferential tests invalid"
+ },
+ "coordinate_map": {
+  "edit_background": {
+   "window": "cob 367-378",
+   "seed": "142001",
+   "positions": {
+    "cob367": "nt1",
+    "cob368": "nt2",
+    "cob369": "nt3 (Edit_C3A substitution C->A)",
+    "cob370": "nt4",
+    "cob371": "nt5 (start of 8-nt overlap)",
+    "cob372": "nt6",
+    "cob373": "nt7",
+    "cob374": "nt8",
+    "cob375": "nt9",
+    "cob376": "nt10",
+    "cob377": "nt11",
+    "cob378": "nt12 (edited-A candidate)"
+   }
+  },
+  "uned_background": {
+   "window": "cob 371-382",
+   "seed": "142003",
+   "positions": {
+    "cob371": "nt1 (start of 8-nt overlap)",
+    "cob372": "nt2",
+    "cob373": "nt3 (Uned_A3C substitution A->C)",
+    "cob374": "nt4",
+    "cob375": "nt5",
+    "cob376": "nt6",
+    "cob377": "nt7",
+    "cob378": "nt8 (edited-A candidate)",
+    "cob379": "nt9",
+    "cob380": "nt10",
+    "cob381": "nt11",
+    "cob382": "nt12 (unedited A)"
+   }
+  },
+  "cross_check": "cob 371-378 overlap sequence UUAUUAUA is identical in cob378edit, Edit_C3A and cob382unedA; Uned_A3C differs at cob373 (nt3 A->C: UUCUUAUA). Confirmed against inputs/README_inputs.md, inputs/AF3_142_sequence_metadata.json (HE610722.1 positions 367-378 / 371-382) and data/phase1/mt_edits_genbank.json (cob mRNA_pos 378 A->G edit)."
+ },
+ "window_overlap": {
+  "shared_nt": 8,
+  "shared_range": "cob 371-378",
+  "shared_seq_in_original_pair": "UUAUUAUA",
+  "edit_rna_window": "AUCUUUAUUAUA (cob 367-378; pos5-12 = UUAUUAUA)",
+  "uned_rna_window": "UUAUUAUAUUAA (cob 371-382; pos1-8 = UUAUUAUA)",
+  "new_edit_rna": "AUAUUUAUUAUA (pos3 cob369 C->A, outside the 8-nt overlap; overlap still UUAUUAUA)",
+  "new_uned_rna": "UUCUUAUAUUAA (pos3 cob373 A->C, inside the 8-nt overlap; overlap becomes UUCUUAUA)",
+  "note": "the two 12-nt windows are not independent sequence contexts; no inferential p-values"
+ },
+ "input_checks": {
+  "edit_c3a": {
+   "condition": "edit_c3a",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "seed": "142001",
+   "seed_expected": "142001",
+   "name_expected": "AF3_142_G13975_Edit_C3A_ZN",
+   "input_file": "af3_142_G13975_Edit_C3A_ZN.json",
+   "input_sha256": "e524c14b5b7286a771420514aeff6ece0a6482810ef5b911ecbfe11974fc1f6b",
+   "packaged_input_identical": true,
+   "protein_len": 576,
+   "protein_equals_ORF": true,
+   "useStructureTemplate": false,
+   "n_proteinChain": 1,
+   "n_rnaSequence": 1,
+   "n_ions": 1,
+   "ion": "ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "rna_seq_matches": true,
+   "rna_len": 12,
+   "template_dir_present": false,
+   "dialect": "alphafoldserver",
+   "version": 3,
+   "n_sequences": 3
+  },
+  "uned_a3c": {
+   "condition": "uned_a3c",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "seed": "142003",
+   "seed_expected": "142003",
+   "name_expected": "AF3_142_G13975_Uned_A3C_ZN",
+   "input_file": "af3_142_G13975_Uned_A3C_ZN.json",
+   "input_sha256": "ff02fde8f78777a6b2df356b221801e7aa99ba7602070dad13048e968422afe0",
+   "packaged_input_identical": true,
+   "protein_len": 576,
+   "protein_equals_ORF": true,
+   "useStructureTemplate": false,
+   "n_proteinChain": 1,
+   "n_rnaSequence": 1,
+   "n_ions": 1,
+   "ion": "ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "rna_seq_matches": true,
+   "rna_len": 12,
+   "template_dir_present": false,
+   "dialect": "alphafoldserver",
+   "version": 3,
+   "n_sequences": 3
+  }
+ },
+ "template_free": {
+  "job_requests_useStructureTemplate_false": "2/2",
+  "template_dirs_present": 0,
+  "ma_template_rows_total": 0,
+  "ma_template_rows_by_model": {
+   "edit_c3a_m0": 0,
+   "edit_c3a_m1": 0,
+   "edit_c3a_m2": 0,
+   "edit_c3a_m3": 0,
+   "edit_c3a_m4": 0,
+   "uned_a3c_m0": 0,
+   "uned_a3c_m1": 0,
+   "uned_a3c_m2": 0,
+   "uned_a3c_m3": 0,
+   "uned_a3c_m4": 0
+  }
+ },
+ "chain_verification": {
+  "n_models_verified": 10,
+  "all_verified": true,
+  "rule": "every model: chain A CA-sequence == GEMP01013975|+2 (576 aa); chain B == single ZN ion (1 atom); chain C P-sequence == submitted 12-nt RNA; token counts A=576, B=1, C=12; atom counts A=4420, B=1, C=251 (Edit_C3A) / 249 (Uned_A3C)",
+  "output_chain_order": [
+   "A=protein",
+   "B=ZN",
+   "C=RNA"
+  ],
+  "rearranged": true
+ },
+ "models": [
+  {
+   "condition": "edit_c3a",
+   "short": "E3A",
+   "model": 0,
+   "seed": "142001",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "label": "cob 367-378 RNA with cob369 C3->A substitution (AUAUUUAUUAUA) + ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "n_models_condition": 5,
+   "iptm": 0.7,
+   "ptm": 0.65,
+   "ranking_score": 0.69,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.01,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "AUAUUUAUUAUA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 251
+   },
+   "chain_iptm": {
+    "A": 0.86,
+    "B": 0.49,
+    "C": 0.37
+   },
+   "chain_ptm": {
+    "A": 0.64,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.97,
+   "pair_iptm_A_RNA": 0.74,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 1.33,
+   "pair_pae_min_A_to_RNA": 4.2,
+   "pae_min_A_to_ZN": 1.33,
+   "pae_median_A_to_ZN": 19.5,
+   "pae_min_A_to_ZN_full_data_recomputed": 1.3,
+   "pae_min_A_to_RNA": 4.2,
+   "pae_min_A_to_RNA_full_data_recomputed": 4.2,
+   "pae_min_RNA_to_A": 4.3,
+   "pae_median_A_to_RNA": 12.1,
+   "pae_median_RNA_to_A": 14.6,
+   "pae_min_A_to_RNA_summary_crosscheck": 4.2,
+   "pae_min_A_to_ZN_summary_crosscheck": 1.33,
+   "plddt_protein_all": 83.19,
+   "plddt_protein_CA": 87.18,
+   "plddt_ppr_array": 91.22,
+   "plddt_deam_module": 84.39,
+   "plddt_pf14424_hit": 90.51,
+   "plddt_rna": 63.95,
+   "plddt_rna_P": 64.07,
+   "plddt_zn": 91.51,
+   "contacts_lt4": 334,
+   "contacts_lt2": 10,
+   "contacts_lt15": 2,
+   "min_prot_rna_dist": 1.2,
+   "min_prot_rna_pair": {
+    "protein_res": 193,
+    "protein_aa": "ILE",
+    "protein_atom": "CD1",
+    "rna_res": 7,
+    "rna_comp": "A",
+    "rna_atom": "N1",
+    "dist": 1.2
+   },
+   "n_contact_res": 40,
+   "contact_res": [
+    49,
+    52,
+    53,
+    56,
+    60,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    160,
+    163,
+    166,
+    167,
+    191,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    232,
+    233,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    300
+   ],
+   "contact_nts": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 1.2
+    },
+    {
+     "protein_res": 204,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "OP1",
+     "dist": 1.37
+    },
+    {
+     "protein_res": 240,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.61
+    },
+    {
+     "protein_res": 49,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.63
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.85
+    },
+    {
+     "protein_res": 56,
+     "protein_aa": "THR",
+     "protein_atom": "CG2",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.87
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O4",
+     "dist": 1.89
+    },
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.97
+    },
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "C6",
+     "dist": 1.98
+    },
+    {
+     "protein_res": 49,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 2.0
+    }
+   ],
+   "zn": {
+    "zn_plddt": 91.51,
+    "zn_protein_min": 1.74,
+    "zn_protein_min_pair": {
+     "res": 552,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 1.74
+    },
+    "zn_rna_min": 48.36,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 48.36
+    },
+    "zn_H524": {
+     "min": 2.14,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 3.92,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.13,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.36,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 1.74,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 1.74,
+    "zn_hae_min": 2.14,
+    "zn_H524_NE2": 4.26,
+    "zn_E526_OE1": 4.29,
+    "zn_C549_SG": 2.36,
+    "zn_C552_SG": 1.74,
+    "zn_nt": {
+     "1": 83.99,
+     "2": 81.76,
+     "3": 76.67,
+     "4": 72.22,
+     "5": 70.45,
+     "6": 69.34,
+     "7": 68.2,
+     "8": 66.75,
+     "9": 62.59,
+     "10": 56.23,
+     "11": 52.14,
+     "12": 48.36
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "A",
+      "atom": "N6"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "3": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "6": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "A",
+      "atom": "N1"
+     },
+     "11": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O2'"
+     }
+    },
+    "zn_nt3": 76.67,
+    "zn_nt8": 66.75,
+    "zn_nt11": 52.14,
+    "zn_nt12": 48.36,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 28.31
+   }
+  },
+  {
+   "condition": "edit_c3a",
+   "short": "E3A",
+   "model": 1,
+   "seed": "142001",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "label": "cob 367-378 RNA with cob369 C3->A substitution (AUAUUUAUUAUA) + ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "n_models_condition": 5,
+   "iptm": 0.68,
+   "ptm": 0.62,
+   "ranking_score": 0.67,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.01,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "AUAUUUAUUAUA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 251
+   },
+   "chain_iptm": {
+    "A": 0.84,
+    "B": 0.48,
+    "C": 0.36
+   },
+   "chain_ptm": {
+    "A": 0.62,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.97,
+   "pair_iptm_A_RNA": 0.72,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 1.38,
+   "pair_pae_min_A_to_RNA": 4.23,
+   "pae_min_A_to_ZN": 1.38,
+   "pae_median_A_to_ZN": 21.5,
+   "pae_min_A_to_ZN_full_data_recomputed": 1.4,
+   "pae_min_A_to_RNA": 4.23,
+   "pae_min_A_to_RNA_full_data_recomputed": 4.2,
+   "pae_min_RNA_to_A": 4.6,
+   "pae_median_A_to_RNA": 12.9,
+   "pae_median_RNA_to_A": 15.2,
+   "pae_min_A_to_RNA_summary_crosscheck": 4.23,
+   "pae_min_A_to_ZN_summary_crosscheck": 1.38,
+   "plddt_protein_all": 82.65,
+   "plddt_protein_CA": 86.7,
+   "plddt_ppr_array": 91.28,
+   "plddt_deam_module": 83.3,
+   "plddt_pf14424_hit": 90.22,
+   "plddt_rna": 61.33,
+   "plddt_rna_P": 61.54,
+   "plddt_zn": 91.51,
+   "contacts_lt4": 325,
+   "contacts_lt2": 8,
+   "contacts_lt15": 2,
+   "min_prot_rna_dist": 1.14,
+   "min_prot_rna_pair": {
+    "protein_res": 120,
+    "protein_aa": "TRP",
+    "protein_atom": "CZ3",
+    "rna_res": 6,
+    "rna_comp": "U",
+    "rna_atom": "N3",
+    "dist": 1.14
+   },
+   "n_contact_res": 41,
+   "contact_res": [
+    48,
+    49,
+    52,
+    53,
+    56,
+    59,
+    60,
+    83,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    160,
+    163,
+    166,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    232,
+    233,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    300
+   ],
+   "contact_nts": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 6,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.14
+    },
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 1.44
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 6,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.74
+    },
+    {
+     "protein_res": 49,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.79
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 6,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.79
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 6,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.82
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.84
+    },
+    {
+     "protein_res": 56,
+     "protein_aa": "THR",
+     "protein_atom": "CG2",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.89
+    }
+   ],
+   "zn": {
+    "zn_plddt": 91.51,
+    "zn_protein_min": 1.85,
+    "zn_protein_min_pair": {
+     "res": 524,
+     "aa": "HIS",
+     "atom": "ND1",
+     "dist": 1.85
+    },
+    "zn_rna_min": 48.95,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O3'",
+     "dist": 48.95
+    },
+    "zn_H524": {
+     "min": 1.85,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 2.78,
+     "atom": "OE1",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 7.89,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.34,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.02,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.02,
+    "zn_hae_min": 1.85,
+    "zn_H524_NE2": 3.96,
+    "zn_E526_OE1": 2.78,
+    "zn_C549_SG": 2.34,
+    "zn_C552_SG": 2.02,
+    "zn_nt": {
+     "1": 83.13,
+     "2": 81.74,
+     "3": 76.35,
+     "4": 72.37,
+     "5": 70.69,
+     "6": 69.43,
+     "7": 68.44,
+     "8": 67.28,
+     "9": 62.79,
+     "10": 57.57,
+     "11": 53.03,
+     "12": 48.95
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "A",
+      "atom": "N7"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "3": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "6": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "A",
+      "atom": "N1"
+     },
+     "11": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O3'"
+     }
+    },
+    "zn_nt3": 76.35,
+    "zn_nt8": 67.28,
+    "zn_nt11": 53.03,
+    "zn_nt12": 48.95,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 27.4
+   }
+  },
+  {
+   "condition": "edit_c3a",
+   "short": "E3A",
+   "model": 2,
+   "seed": "142001",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "label": "cob 367-378 RNA with cob369 C3->A substitution (AUAUUUAUUAUA) + ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "n_models_condition": 5,
+   "iptm": 0.63,
+   "ptm": 0.62,
+   "ranking_score": 0.63,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "AUAUUUAUUAUA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 251
+   },
+   "chain_iptm": {
+    "A": 0.82,
+    "B": 0.48,
+    "C": 0.34
+   },
+   "chain_ptm": {
+    "A": 0.62,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.97,
+   "pair_iptm_A_RNA": 0.67,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 1.36,
+   "pair_pae_min_A_to_RNA": 5.38,
+   "pae_min_A_to_ZN": 1.36,
+   "pae_median_A_to_ZN": 22.4,
+   "pae_min_A_to_ZN_full_data_recomputed": 1.4,
+   "pae_min_A_to_RNA": 5.38,
+   "pae_min_A_to_RNA_full_data_recomputed": 5.4,
+   "pae_min_RNA_to_A": 5.5,
+   "pae_median_A_to_RNA": 13.7,
+   "pae_median_RNA_to_A": 16.2,
+   "pae_min_A_to_RNA_summary_crosscheck": 5.38,
+   "pae_min_A_to_ZN_summary_crosscheck": 1.36,
+   "plddt_protein_all": 82.62,
+   "plddt_protein_CA": 86.67,
+   "plddt_ppr_array": 91.31,
+   "plddt_deam_module": 82.7,
+   "plddt_pf14424_hit": 89.53,
+   "plddt_rna": 59.23,
+   "plddt_rna_P": 59.34,
+   "plddt_zn": 89.9,
+   "contacts_lt4": 478,
+   "contacts_lt2": 14,
+   "contacts_lt15": 1,
+   "min_prot_rna_dist": 0.76,
+   "min_prot_rna_pair": {
+    "protein_res": 193,
+    "protein_aa": "ILE",
+    "protein_atom": "CD1",
+    "rna_res": 7,
+    "rna_comp": "A",
+    "rna_atom": "N1",
+    "dist": 0.76
+   },
+   "n_contact_res": 45,
+   "contact_res": [
+    47,
+    48,
+    49,
+    52,
+    53,
+    56,
+    59,
+    83,
+    84,
+    85,
+    86,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    160,
+    163,
+    166,
+    167,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    232,
+    233,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    275,
+    300
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 0.76
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CB",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.5
+    },
+    {
+     "protein_res": 49,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "C8",
+     "dist": 1.53
+    },
+    {
+     "protein_res": 130,
+     "protein_aa": "GLU",
+     "protein_atom": "OE1",
+     "rna_res": 8,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.58
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.74
+    },
+    {
+     "protein_res": 49,
+     "protein_aa": "ILE",
+     "protein_atom": "CG1",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "N7",
+     "dist": 1.76
+    },
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "C6",
+     "dist": 1.76
+    },
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.77
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CA",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.8
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.86
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.92
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.94
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CB",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.97
+    },
+    {
+     "protein_res": 56,
+     "protein_aa": "THR",
+     "protein_atom": "OG1",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O3'",
+     "dist": 1.98
+    }
+   ],
+   "zn": {
+    "zn_plddt": 89.9,
+    "zn_protein_min": 1.72,
+    "zn_protein_min_pair": {
+     "res": 524,
+     "aa": "HIS",
+     "atom": "ND1",
+     "dist": 1.72
+    },
+    "zn_rna_min": 49.03,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 49.03
+    },
+    "zn_H524": {
+     "min": 1.72,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 3.85,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.05,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.34,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.09,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.09,
+    "zn_hae_min": 1.72,
+    "zn_H524_NE2": 3.86,
+    "zn_E526_OE1": 4.01,
+    "zn_C549_SG": 2.34,
+    "zn_C552_SG": 2.09,
+    "zn_nt": {
+     "1": 82.55,
+     "2": 80.71,
+     "3": 75.01,
+     "4": 72.34,
+     "5": 70.36,
+     "6": 69.45,
+     "7": 68.98,
+     "8": 67.49,
+     "9": 62.6,
+     "10": 56.32,
+     "11": 53.13,
+     "12": 49.03
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "3": {
+      "comp": "A",
+      "atom": "O3'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "6": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "A",
+      "atom": "N1"
+     },
+     "11": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O2'"
+     }
+    },
+    "zn_nt3": 75.01,
+    "zn_nt8": 67.49,
+    "zn_nt11": 53.13,
+    "zn_nt12": 49.03,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 25.98
+   }
+  },
+  {
+   "condition": "edit_c3a",
+   "short": "E3A",
+   "model": 3,
+   "seed": "142001",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "label": "cob 367-378 RNA with cob369 C3->A substitution (AUAUUUAUUAUA) + ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "n_models_condition": 5,
+   "iptm": 0.56,
+   "ptm": 0.61,
+   "ranking_score": 0.57,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "AUAUUUAUUAUA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 251
+   },
+   "chain_iptm": {
+    "A": 0.78,
+    "B": 0.48,
+    "C": 0.29
+   },
+   "chain_ptm": {
+    "A": 0.61,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.97,
+   "pair_iptm_A_RNA": 0.59,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 1.36,
+   "pair_pae_min_A_to_RNA": 6.57,
+   "pae_min_A_to_ZN": 1.36,
+   "pae_median_A_to_ZN": 22.4,
+   "pae_min_A_to_ZN_full_data_recomputed": 1.4,
+   "pae_min_A_to_RNA": 6.57,
+   "pae_min_A_to_RNA_full_data_recomputed": 6.6,
+   "pae_min_RNA_to_A": 5.5,
+   "pae_median_A_to_RNA": 14.75,
+   "pae_median_RNA_to_A": 19.2,
+   "pae_min_A_to_RNA_summary_crosscheck": 6.57,
+   "pae_min_A_to_ZN_summary_crosscheck": 1.36,
+   "plddt_protein_all": 82.98,
+   "plddt_protein_CA": 87.08,
+   "plddt_ppr_array": 91.13,
+   "plddt_deam_module": 83.23,
+   "plddt_pf14424_hit": 89.91,
+   "plddt_rna": 51.39,
+   "plddt_rna_P": 50.72,
+   "plddt_zn": 90.88,
+   "contacts_lt4": 452,
+   "contacts_lt2": 19,
+   "contacts_lt15": 10,
+   "min_prot_rna_dist": 0.17,
+   "min_prot_rna_pair": {
+    "protein_res": 120,
+    "protein_aa": "TRP",
+    "protein_atom": "CZ3",
+    "rna_res": 5,
+    "rna_comp": "U",
+    "rna_atom": "N3",
+    "dist": 0.17
+   },
+   "n_contact_res": 43,
+   "contact_res": [
+    42,
+    48,
+    49,
+    52,
+    53,
+    56,
+    59,
+    60,
+    83,
+    84,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    160,
+    163,
+    166,
+    167,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    233,
+    236,
+    239,
+    240,
+    264,
+    267,
+    275,
+    300
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 0.17
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 0.78
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "N3",
+     "dist": 1.27
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.31
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "CE1",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.34
+    },
+    {
+     "protein_res": 229,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 8,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.44
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.45
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.45
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.46
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.49
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "NE2",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.5
+    },
+    {
+     "protein_res": 200,
+     "protein_aa": "SER",
+     "protein_atom": "OG",
+     "rna_res": 8,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.63
+    },
+    {
+     "protein_res": 163,
+     "protein_aa": "SER",
+     "protein_atom": "OG",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "O3'",
+     "dist": 1.7
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N1",
+     "dist": 1.77
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O4",
+     "dist": 1.77
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.81
+    },
+    {
+     "protein_res": 83,
+     "protein_aa": "ASN",
+     "protein_atom": "ND2",
+     "rna_res": 1,
+     "rna_comp": "A",
+     "rna_atom": "N6",
+     "dist": 1.82
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 11,
+     "rna_comp": "U",
+     "rna_atom": "O4'",
+     "dist": 1.9
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.93
+    }
+   ],
+   "zn": {
+    "zn_plddt": 90.88,
+    "zn_protein_min": 1.82,
+    "zn_protein_min_pair": {
+     "res": 524,
+     "aa": "HIS",
+     "atom": "ND1",
+     "dist": 1.82
+    },
+    "zn_rna_min": 46.72,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 46.72
+    },
+    "zn_H524": {
+     "min": 1.82,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 3.44,
+     "atom": "OE1",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.02,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.23,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.16,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.16,
+    "zn_hae_min": 1.82,
+    "zn_H524_NE2": 3.92,
+    "zn_E526_OE1": 3.44,
+    "zn_C549_SG": 2.23,
+    "zn_C552_SG": 2.16,
+    "zn_nt": {
+     "1": 80.45,
+     "2": 76.73,
+     "3": 73.5,
+     "4": 71.59,
+     "5": 69.91,
+     "6": 69.25,
+     "7": 68.39,
+     "8": 65.59,
+     "9": 61.11,
+     "10": 53.56,
+     "11": 49.22,
+     "12": 46.72
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "3": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "6": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "11": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O2'"
+     }
+    },
+    "zn_nt3": 73.5,
+    "zn_nt8": 65.59,
+    "zn_nt11": 49.22,
+    "zn_nt12": 46.72,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 26.78
+   }
+  },
+  {
+   "condition": "edit_c3a",
+   "short": "E3A",
+   "model": 4,
+   "seed": "142001",
+   "job_name": "AF3_142_G13975_Edit_C3A_ZN",
+   "label": "cob 367-378 RNA with cob369 C3->A substitution (AUAUUUAUUAUA) + ZN",
+   "rna_seq": "AUAUUUAUUAUA",
+   "n_models_condition": 5,
+   "iptm": 0.53,
+   "ptm": 0.61,
+   "ranking_score": 0.55,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.01,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "AUAUUUAUUAUA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 251
+   },
+   "chain_iptm": {
+    "A": 0.76,
+    "B": 0.48,
+    "C": 0.28
+   },
+   "chain_ptm": {
+    "A": 0.61,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.97,
+   "pair_iptm_A_RNA": 0.56,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 1.35,
+   "pair_pae_min_A_to_RNA": 7.02,
+   "pae_min_A_to_ZN": 1.35,
+   "pae_median_A_to_ZN": 21.9,
+   "pae_min_A_to_ZN_full_data_recomputed": 1.4,
+   "pae_min_A_to_RNA": 7.02,
+   "pae_min_A_to_RNA_full_data_recomputed": 7.0,
+   "pae_min_RNA_to_A": 8.2,
+   "pae_median_A_to_RNA": 15.2,
+   "pae_median_RNA_to_A": 20.7,
+   "pae_min_A_to_RNA_summary_crosscheck": 7.02,
+   "pae_min_A_to_ZN_summary_crosscheck": 1.35,
+   "plddt_protein_all": 82.74,
+   "plddt_protein_CA": 86.87,
+   "plddt_ppr_array": 90.48,
+   "plddt_deam_module": 83.58,
+   "plddt_pf14424_hit": 90.03,
+   "plddt_rna": 48.66,
+   "plddt_rna_P": 48.52,
+   "plddt_zn": 91.29,
+   "contacts_lt4": 423,
+   "contacts_lt2": 13,
+   "contacts_lt15": 3,
+   "min_prot_rna_dist": 1.11,
+   "min_prot_rna_pair": {
+    "protein_res": 193,
+    "protein_aa": "ILE",
+    "protein_atom": "CG2",
+    "rna_res": 6,
+    "rna_comp": "U",
+    "rna_atom": "O2",
+    "dist": 1.11
+   },
+   "n_contact_res": 41,
+   "contact_res": [
+    48,
+    49,
+    52,
+    56,
+    59,
+    60,
+    83,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    163,
+    166,
+    167,
+    193,
+    196,
+    200,
+    203,
+    204,
+    229,
+    232,
+    236,
+    239,
+    240,
+    264,
+    267,
+    271,
+    274,
+    275,
+    300,
+    307
+   ],
+   "contact_nts": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 193,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 6,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.11
+    },
+    {
+     "protein_res": 83,
+     "protein_aa": "ASN",
+     "protein_atom": "ND2",
+     "rna_res": 1,
+     "rna_comp": "A",
+     "rna_atom": "N6",
+     "dist": 1.21
+    },
+    {
+     "protein_res": 96,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.48
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "CE1",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.55
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "ND1",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.66
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CB",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.67
+    },
+    {
+     "protein_res": 307,
+     "protein_aa": "ARG",
+     "protein_atom": "NH2",
+     "rna_res": 10,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.72
+    },
+    {
+     "protein_res": 56,
+     "protein_aa": "THR",
+     "protein_atom": "OG1",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.73
+    },
+    {
+     "protein_res": 204,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 8,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.78
+    },
+    {
+     "protein_res": 166,
+     "protein_aa": "GLU",
+     "protein_atom": "OE1",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "O3'",
+     "dist": 1.9
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 3,
+     "rna_comp": "A",
+     "rna_atom": "N6",
+     "dist": 1.94
+    },
+    {
+     "protein_res": 200,
+     "protein_aa": "SER",
+     "protein_atom": "CB",
+     "rna_res": 7,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.94
+    },
+    {
+     "protein_res": 236,
+     "protein_aa": "SER",
+     "protein_atom": "OG",
+     "rna_res": 8,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.98
+    }
+   ],
+   "zn": {
+    "zn_plddt": 91.29,
+    "zn_protein_min": 1.69,
+    "zn_protein_min_pair": {
+     "res": 524,
+     "aa": "HIS",
+     "atom": "ND1",
+     "dist": 1.69
+    },
+    "zn_rna_min": 46.08,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 46.08
+    },
+    "zn_H524": {
+     "min": 1.69,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 3.91,
+     "atom": "OE1",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 7.97,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.43,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.13,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.13,
+    "zn_hae_min": 1.69,
+    "zn_H524_NE2": 3.81,
+    "zn_E526_OE1": 3.91,
+    "zn_C549_SG": 2.43,
+    "zn_C552_SG": 2.13,
+    "zn_nt": {
+     "1": 79.06,
+     "2": 75.66,
+     "3": 71.55,
+     "4": 70.18,
+     "5": 68.91,
+     "6": 68.17,
+     "7": 66.06,
+     "8": 63.14,
+     "9": 57.55,
+     "10": 49.98,
+     "11": 46.83,
+     "12": 46.08
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "A",
+      "atom": "O2'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "3": {
+      "comp": "A",
+      "atom": "O3'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "6": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "A",
+      "atom": "N6"
+     },
+     "8": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "11": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O2'"
+     }
+    },
+    "zn_nt3": 71.55,
+    "zn_nt8": 63.14,
+    "zn_nt11": 46.83,
+    "zn_nt12": 46.08,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 25.47
+   }
+  },
+  {
+   "condition": "uned_a3c",
+   "short": "U3C",
+   "model": 0,
+   "seed": "142003",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "label": "cob 371-382 RNA with cob373 A3->C substitution (UUCUUAUAUUAA) + ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "n_models_condition": 5,
+   "iptm": 0.71,
+   "ptm": 0.67,
+   "ranking_score": 0.7,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "UUCUUAUAUUAA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 249
+   },
+   "chain_iptm": {
+    "A": 0.84,
+    "B": 0.47,
+    "C": 0.37
+   },
+   "chain_ptm": {
+    "A": 0.66,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.93,
+   "pair_iptm_A_RNA": 0.75,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 2.35,
+   "pair_pae_min_A_to_RNA": 3.38,
+   "pae_min_A_to_ZN": 2.35,
+   "pae_median_A_to_ZN": 18.8,
+   "pae_min_A_to_ZN_full_data_recomputed": 2.3,
+   "pae_min_A_to_RNA": 3.38,
+   "pae_min_A_to_RNA_full_data_recomputed": 3.4,
+   "pae_min_RNA_to_A": 3.3,
+   "pae_median_A_to_RNA": 11.1,
+   "pae_median_RNA_to_A": 12.7,
+   "pae_min_A_to_RNA_summary_crosscheck": 3.38,
+   "pae_min_A_to_ZN_summary_crosscheck": 2.35,
+   "plddt_protein_all": 75.4,
+   "plddt_protein_CA": 79.45,
+   "plddt_ppr_array": 88.81,
+   "plddt_deam_module": 54.99,
+   "plddt_pf14424_hit": 70.12,
+   "plddt_rna": 65.2,
+   "plddt_rna_P": 65.87,
+   "plddt_zn": 60.46,
+   "contacts_lt4": 343,
+   "contacts_lt2": 7,
+   "contacts_lt15": 3,
+   "min_prot_rna_dist": 0.91,
+   "min_prot_rna_pair": {
+    "protein_res": 156,
+    "protein_aa": "MET",
+    "protein_atom": "SD",
+    "rna_res": 5,
+    "rna_comp": "U",
+    "rna_atom": "O2",
+    "dist": 0.91
+   },
+   "n_contact_res": 41,
+   "contact_res": [
+    4,
+    7,
+    49,
+    56,
+    59,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    160,
+    163,
+    166,
+    167,
+    169,
+    193,
+    197,
+    200,
+    203,
+    204,
+    206,
+    229,
+    236,
+    239,
+    240,
+    264,
+    267,
+    275,
+    300,
+    394,
+    436,
+    439,
+    440
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 0.91
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.47
+    },
+    {
+     "protein_res": 203,
+     "protein_aa": "GLU",
+     "protein_atom": "OE1",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.5
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "CG",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.51
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.81
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.88
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.92
+    }
+   ],
+   "zn": {
+    "zn_plddt": 60.46,
+    "zn_protein_min": 1.8,
+    "zn_protein_min_pair": {
+     "res": 549,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 1.8
+    },
+    "zn_rna_min": 21.35,
+    "zn_rna_min_pair": {
+     "rna_res": 11,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 21.35
+    },
+    "zn_H524": {
+     "min": 2.61,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 4.1,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.57,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 1.8,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 1.98,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 1.8,
+    "zn_hae_min": 2.61,
+    "zn_H524_NE2": 4.64,
+    "zn_E526_OE1": 5.58,
+    "zn_C549_SG": 1.8,
+    "zn_C552_SG": 1.98,
+    "zn_nt": {
+     "1": 53.42,
+     "2": 47.56,
+     "3": 40.87,
+     "4": 37.32,
+     "5": 34.91,
+     "6": 33.32,
+     "7": 31.44,
+     "8": 32.11,
+     "9": 31.71,
+     "10": 28.85,
+     "11": 21.35,
+     "12": 21.48
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "3": {
+      "comp": "C",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "6": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "OP2"
+     },
+     "10": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "11": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O2'"
+     }
+    },
+    "zn_nt3": 40.87,
+    "zn_nt8": 32.11,
+    "zn_nt11": 21.35,
+    "zn_nt12": 21.48,
+    "nearest_nt": 11,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 19.52
+   }
+  },
+  {
+   "condition": "uned_a3c",
+   "short": "U3C",
+   "model": 1,
+   "seed": "142003",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "label": "cob 371-382 RNA with cob373 A3->C substitution (UUCUUAUAUUAA) + ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "n_models_condition": 5,
+   "iptm": 0.7,
+   "ptm": 0.65,
+   "ranking_score": 0.69,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "UUCUUAUAUUAA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 249
+   },
+   "chain_iptm": {
+    "A": 0.83,
+    "B": 0.46,
+    "C": 0.37
+   },
+   "chain_ptm": {
+    "A": 0.65,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.92,
+   "pair_iptm_A_RNA": 0.75,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 2.65,
+   "pair_pae_min_A_to_RNA": 3.22,
+   "pae_min_A_to_ZN": 2.65,
+   "pae_median_A_to_ZN": 21.9,
+   "pae_min_A_to_ZN_full_data_recomputed": 2.7,
+   "pae_min_A_to_RNA": 3.22,
+   "pae_min_A_to_RNA_full_data_recomputed": 3.2,
+   "pae_min_RNA_to_A": 3.3,
+   "pae_median_A_to_RNA": 11.3,
+   "pae_median_RNA_to_A": 12.5,
+   "pae_min_A_to_RNA_summary_crosscheck": 3.22,
+   "pae_min_A_to_ZN_summary_crosscheck": 2.65,
+   "plddt_protein_all": 74.41,
+   "plddt_protein_CA": 78.45,
+   "plddt_ppr_array": 88.15,
+   "plddt_deam_module": 53.48,
+   "plddt_pf14424_hit": 70.17,
+   "plddt_rna": 65.29,
+   "plddt_rna_P": 66.02,
+   "plddt_zn": 61.29,
+   "contacts_lt4": 374,
+   "contacts_lt2": 17,
+   "contacts_lt15": 3,
+   "min_prot_rna_dist": 1.01,
+   "min_prot_rna_pair": {
+    "protein_res": 120,
+    "protein_aa": "TRP",
+    "protein_atom": "CZ3",
+    "rna_res": 4,
+    "rna_comp": "U",
+    "rna_atom": "N3",
+    "dist": 1.01
+   },
+   "n_contact_res": 44,
+   "contact_res": [
+    1,
+    3,
+    4,
+    7,
+    49,
+    52,
+    53,
+    56,
+    59,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    160,
+    163,
+    166,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    271,
+    275,
+    300,
+    304,
+    396,
+    440
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.01
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "CG",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.32
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "CE1",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.35
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.54
+    },
+    {
+     "protein_res": 240,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.55
+    },
+    {
+     "protein_res": 96,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.57
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.57
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C2",
+     "dist": 1.58
+    },
+    {
+     "protein_res": 440,
+     "protein_aa": "ARG",
+     "protein_atom": "NH1",
+     "rna_res": 11,
+     "rna_comp": "A",
+     "rna_atom": "N3",
+     "dist": 1.75
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.8
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.82
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.84
+    },
+    {
+     "protein_res": 229,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 7,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.9
+    },
+    {
+     "protein_res": 440,
+     "protein_aa": "ARG",
+     "protein_atom": "NH1",
+     "rna_res": 11,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.96
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.97
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O4",
+     "dist": 1.98
+    },
+    {
+     "protein_res": 267,
+     "protein_aa": "HIS",
+     "protein_atom": "NE2",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2'",
+     "dist": 1.99
+    }
+   ],
+   "zn": {
+    "zn_plddt": 61.29,
+    "zn_protein_min": 1.59,
+    "zn_protein_min_pair": {
+     "res": 549,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 1.59
+    },
+    "zn_rna_min": 21.06,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 21.06
+    },
+    "zn_H524": {
+     "min": 2.34,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 4.86,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 9.09,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 1.59,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.13,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 1.59,
+    "zn_hae_min": 2.34,
+    "zn_H524_NE2": 4.47,
+    "zn_E526_OE1": 6.1,
+    "zn_C549_SG": 1.59,
+    "zn_C552_SG": 2.13,
+    "zn_nt": {
+     "1": 53.94,
+     "2": 47.38,
+     "3": 41.48,
+     "4": 37.58,
+     "5": 35.03,
+     "6": 33.45,
+     "7": 31.41,
+     "8": 32.14,
+     "9": 32.2,
+     "10": 29.58,
+     "11": 23.91,
+     "12": 21.06
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "3": {
+      "comp": "C",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "6": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "OP2"
+     },
+     "10": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "11": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "C2"
+     }
+    },
+    "zn_nt3": 41.48,
+    "zn_nt8": 32.14,
+    "zn_nt11": 23.91,
+    "zn_nt12": 21.06,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 20.42
+   }
+  },
+  {
+   "condition": "uned_a3c",
+   "short": "U3C",
+   "model": 2,
+   "seed": "142003",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "label": "cob 371-382 RNA with cob373 A3->C substitution (UUCUUAUAUUAA) + ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "n_models_condition": 5,
+   "iptm": 0.7,
+   "ptm": 0.65,
+   "ranking_score": 0.69,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "UUCUUAUAUUAA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 249
+   },
+   "chain_iptm": {
+    "A": 0.83,
+    "B": 0.46,
+    "C": 0.37
+   },
+   "chain_ptm": {
+    "A": 0.65,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.92,
+   "pair_iptm_A_RNA": 0.73,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 2.59,
+   "pair_pae_min_A_to_RNA": 3.25,
+   "pae_min_A_to_ZN": 2.59,
+   "pae_median_A_to_ZN": 20.4,
+   "pae_min_A_to_ZN_full_data_recomputed": 2.6,
+   "pae_min_A_to_RNA": 3.25,
+   "pae_min_A_to_RNA_full_data_recomputed": 3.3,
+   "pae_min_RNA_to_A": 3.7,
+   "pae_median_A_to_RNA": 11.8,
+   "pae_median_RNA_to_A": 13.0,
+   "pae_min_A_to_RNA_summary_crosscheck": 3.25,
+   "pae_min_A_to_ZN_summary_crosscheck": 2.59,
+   "plddt_protein_all": 74.26,
+   "plddt_protein_CA": 78.35,
+   "plddt_ppr_array": 86.72,
+   "plddt_deam_module": 54.9,
+   "plddt_pf14424_hit": 70.81,
+   "plddt_rna": 64.95,
+   "plddt_rna_P": 65.56,
+   "plddt_zn": 62.07,
+   "contacts_lt4": 361,
+   "contacts_lt2": 6,
+   "contacts_lt15": 2,
+   "min_prot_rna_dist": 1.48,
+   "min_prot_rna_pair": {
+    "protein_res": 85,
+    "protein_aa": "ILE",
+    "protein_atom": "CD1",
+    "rna_res": 2,
+    "rna_comp": "U",
+    "rna_atom": "N3",
+    "dist": 1.48
+   },
+   "n_contact_res": 45,
+   "contact_res": [
+    7,
+    49,
+    52,
+    53,
+    56,
+    59,
+    83,
+    85,
+    88,
+    89,
+    92,
+    95,
+    120,
+    123,
+    127,
+    130,
+    131,
+    156,
+    159,
+    163,
+    166,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    232,
+    233,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    300,
+    394,
+    396,
+    400,
+    436,
+    439,
+    440,
+    520,
+    521
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CD1",
+     "rna_res": 2,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.48
+    },
+    {
+     "protein_res": 240,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.49
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.54
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.82
+    },
+    {
+     "protein_res": 85,
+     "protein_aa": "ILE",
+     "protein_atom": "CG2",
+     "rna_res": 2,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.98
+    },
+    {
+     "protein_res": 56,
+     "protein_aa": "THR",
+     "protein_atom": "CG2",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "OP1",
+     "dist": 1.99
+    }
+   ],
+   "zn": {
+    "zn_plddt": 62.07,
+    "zn_protein_min": 1.89,
+    "zn_protein_min_pair": {
+     "res": 549,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 1.89
+    },
+    "zn_rna_min": 14.07,
+    "zn_rna_min_pair": {
+     "rna_res": 11,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 14.07
+    },
+    "zn_H524": {
+     "min": 2.35,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 4.35,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.5,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 1.89,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.23,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 1.89,
+    "zn_hae_min": 2.35,
+    "zn_H524_NE2": 4.39,
+    "zn_E526_OE1": 5.95,
+    "zn_C549_SG": 1.89,
+    "zn_C552_SG": 2.23,
+    "zn_nt": {
+     "1": 52.49,
+     "2": 46.39,
+     "3": 40.89,
+     "4": 36.33,
+     "5": 32.85,
+     "6": 29.98,
+     "7": 27.81,
+     "8": 26.22,
+     "9": 24.75,
+     "10": 23.33,
+     "11": 14.07,
+     "12": 16.59
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "3": {
+      "comp": "C",
+      "atom": "O3'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "6": {
+      "comp": "A",
+      "atom": "O3'"
+     },
+     "7": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "10": {
+      "comp": "U",
+      "atom": "OP2"
+     },
+     "11": {
+      "comp": "A",
+      "atom": "N1"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "N6"
+     }
+    },
+    "zn_nt3": 40.89,
+    "zn_nt8": 26.22,
+    "zn_nt11": 14.07,
+    "zn_nt12": 16.59,
+    "nearest_nt": 11,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 26.82
+   }
+  },
+  {
+   "condition": "uned_a3c",
+   "short": "U3C",
+   "model": 3,
+   "seed": "142003",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "label": "cob 371-382 RNA with cob373 A3->C substitution (UUCUUAUAUUAA) + ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "n_models_condition": 5,
+   "iptm": 0.69,
+   "ptm": 0.65,
+   "ranking_score": 0.69,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "UUCUUAUAUUAA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 249
+   },
+   "chain_iptm": {
+    "A": 0.83,
+    "B": 0.46,
+    "C": 0.37
+   },
+   "chain_ptm": {
+    "A": 0.65,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.92,
+   "pair_iptm_A_RNA": 0.73,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 2.58,
+   "pair_pae_min_A_to_RNA": 3.83,
+   "pae_min_A_to_ZN": 2.58,
+   "pae_median_A_to_ZN": 20.3,
+   "pae_min_A_to_ZN_full_data_recomputed": 2.6,
+   "pae_min_A_to_RNA": 3.83,
+   "pae_min_A_to_RNA_full_data_recomputed": 3.8,
+   "pae_min_RNA_to_A": 3.5,
+   "pae_median_A_to_RNA": 11.25,
+   "pae_median_RNA_to_A": 12.7,
+   "pae_min_A_to_RNA_summary_crosscheck": 3.83,
+   "pae_min_A_to_ZN_summary_crosscheck": 2.58,
+   "plddt_protein_all": 74.84,
+   "plddt_protein_CA": 78.9,
+   "plddt_ppr_array": 87.79,
+   "plddt_deam_module": 55.34,
+   "plddt_pf14424_hit": 71.22,
+   "plddt_rna": 64.96,
+   "plddt_rna_P": 65.69,
+   "plddt_zn": 63.85,
+   "contacts_lt4": 399,
+   "contacts_lt2": 7,
+   "contacts_lt15": 0,
+   "min_prot_rna_dist": 1.51,
+   "min_prot_rna_pair": {
+    "protein_res": 240,
+    "protein_aa": "LYS",
+    "protein_atom": "NZ",
+    "rna_res": 9,
+    "rna_comp": "U",
+    "rna_atom": "OP1",
+    "dist": 1.51
+   },
+   "n_contact_res": 44,
+   "contact_res": [
+    7,
+    49,
+    52,
+    53,
+    56,
+    59,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    160,
+    163,
+    166,
+    167,
+    169,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    271,
+    275,
+    300,
+    394,
+    436,
+    439,
+    440
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 240,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.51
+    },
+    {
+     "protein_res": 439,
+     "protein_aa": "ARG",
+     "protein_atom": "NH1",
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "N3",
+     "dist": 1.58
+    },
+    {
+     "protein_res": 300,
+     "protein_aa": "MET",
+     "protein_atom": "CE",
+     "rna_res": 9,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.68
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "C4",
+     "dist": 1.88
+    },
+    {
+     "protein_res": 169,
+     "protein_aa": "ARG",
+     "protein_atom": "NH2",
+     "rna_res": 11,
+     "rna_comp": "A",
+     "rna_atom": "N1",
+     "dist": 1.91
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 1.95
+    },
+    {
+     "protein_res": 439,
+     "protein_aa": "ARG",
+     "protein_atom": "NH1",
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 1.96
+    }
+   ],
+   "zn": {
+    "zn_plddt": 63.85,
+    "zn_protein_min": 2.09,
+    "zn_protein_min_pair": {
+     "res": 549,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 2.09
+    },
+    "zn_rna_min": 21.05,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "C2",
+     "dist": 21.05
+    },
+    "zn_H524": {
+     "min": 2.19,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 4.22,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 8.83,
+     "atom": "O",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.09,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.25,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.09,
+    "zn_hae_min": 2.19,
+    "zn_H524_NE2": 4.35,
+    "zn_E526_OE1": 5.57,
+    "zn_C549_SG": 2.09,
+    "zn_C552_SG": 2.25,
+    "zn_nt": {
+     "1": 52.16,
+     "2": 45.52,
+     "3": 40.97,
+     "4": 38.02,
+     "5": 36.4,
+     "6": 34.56,
+     "7": 33.17,
+     "8": 33.95,
+     "9": 32.45,
+     "10": 29.56,
+     "11": 24.23,
+     "12": 21.05
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O2'"
+     },
+     "3": {
+      "comp": "C",
+      "atom": "O2'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "6": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "7": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "10": {
+      "comp": "U",
+      "atom": "O4"
+     },
+     "11": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "C2"
+     }
+    },
+    "zn_nt3": 40.97,
+    "zn_nt8": 33.95,
+    "zn_nt11": 24.23,
+    "zn_nt12": 21.05,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 19.92
+   }
+  },
+  {
+   "condition": "uned_a3c",
+   "short": "U3C",
+   "model": 4,
+   "seed": "142003",
+   "job_name": "AF3_142_G13975_Uned_A3C_ZN",
+   "label": "cob 371-382 RNA with cob373 A3->C substitution (UUCUUAUAUUAA) + ZN",
+   "rna_seq": "UUCUUAUAUUAA",
+   "n_models_condition": 5,
+   "iptm": 0.68,
+   "ptm": 0.64,
+   "ranking_score": 0.67,
+   "has_clash": 0.0,
+   "fraction_disordered": 0.0,
+   "chain_ids": [
+    "A",
+    "B",
+    "C"
+   ],
+   "output_chain_order_by_id": [
+    "protein",
+    "zn",
+    "rna"
+   ],
+   "input_chain_order": [
+    "protein",
+    "rna",
+    "zn"
+   ],
+   "chain_order_rearranged": true,
+   "chain_map": {
+    "A": "protein",
+    "B": "zn",
+    "C": "rna"
+   },
+   "seqs_from_cif": {
+    "A": "NEGMFFITYFAEVSLALGSEKEKTVTCLHYALEVLRRLQARRGVRADVISYSAAMTACEKGGAPWTVAVGLLRDMQYNAITPNAIAFNACISACEKQHNWHQALALLDEMGTAGVRPDIWSFNACISACEKGGESTRALRLLQHSMKESEVRPTVMTFNACISACEKRRQWQHALRIFHSMQSAPYRLVPDVITFDALMSACEKGRQWGMAVELLGRMDHEYHIKPSAISFNACISACEKAHQWQHALSLLNRMRRNTVAPTAVSYHAAMSACEKGKAGMDIVMHLLDDMGAHRVAPTLMVCNMALRATAVSASGWEQALRILGRMKGGVHRGRATGAEFSNGGIEYNVTPDAVSFDNVIRITARADIGVAVRLEAQQMAAKWARGSAPCFITEPLAAVQLLQTLGPKDAPPIFTEKVGEWVLGQAVKALRQGNTIALRRLGVPNLGPLTRRALDALGIHEFDATAARSKVALIGAPAKCDDVRARDVFAHVKTNAVDRVVRYGFTSTSDALPSVYLDHDRSAHAERQALLQILDAEGDVELYITHRPCISCIAAMAAFQSPRVKLKVMFDELDDD",
+    "B": "ZN",
+    "C": "UUCUUAUAUUAA"
+   },
+   "token_counts": {
+    "A": 576,
+    "B": 1,
+    "C": 12
+   },
+   "atom_counts": {
+    "A": 4420,
+    "B": 1,
+    "C": 249
+   },
+   "chain_iptm": {
+    "A": 0.82,
+    "B": 0.46,
+    "C": 0.36
+   },
+   "chain_ptm": {
+    "A": 0.64,
+    "B": null,
+    "C": 0.01
+   },
+   "pair_iptm_A_ZN": 0.92,
+   "pair_iptm_A_RNA": 0.72,
+   "pair_iptm_ZN_RNA": 0.0,
+   "pair_pae_min_A_to_ZN": 2.69,
+   "pair_pae_min_A_to_RNA": 3.76,
+   "pae_min_A_to_ZN": 2.69,
+   "pae_median_A_to_ZN": 20.8,
+   "pae_min_A_to_ZN_full_data_recomputed": 2.7,
+   "pae_min_A_to_RNA": 3.76,
+   "pae_min_A_to_RNA_full_data_recomputed": 3.8,
+   "pae_min_RNA_to_A": 3.6,
+   "pae_median_A_to_RNA": 12.4,
+   "pae_median_RNA_to_A": 13.5,
+   "pae_min_A_to_RNA_summary_crosscheck": 3.76,
+   "pae_min_A_to_ZN_summary_crosscheck": 2.69,
+   "plddt_protein_all": 73.83,
+   "plddt_protein_CA": 77.84,
+   "plddt_ppr_array": 86.98,
+   "plddt_deam_module": 54.14,
+   "plddt_pf14424_hit": 70.6,
+   "plddt_rna": 60.92,
+   "plddt_rna_P": 61.87,
+   "plddt_zn": 62.99,
+   "contacts_lt4": 444,
+   "contacts_lt2": 12,
+   "contacts_lt15": 4,
+   "min_prot_rna_dist": 0.7,
+   "min_prot_rna_pair": {
+    "protein_res": 120,
+    "protein_aa": "TRP",
+    "protein_atom": "CZ3",
+    "rna_res": 3,
+    "rna_comp": "C",
+    "rna_atom": "N3",
+    "dist": 0.7
+   },
+   "n_contact_res": 49,
+   "contact_res": [
+    49,
+    52,
+    53,
+    56,
+    59,
+    85,
+    88,
+    89,
+    92,
+    95,
+    96,
+    120,
+    123,
+    124,
+    127,
+    130,
+    131,
+    156,
+    159,
+    160,
+    163,
+    166,
+    167,
+    193,
+    196,
+    197,
+    200,
+    203,
+    204,
+    229,
+    232,
+    236,
+    239,
+    240,
+    264,
+    267,
+    268,
+    271,
+    275,
+    300,
+    307,
+    394,
+    396,
+    436,
+    439,
+    440,
+    488,
+    491,
+    496
+   ],
+   "contact_nts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sub2_pairs": [
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "N3",
+     "dist": 0.7
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "C2",
+     "dist": 1.1
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "N3",
+     "dist": 1.31
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CE3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "O2",
+     "dist": 1.37
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "C4",
+     "dist": 1.71
+    },
+    {
+     "protein_res": 204,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 7,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.72
+    },
+    {
+     "protein_res": 96,
+     "protein_aa": "LYS",
+     "protein_atom": "NZ",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.8
+    },
+    {
+     "protein_res": 166,
+     "protein_aa": "GLU",
+     "protein_atom": "OE1",
+     "rna_res": 7,
+     "rna_comp": "U",
+     "rna_atom": "OP1",
+     "dist": 1.82
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "C2",
+     "dist": 1.87
+    },
+    {
+     "protein_res": 156,
+     "protein_aa": "MET",
+     "protein_atom": "SD",
+     "rna_res": 4,
+     "rna_comp": "U",
+     "rna_atom": "O2",
+     "dist": 1.9
+    },
+    {
+     "protein_res": 200,
+     "protein_aa": "SER",
+     "protein_atom": "OG",
+     "rna_res": 6,
+     "rna_comp": "A",
+     "rna_atom": "O2'",
+     "dist": 1.9
+    },
+    {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CH2",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "N3",
+     "dist": 1.96
+    }
+   ],
+   "zn": {
+    "zn_plddt": 62.99,
+    "zn_protein_min": 2.0,
+    "zn_protein_min_pair": {
+     "res": 549,
+     "aa": "CYS",
+     "atom": "SG",
+     "dist": 2.0
+    },
+    "zn_rna_min": 12.71,
+    "zn_rna_min_pair": {
+     "rna_res": 12,
+     "rna_comp": "A",
+     "rna_atom": "O4'",
+     "dist": 12.71
+    },
+    "zn_H524": {
+     "min": 2.21,
+     "atom": "ND1",
+     "aa": "HIS"
+    },
+    "zn_E526": {
+     "min": 4.19,
+     "atom": "OE2",
+     "aa": "GLU"
+    },
+    "zn_H546": {
+     "min": 7.13,
+     "atom": "CE1",
+     "aa": "HIS"
+    },
+    "zn_C549": {
+     "min": 2.0,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_C552": {
+     "min": 2.14,
+     "atom": "SG",
+     "aa": "CYS"
+    },
+    "zn_cxxc_min": 2.0,
+    "zn_hae_min": 2.21,
+    "zn_H524_NE2": 4.36,
+    "zn_E526_OE1": 5.58,
+    "zn_C549_SG": 2.0,
+    "zn_C552_SG": 2.14,
+    "zn_nt": {
+     "1": 46.63,
+     "2": 41.14,
+     "3": 36.21,
+     "4": 31.96,
+     "5": 29.35,
+     "6": 26.9,
+     "7": 24.61,
+     "8": 23.9,
+     "9": 23.13,
+     "10": 21.59,
+     "11": 15.06,
+     "12": 12.71
+    },
+    "zn_nt_atoms": {
+     "1": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "2": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "3": {
+      "comp": "C",
+      "atom": "O3'"
+     },
+     "4": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "5": {
+      "comp": "U",
+      "atom": "O3'"
+     },
+     "6": {
+      "comp": "A",
+      "atom": "O3'"
+     },
+     "7": {
+      "comp": "U",
+      "atom": "OP1"
+     },
+     "8": {
+      "comp": "A",
+      "atom": "OP1"
+     },
+     "9": {
+      "comp": "U",
+      "atom": "OP2"
+     },
+     "10": {
+      "comp": "U",
+      "atom": "OP2"
+     },
+     "11": {
+      "comp": "A",
+      "atom": "C2"
+     },
+     "12": {
+      "comp": "A",
+      "atom": "O4'"
+     }
+    },
+    "zn_nt3": 36.21,
+    "zn_nt8": 23.9,
+    "zn_nt11": 15.06,
+    "zn_nt12": 12.71,
+    "nearest_nt": 12,
+    "nearest_nt_comp": "A",
+    "nt3_minus_nearest": 23.5
+   }
+  }
+ ],
+ "ranges_means": {
+  "edit_c3a": {
+   "n_models": 5,
+   "ranges": {
+    "iptm": [
+     0.53,
+     0.7
+    ],
+    "ptm": [
+     0.61,
+     0.65
+    ],
+    "ranking_score": [
+     0.55,
+     0.69
+    ],
+    "pair_iptm_A_ZN": [
+     0.97,
+     0.97
+    ],
+    "pair_iptm_A_RNA": [
+     0.56,
+     0.74
+    ],
+    "pair_iptm_ZN_RNA": [
+     0.0,
+     0.0
+    ],
+    "pae_min_A_to_ZN": [
+     1.33,
+     1.38
+    ],
+    "pae_median_A_to_ZN": [
+     19.5,
+     22.4
+    ],
+    "pae_min_A_to_RNA": [
+     4.2,
+     7.02
+    ],
+    "pae_min_RNA_to_A": [
+     4.3,
+     8.2
+    ],
+    "pae_median_A_to_RNA": [
+     12.1,
+     15.2
+    ],
+    "pae_median_RNA_to_A": [
+     14.6,
+     20.7
+    ],
+    "plddt_protein_all": [
+     82.62,
+     83.19
+    ],
+    "plddt_protein_CA": [
+     86.67,
+     87.18
+    ],
+    "plddt_ppr_array": [
+     90.48,
+     91.31
+    ],
+    "plddt_deam_module": [
+     82.7,
+     84.39
+    ],
+    "plddt_pf14424_hit": [
+     89.53,
+     90.51
+    ],
+    "plddt_rna": [
+     48.66,
+     63.95
+    ],
+    "plddt_rna_P": [
+     48.52,
+     64.07
+    ],
+    "plddt_zn": [
+     89.9,
+     91.51
+    ],
+    "contacts_lt4": [
+     325,
+     478
+    ],
+    "contacts_lt2": [
+     8,
+     19
+    ],
+    "contacts_lt15": [
+     1,
+     10
+    ],
+    "min_prot_rna_dist": [
+     0.17,
+     1.2
+    ],
+    "n_contact_res": [
+     40,
+     45
+    ]
+   },
+   "means": {
+    "iptm": 0.62,
+    "ptm": 0.622,
+    "ranking_score": 0.622,
+    "pair_iptm_A_ZN": 0.97,
+    "pair_iptm_A_RNA": 0.656,
+    "pair_iptm_ZN_RNA": 0.0,
+    "pae_min_A_to_ZN": 1.356,
+    "pae_median_A_to_ZN": 21.54,
+    "pae_min_A_to_RNA": 5.48,
+    "pae_min_RNA_to_A": 5.62,
+    "pae_median_A_to_RNA": 13.73,
+    "pae_median_RNA_to_A": 17.18,
+    "plddt_protein_all": 82.836,
+    "plddt_protein_CA": 86.9,
+    "plddt_ppr_array": 91.084,
+    "plddt_deam_module": 83.44,
+    "plddt_pf14424_hit": 90.04,
+    "plddt_rna": 56.912,
+    "plddt_rna_P": 56.838,
+    "plddt_zn": 91.018,
+    "contacts_lt4": 402.4,
+    "contacts_lt2": 12.8,
+    "contacts_lt15": 3.6,
+    "min_prot_rna_dist": 0.876,
+    "n_contact_res": 42.0
+   },
+   "medians": {
+    "iptm": 0.63,
+    "ptm": 0.62,
+    "ranking_score": 0.63,
+    "pair_iptm_A_ZN": 0.97,
+    "pair_iptm_A_RNA": 0.67,
+    "pair_iptm_ZN_RNA": 0.0,
+    "pae_min_A_to_ZN": 1.36,
+    "pae_median_A_to_ZN": 21.9,
+    "pae_min_A_to_RNA": 5.38,
+    "pae_min_RNA_to_A": 5.5,
+    "pae_median_A_to_RNA": 13.7,
+    "pae_median_RNA_to_A": 16.2,
+    "plddt_protein_all": 82.74,
+    "plddt_protein_CA": 86.87,
+    "plddt_ppr_array": 91.22,
+    "plddt_deam_module": 83.3,
+    "plddt_pf14424_hit": 90.03,
+    "plddt_rna": 59.23,
+    "plddt_rna_P": 59.34,
+    "plddt_zn": 91.29,
+    "contacts_lt4": 423.0,
+    "contacts_lt2": 13.0,
+    "contacts_lt15": 2.0,
+    "min_prot_rna_dist": 1.11,
+    "n_contact_res": 41.0
+   },
+   "zn_ranges": {
+    "zn_protein_min": [
+     1.69,
+     1.85
+    ],
+    "zn_rna_min": [
+     46.08,
+     49.03
+    ],
+    "zn_cxxc_min": [
+     1.74,
+     2.16
+    ],
+    "zn_hae_min": [
+     1.69,
+     2.14
+    ],
+    "zn_nt3": [
+     71.55,
+     76.67
+    ],
+    "zn_nt8": [
+     63.14,
+     67.49
+    ],
+    "zn_nt11": [
+     46.83,
+     53.13
+    ],
+    "zn_nt12": [
+     46.08,
+     49.03
+    ]
+   },
+   "zn_medians": {
+    "zn_protein_min": 1.74,
+    "zn_rna_min": 48.36,
+    "zn_cxxc_min": 2.09,
+    "zn_hae_min": 1.82,
+    "zn_nt3": 75.01,
+    "zn_nt8": 66.75,
+    "zn_nt11": 52.14,
+    "zn_nt12": 48.36
+   },
+   "nearest_nt_counts": {
+    "nt12(A)": 5
+   }
+  },
+  "uned_a3c": {
+   "n_models": 5,
+   "ranges": {
+    "iptm": [
+     0.68,
+     0.71
+    ],
+    "ptm": [
+     0.64,
+     0.67
+    ],
+    "ranking_score": [
+     0.67,
+     0.7
+    ],
+    "pair_iptm_A_ZN": [
+     0.92,
+     0.93
+    ],
+    "pair_iptm_A_RNA": [
+     0.72,
+     0.75
+    ],
+    "pair_iptm_ZN_RNA": [
+     0.0,
+     0.0
+    ],
+    "pae_min_A_to_ZN": [
+     2.35,
+     2.69
+    ],
+    "pae_median_A_to_ZN": [
+     18.8,
+     21.9
+    ],
+    "pae_min_A_to_RNA": [
+     3.22,
+     3.83
+    ],
+    "pae_min_RNA_to_A": [
+     3.3,
+     3.7
+    ],
+    "pae_median_A_to_RNA": [
+     11.1,
+     12.4
+    ],
+    "pae_median_RNA_to_A": [
+     12.5,
+     13.5
+    ],
+    "plddt_protein_all": [
+     73.83,
+     75.4
+    ],
+    "plddt_protein_CA": [
+     77.84,
+     79.45
+    ],
+    "plddt_ppr_array": [
+     86.72,
+     88.81
+    ],
+    "plddt_deam_module": [
+     53.48,
+     55.34
+    ],
+    "plddt_pf14424_hit": [
+     70.12,
+     71.22
+    ],
+    "plddt_rna": [
+     60.92,
+     65.29
+    ],
+    "plddt_rna_P": [
+     61.87,
+     66.02
+    ],
+    "plddt_zn": [
+     60.46,
+     63.85
+    ],
+    "contacts_lt4": [
+     343,
+     444
+    ],
+    "contacts_lt2": [
+     6,
+     17
+    ],
+    "contacts_lt15": [
+     0,
+     4
+    ],
+    "min_prot_rna_dist": [
+     0.7,
+     1.51
+    ],
+    "n_contact_res": [
+     41,
+     49
+    ]
+   },
+   "means": {
+    "iptm": 0.696,
+    "ptm": 0.652,
+    "ranking_score": 0.688,
+    "pair_iptm_A_ZN": 0.922,
+    "pair_iptm_A_RNA": 0.736,
+    "pair_iptm_ZN_RNA": 0.0,
+    "pae_min_A_to_ZN": 2.572,
+    "pae_median_A_to_ZN": 20.44,
+    "pae_min_A_to_RNA": 3.488,
+    "pae_min_RNA_to_A": 3.48,
+    "pae_median_A_to_RNA": 11.57,
+    "pae_median_RNA_to_A": 12.88,
+    "plddt_protein_all": 74.548,
+    "plddt_protein_CA": 78.598,
+    "plddt_ppr_array": 87.69,
+    "plddt_deam_module": 54.57,
+    "plddt_pf14424_hit": 70.584,
+    "plddt_rna": 64.264,
+    "plddt_rna_P": 65.002,
+    "plddt_zn": 62.132,
+    "contacts_lt4": 384.2,
+    "contacts_lt2": 9.8,
+    "contacts_lt15": 2.4,
+    "min_prot_rna_dist": 1.122,
+    "n_contact_res": 44.6
+   },
+   "medians": {
+    "iptm": 0.7,
+    "ptm": 0.65,
+    "ranking_score": 0.69,
+    "pair_iptm_A_ZN": 0.92,
+    "pair_iptm_A_RNA": 0.73,
+    "pair_iptm_ZN_RNA": 0.0,
+    "pae_min_A_to_ZN": 2.59,
+    "pae_median_A_to_ZN": 20.4,
+    "pae_min_A_to_RNA": 3.38,
+    "pae_min_RNA_to_A": 3.5,
+    "pae_median_A_to_RNA": 11.3,
+    "pae_median_RNA_to_A": 12.7,
+    "plddt_protein_all": 74.41,
+    "plddt_protein_CA": 78.45,
+    "plddt_ppr_array": 87.79,
+    "plddt_deam_module": 54.9,
+    "plddt_pf14424_hit": 70.6,
+    "plddt_rna": 64.96,
+    "plddt_rna_P": 65.69,
+    "plddt_zn": 62.07,
+    "contacts_lt4": 374.0,
+    "contacts_lt2": 7.0,
+    "contacts_lt15": 3.0,
+    "min_prot_rna_dist": 1.01,
+    "n_contact_res": 44.0
+   },
+   "zn_ranges": {
+    "zn_protein_min": [
+     1.59,
+     2.09
+    ],
+    "zn_rna_min": [
+     12.71,
+     21.35
+    ],
+    "zn_cxxc_min": [
+     1.59,
+     2.09
+    ],
+    "zn_hae_min": [
+     2.19,
+     2.61
+    ],
+    "zn_nt3": [
+     36.21,
+     41.48
+    ],
+    "zn_nt8": [
+     23.9,
+     33.95
+    ],
+    "zn_nt11": [
+     14.07,
+     24.23
+    ],
+    "zn_nt12": [
+     12.71,
+     21.48
+    ]
+   },
+   "zn_medians": {
+    "zn_protein_min": 1.89,
+    "zn_rna_min": 21.05,
+    "zn_cxxc_min": 1.89,
+    "zn_hae_min": 2.34,
+    "zn_nt3": 40.89,
+    "zn_nt8": 32.11,
+    "zn_nt11": 21.35,
+    "zn_nt12": 21.05
+   },
+   "nearest_nt_counts": {
+    "nt11(A)": 2,
+    "nt12(A)": 3
+   }
+  }
+ },
+ "medians": {
+  "edit_c3a": {
+   "pair_iptm_A_RNA_median": 0.67,
+   "pae_min_A_to_RNA_median": 5.38,
+   "pair_iptm_A_ZN_median": 0.97,
+   "zn_rna_min_median": 48.36
+  },
+  "uned_a3c": {
+   "pair_iptm_A_RNA_median": 0.73,
+   "pae_min_A_to_RNA_median": 3.38,
+   "pair_iptm_A_ZN_median": 0.92,
+   "zn_rna_min_median": 21.05
+  }
+ },
+ "comparisons": {
+  "edit_c3a_vs_cob378edit": {
+   "note": "descriptive only — NO inferential p-values: one seed per condition, 5 diffusion samples = pseudo-replicates; the two 12-nt RNA windows overlap by 8 nt (cob 371-378); background is confounded with seed (142001 vs 142003).",
+   "metrics": {
+    "pair_iptm_A_RNA": {
+     "a": {
+      "min": 0.74,
+      "max": 0.8,
+      "median": 0.76,
+      "mean": 0.77
+     },
+     "b": {
+      "min": 0.56,
+      "max": 0.74,
+      "median": 0.67,
+      "mean": 0.656
+     },
+     "delta_median_b_minus_a": -0.09,
+     "delta_mean_b_minus_a": -0.114,
+     "range_separated": false
+    },
+    "pair_iptm_A_ZN": {
+     "a": {
+      "min": 0.96,
+      "max": 0.97,
+      "median": 0.96,
+      "mean": 0.962
+     },
+     "b": {
+      "min": 0.97,
+      "max": 0.97,
+      "median": 0.97,
+      "mean": 0.97
+     },
+     "delta_median_b_minus_a": 0.01,
+     "delta_mean_b_minus_a": 0.008,
+     "range_separated": false
+    },
+    "pae_min_A_to_RNA": {
+     "a": {
+      "min": 3.05,
+      "max": 3.77,
+      "median": 3.54,
+      "mean": 3.444
+     },
+     "b": {
+      "min": 4.2,
+      "max": 7.02,
+      "median": 5.38,
+      "mean": 5.48
+     },
+     "delta_median_b_minus_a": 1.84,
+     "delta_mean_b_minus_a": 2.036,
+     "range_separated": true
+    },
+    "pae_median_A_to_RNA": {
+     "a": {
+      "min": 10.6,
+      "max": 12.1,
+      "median": 11.6,
+      "mean": 11.42
+     },
+     "b": {
+      "min": 12.1,
+      "max": 15.2,
+      "median": 13.7,
+      "mean": 13.73
+     },
+     "delta_median_b_minus_a": 2.1,
+     "delta_mean_b_minus_a": 2.31,
+     "range_separated": false
+    },
+    "plddt_rna": {
+     "a": {
+      "min": 63.11,
+      "max": 72.39,
+      "median": 67.04,
+      "mean": 67.918
+     },
+     "b": {
+      "min": 48.66,
+      "max": 63.95,
+      "median": 59.23,
+      "mean": 56.912
+     },
+     "delta_median_b_minus_a": -7.81,
+     "delta_mean_b_minus_a": -11.006,
+     "range_separated": false
+    },
+    "plddt_deam_module": {
+     "a": {
+      "min": 78.58,
+      "max": 80.44,
+      "median": 79.58,
+      "mean": 79.56
+     },
+     "b": {
+      "min": 82.7,
+      "max": 84.39,
+      "median": 83.3,
+      "mean": 83.44
+     },
+     "delta_median_b_minus_a": 3.72,
+     "delta_mean_b_minus_a": 3.88,
+     "range_separated": true
+    },
+    "plddt_zn": {
+     "a": {
+      "min": 84.4,
+      "max": 86.19,
+      "median": 85.48,
+      "mean": 85.282
+     },
+     "b": {
+      "min": 89.9,
+      "max": 91.51,
+      "median": 91.29,
+      "mean": 91.018
+     },
+     "delta_median_b_minus_a": 5.81,
+     "delta_mean_b_minus_a": 5.736,
+     "range_separated": true
+    },
+    "plddt_ppr_array": {
+     "a": {
+      "min": 90.95,
+      "max": 91.94,
+      "median": 91.61,
+      "mean": 91.528
+     },
+     "b": {
+      "min": 90.48,
+      "max": 91.31,
+      "median": 91.22,
+      "mean": 91.084
+     },
+     "delta_median_b_minus_a": -0.39,
+     "delta_mean_b_minus_a": -0.444,
+     "range_separated": false
+    },
+    "plddt_protein_all": {
+     "a": {
+      "min": 81.85,
+      "max": 82.62,
+      "median": 82.05,
+      "mean": 82.202
+     },
+     "b": {
+      "min": 82.62,
+      "max": 83.19,
+      "median": 82.74,
+      "mean": 82.836
+     },
+     "delta_median_b_minus_a": 0.69,
+     "delta_mean_b_minus_a": 0.634,
+     "range_separated": false
+    },
+    "contacts_lt4": {
+     "a": {
+      "min": 283.0,
+      "max": 398.0,
+      "median": 308.0,
+      "mean": 321.0
+     },
+     "b": {
+      "min": 325.0,
+      "max": 478.0,
+      "median": 423.0,
+      "mean": 402.4
+     },
+     "delta_median_b_minus_a": 115.0,
+     "delta_mean_b_minus_a": 81.4,
+     "range_separated": false
+    },
+    "contacts_lt2": {
+     "a": {
+      "min": 4.0,
+      "max": 18.0,
+      "median": 6.0,
+      "mean": 8.4
+     },
+     "b": {
+      "min": 8.0,
+      "max": 19.0,
+      "median": 13.0,
+      "mean": 12.8
+     },
+     "delta_median_b_minus_a": 7.0,
+     "delta_mean_b_minus_a": 4.4,
+     "range_separated": false
+    },
+    "min_prot_rna_dist": {
+     "a": {
+      "min": 0.52,
+      "max": 1.78,
+      "median": 1.37,
+      "mean": 1.274
+     },
+     "b": {
+      "min": 0.17,
+      "max": 1.2,
+      "median": 1.11,
+      "mean": 0.876
+     },
+     "delta_median_b_minus_a": -0.26,
+     "delta_mean_b_minus_a": -0.398,
+     "range_separated": false
+    },
+    "n_contact_res": {
+     "a": {
+      "min": 37.0,
+      "max": 43.0,
+      "median": 39.0,
+      "mean": 39.4
+     },
+     "b": {
+      "min": 40.0,
+      "max": 45.0,
+      "median": 41.0,
+      "mean": 42.0
+     },
+     "delta_median_b_minus_a": 2.0,
+     "delta_mean_b_minus_a": 2.6,
+     "range_separated": false
+    },
+    "zn_rna_min": {
+     "a": {
+      "min": 45.63,
+      "max": 49.1,
+      "median": 48.35,
+      "mean": 47.664
+     },
+     "b": {
+      "min": 46.08,
+      "max": 49.03,
+      "median": 48.36,
+      "mean": 47.828
+     },
+     "delta_median_b_minus_a": 0.01,
+     "delta_mean_b_minus_a": 0.164,
+     "range_separated": false
+    },
+    "zn_nt3": {
+     "a": {
+      "min": 71.48,
+      "max": 75.68,
+      "median": 72.97,
+      "mean": 72.996
+     },
+     "b": {
+      "min": 71.55,
+      "max": 76.67,
+      "median": 75.01,
+      "mean": 74.616
+     },
+     "delta_median_b_minus_a": 2.04,
+     "delta_mean_b_minus_a": 1.62,
+     "range_separated": false
+    },
+    "zn_nt8": {
+     "a": {
+      "min": 63.95,
+      "max": 67.05,
+      "median": 64.68,
+      "mean": 65.308
+     },
+     "b": {
+      "min": 63.14,
+      "max": 67.49,
+      "median": 66.75,
+      "mean": 66.05
+     },
+     "delta_median_b_minus_a": 2.07,
+     "delta_mean_b_minus_a": 0.742,
+     "range_separated": false
+    },
+    "zn_nt11": {
+     "a": {
+      "min": 47.61,
+      "max": 52.48,
+      "median": 49.34,
+      "mean": 50.066
+     },
+     "b": {
+      "min": 46.83,
+      "max": 53.13,
+      "median": 52.14,
+      "mean": 50.87
+     },
+     "delta_median_b_minus_a": 2.8,
+     "delta_mean_b_minus_a": 0.804,
+     "range_separated": false
+    },
+    "zn_nt12": {
+     "a": {
+      "min": 45.63,
+      "max": 49.1,
+      "median": 48.35,
+      "mean": 47.664
+     },
+     "b": {
+      "min": 46.08,
+      "max": 49.03,
+      "median": 48.36,
+      "mean": 47.828
+     },
+     "delta_median_b_minus_a": 0.01,
+     "delta_mean_b_minus_a": 0.164,
+     "range_separated": false
+    },
+    "nt3_minus_nearest": {
+     "a": {
+      "min": 22.45,
+      "max": 27.33,
+      "median": 25.85,
+      "mean": 25.332
+     },
+     "b": {
+      "min": 25.47,
+      "max": 28.31,
+      "median": 26.78,
+      "mean": 26.788
+     },
+     "delta_median_b_minus_a": 0.93,
+     "delta_mean_b_minus_a": 1.456,
+     "range_separated": false
+    }
+   }
+  },
+  "uned_a3c_vs_cob382uneda": {
+   "note": "descriptive only — NO inferential p-values: one seed per condition, 5 diffusion samples = pseudo-replicates; the two 12-nt RNA windows overlap by 8 nt (cob 371-378); background is confounded with seed (142001 vs 142003).",
+   "metrics": {
+    "pair_iptm_A_RNA": {
+     "a": {
+      "min": 0.66,
+      "max": 0.75,
+      "median": 0.71,
+      "mean": 0.714
+     },
+     "b": {
+      "min": 0.72,
+      "max": 0.75,
+      "median": 0.73,
+      "mean": 0.736
+     },
+     "delta_median_b_minus_a": 0.02,
+     "delta_mean_b_minus_a": 0.022,
+     "range_separated": false
+    },
+    "pair_iptm_A_ZN": {
+     "a": {
+      "min": 0.87,
+      "max": 0.89,
+      "median": 0.88,
+      "mean": 0.882
+     },
+     "b": {
+      "min": 0.92,
+      "max": 0.93,
+      "median": 0.92,
+      "mean": 0.922
+     },
+     "delta_median_b_minus_a": 0.04,
+     "delta_mean_b_minus_a": 0.04,
+     "range_separated": true
+    },
+    "pae_min_A_to_RNA": {
+     "a": {
+      "min": 3.29,
+      "max": 5.28,
+      "median": 4.46,
+      "mean": 4.24
+     },
+     "b": {
+      "min": 3.22,
+      "max": 3.83,
+      "median": 3.38,
+      "mean": 3.488
+     },
+     "delta_median_b_minus_a": -1.08,
+     "delta_mean_b_minus_a": -0.752,
+     "range_separated": false
+    },
+    "pae_median_A_to_RNA": {
+     "a": {
+      "min": 11.6,
+      "max": 13.6,
+      "median": 11.9,
+      "mean": 12.44
+     },
+     "b": {
+      "min": 11.1,
+      "max": 12.4,
+      "median": 11.3,
+      "mean": 11.57
+     },
+     "delta_median_b_minus_a": -0.6,
+     "delta_mean_b_minus_a": -0.87,
+     "range_separated": false
+    },
+    "plddt_rna": {
+     "a": {
+      "min": 55.24,
+      "max": 64.07,
+      "median": 58.45,
+      "mean": 59.306
+     },
+     "b": {
+      "min": 60.92,
+      "max": 65.29,
+      "median": 64.96,
+      "mean": 64.264
+     },
+     "delta_median_b_minus_a": 6.51,
+     "delta_mean_b_minus_a": 4.958,
+     "range_separated": false
+    },
+    "plddt_deam_module": {
+     "a": {
+      "min": 41.55,
+      "max": 45.25,
+      "median": 43.54,
+      "mean": 43.752
+     },
+     "b": {
+      "min": 53.48,
+      "max": 55.34,
+      "median": 54.9,
+      "mean": 54.57
+     },
+     "delta_median_b_minus_a": 11.36,
+     "delta_mean_b_minus_a": 10.818,
+     "range_separated": true
+    },
+    "plddt_zn": {
+     "a": {
+      "min": 49.88,
+      "max": 52.21,
+      "median": 51.65,
+      "mean": 51.146
+     },
+     "b": {
+      "min": 60.46,
+      "max": 63.85,
+      "median": 62.07,
+      "mean": 62.132
+     },
+     "delta_median_b_minus_a": 10.42,
+     "delta_mean_b_minus_a": 10.986,
+     "range_separated": true
+    },
+    "plddt_ppr_array": {
+     "a": {
+      "min": 87.91,
+      "max": 88.77,
+      "median": 88.32,
+      "mean": 88.382
+     },
+     "b": {
+      "min": 86.72,
+      "max": 88.81,
+      "median": 87.79,
+      "mean": 87.69
+     },
+     "delta_median_b_minus_a": -0.53,
+     "delta_mean_b_minus_a": -0.692,
+     "range_separated": false
+    },
+    "plddt_protein_all": {
+     "a": {
+      "min": 70.72,
+      "max": 72.23,
+      "median": 72.02,
+      "mean": 71.81
+     },
+     "b": {
+      "min": 73.83,
+      "max": 75.4,
+      "median": 74.41,
+      "mean": 74.548
+     },
+     "delta_median_b_minus_a": 2.39,
+     "delta_mean_b_minus_a": 2.738,
+     "range_separated": true
+    },
+    "contacts_lt4": {
+     "a": {
+      "min": 406.0,
+      "max": 569.0,
+      "median": 497.0,
+      "mean": 488.2
+     },
+     "b": {
+      "min": 343.0,
+      "max": 444.0,
+      "median": 374.0,
+      "mean": 384.2
+     },
+     "delta_median_b_minus_a": -123.0,
+     "delta_mean_b_minus_a": -104.0,
+     "range_separated": false
+    },
+    "contacts_lt2": {
+     "a": {
+      "min": 3.0,
+      "max": 23.0,
+      "median": 16.0,
+      "mean": 14.2
+     },
+     "b": {
+      "min": 6.0,
+      "max": 17.0,
+      "median": 7.0,
+      "mean": 9.8
+     },
+     "delta_median_b_minus_a": -9.0,
+     "delta_mean_b_minus_a": -4.4,
+     "range_separated": false
+    },
+    "min_prot_rna_dist": {
+     "a": {
+      "min": 0.75,
+      "max": 1.57,
+      "median": 0.8,
+      "mean": 1.074
+     },
+     "b": {
+      "min": 0.7,
+      "max": 1.51,
+      "median": 1.01,
+      "mean": 1.122
+     },
+     "delta_median_b_minus_a": 0.21,
+     "delta_mean_b_minus_a": 0.048,
+     "range_separated": false
+    },
+    "n_contact_res": {
+     "a": {
+      "min": 43.0,
+      "max": 54.0,
+      "median": 50.0,
+      "mean": 49.6
+     },
+     "b": {
+      "min": 41.0,
+      "max": 49.0,
+      "median": 44.0,
+      "mean": 44.6
+     },
+     "delta_median_b_minus_a": -6.0,
+     "delta_mean_b_minus_a": -5.0,
+     "range_separated": false
+    },
+    "zn_rna_min": {
+     "a": {
+      "min": 5.83,
+      "max": 13.57,
+      "median": 10.96,
+      "mean": 10.292
+     },
+     "b": {
+      "min": 12.71,
+      "max": 21.35,
+      "median": 21.05,
+      "mean": 18.048
+     },
+     "delta_median_b_minus_a": 10.09,
+     "delta_mean_b_minus_a": 7.756,
+     "range_separated": false
+    },
+    "zn_nt3": {
+     "a": {
+      "min": 32.33,
+      "max": 39.48,
+      "median": 36.15,
+      "mean": 36.404
+     },
+     "b": {
+      "min": 36.21,
+      "max": 41.48,
+      "median": 40.89,
+      "mean": 40.084
+     },
+     "delta_median_b_minus_a": 4.74,
+     "delta_mean_b_minus_a": 3.68,
+     "range_separated": false
+    },
+    "zn_nt8": {
+     "a": {
+      "min": 20.85,
+      "max": 30.43,
+      "median": 24.19,
+      "mean": 24.458
+     },
+     "b": {
+      "min": 23.9,
+      "max": 33.95,
+      "median": 32.11,
+      "mean": 29.664
+     },
+     "delta_median_b_minus_a": 7.92,
+     "delta_mean_b_minus_a": 5.206,
+     "range_separated": false
+    },
+    "zn_nt11": {
+     "a": {
+      "min": 5.83,
+      "max": 19.04,
+      "median": 10.96,
+      "mean": 11.9
+     },
+     "b": {
+      "min": 14.07,
+      "max": 24.23,
+      "median": 21.35,
+      "mean": 19.724
+     },
+     "delta_median_b_minus_a": 10.39,
+     "delta_mean_b_minus_a": 7.824,
+     "range_separated": false
+    },
+    "zn_nt12": {
+     "a": {
+      "min": 8.99,
+      "max": 13.57,
+      "median": 11.75,
+      "mean": 11.654
+     },
+     "b": {
+      "min": 12.71,
+      "max": 21.48,
+      "median": 21.05,
+      "mean": 18.578
+     },
+     "delta_median_b_minus_a": 9.3,
+     "delta_mean_b_minus_a": 6.924,
+     "range_separated": false
+    },
+    "nt3_minus_nearest": {
+     "a": {
+      "min": 22.58,
+      "max": 28.52,
+      "median": 26.5,
+      "mean": 26.112
+     },
+     "b": {
+      "min": 19.52,
+      "max": 26.82,
+      "median": 20.42,
+      "mean": 22.036
+     },
+     "delta_median_b_minus_a": -6.08,
+     "delta_mean_b_minus_a": -4.076,
+     "range_separated": false
+    }
+   }
+  },
+  "edit_c3a_vs_uned_a3c": {
+   "note": "descriptive only — NO inferential p-values: one seed per condition, 5 diffusion samples = pseudo-replicates; the two 12-nt RNA windows overlap by 8 nt (cob 371-378); background is confounded with seed (142001 vs 142003).",
+   "metrics": {
+    "pair_iptm_A_RNA": {
+     "a": {
+      "min": 0.56,
+      "max": 0.74,
+      "median": 0.67,
+      "mean": 0.656
+     },
+     "b": {
+      "min": 0.72,
+      "max": 0.75,
+      "median": 0.73,
+      "mean": 0.736
+     },
+     "delta_median_b_minus_a": 0.06,
+     "delta_mean_b_minus_a": 0.08,
+     "range_separated": false
+    },
+    "pair_iptm_A_ZN": {
+     "a": {
+      "min": 0.97,
+      "max": 0.97,
+      "median": 0.97,
+      "mean": 0.97
+     },
+     "b": {
+      "min": 0.92,
+      "max": 0.93,
+      "median": 0.92,
+      "mean": 0.922
+     },
+     "delta_median_b_minus_a": -0.05,
+     "delta_mean_b_minus_a": -0.048,
+     "range_separated": true
+    },
+    "pae_min_A_to_RNA": {
+     "a": {
+      "min": 4.2,
+      "max": 7.02,
+      "median": 5.38,
+      "mean": 5.48
+     },
+     "b": {
+      "min": 3.22,
+      "max": 3.83,
+      "median": 3.38,
+      "mean": 3.488
+     },
+     "delta_median_b_minus_a": -2.0,
+     "delta_mean_b_minus_a": -1.992,
+     "range_separated": true
+    },
+    "pae_median_A_to_RNA": {
+     "a": {
+      "min": 12.1,
+      "max": 15.2,
+      "median": 13.7,
+      "mean": 13.73
+     },
+     "b": {
+      "min": 11.1,
+      "max": 12.4,
+      "median": 11.3,
+      "mean": 11.57
+     },
+     "delta_median_b_minus_a": -2.4,
+     "delta_mean_b_minus_a": -2.16,
+     "range_separated": false
+    },
+    "plddt_rna": {
+     "a": {
+      "min": 48.66,
+      "max": 63.95,
+      "median": 59.23,
+      "mean": 56.912
+     },
+     "b": {
+      "min": 60.92,
+      "max": 65.29,
+      "median": 64.96,
+      "mean": 64.264
+     },
+     "delta_median_b_minus_a": 5.73,
+     "delta_mean_b_minus_a": 7.352,
+     "range_separated": false
+    },
+    "plddt_deam_module": {
+     "a": {
+      "min": 82.7,
+      "max": 84.39,
+      "median": 83.3,
+      "mean": 83.44
+     },
+     "b": {
+      "min": 53.48,
+      "max": 55.34,
+      "median": 54.9,
+      "mean": 54.57
+     },
+     "delta_median_b_minus_a": -28.4,
+     "delta_mean_b_minus_a": -28.87,
+     "range_separated": true
+    },
+    "plddt_zn": {
+     "a": {
+      "min": 89.9,
+      "max": 91.51,
+      "median": 91.29,
+      "mean": 91.018
+     },
+     "b": {
+      "min": 60.46,
+      "max": 63.85,
+      "median": 62.07,
+      "mean": 62.132
+     },
+     "delta_median_b_minus_a": -29.22,
+     "delta_mean_b_minus_a": -28.886,
+     "range_separated": true
+    },
+    "plddt_ppr_array": {
+     "a": {
+      "min": 90.48,
+      "max": 91.31,
+      "median": 91.22,
+      "mean": 91.084
+     },
+     "b": {
+      "min": 86.72,
+      "max": 88.81,
+      "median": 87.79,
+      "mean": 87.69
+     },
+     "delta_median_b_minus_a": -3.43,
+     "delta_mean_b_minus_a": -3.394,
+     "range_separated": true
+    },
+    "plddt_protein_all": {
+     "a": {
+      "min": 82.62,
+      "max": 83.19,
+      "median": 82.74,
+      "mean": 82.836
+     },
+     "b": {
+      "min": 73.83,
+      "max": 75.4,
+      "median": 74.41,
+      "mean": 74.548
+     },
+     "delta_median_b_minus_a": -8.33,
+     "delta_mean_b_minus_a": -8.288,
+     "range_separated": true
+    },
+    "contacts_lt4": {
+     "a": {
+      "min": 325.0,
+      "max": 478.0,
+      "median": 423.0,
+      "mean": 402.4
+     },
+     "b": {
+      "min": 343.0,
+      "max": 444.0,
+      "median": 374.0,
+      "mean": 384.2
+     },
+     "delta_median_b_minus_a": -49.0,
+     "delta_mean_b_minus_a": -18.2,
+     "range_separated": false
+    },
+    "contacts_lt2": {
+     "a": {
+      "min": 8.0,
+      "max": 19.0,
+      "median": 13.0,
+      "mean": 12.8
+     },
+     "b": {
+      "min": 6.0,
+      "max": 17.0,
+      "median": 7.0,
+      "mean": 9.8
+     },
+     "delta_median_b_minus_a": -6.0,
+     "delta_mean_b_minus_a": -3.0,
+     "range_separated": false
+    },
+    "min_prot_rna_dist": {
+     "a": {
+      "min": 0.17,
+      "max": 1.2,
+      "median": 1.11,
+      "mean": 0.876
+     },
+     "b": {
+      "min": 0.7,
+      "max": 1.51,
+      "median": 1.01,
+      "mean": 1.122
+     },
+     "delta_median_b_minus_a": -0.1,
+     "delta_mean_b_minus_a": 0.246,
+     "range_separated": false
+    },
+    "n_contact_res": {
+     "a": {
+      "min": 40.0,
+      "max": 45.0,
+      "median": 41.0,
+      "mean": 42.0
+     },
+     "b": {
+      "min": 41.0,
+      "max": 49.0,
+      "median": 44.0,
+      "mean": 44.6
+     },
+     "delta_median_b_minus_a": 3.0,
+     "delta_mean_b_minus_a": 2.6,
+     "range_separated": false
+    },
+    "zn_rna_min": {
+     "a": {
+      "min": 46.08,
+      "max": 49.03,
+      "median": 48.36,
+      "mean": 47.828
+     },
+     "b": {
+      "min": 12.71,
+      "max": 21.35,
+      "median": 21.05,
+      "mean": 18.048
+     },
+     "delta_median_b_minus_a": -27.31,
+     "delta_mean_b_minus_a": -29.78,
+     "range_separated": true
+    },
+    "zn_nt3": {
+     "a": {
+      "min": 71.55,
+      "max": 76.67,
+      "median": 75.01,
+      "mean": 74.616
+     },
+     "b": {
+      "min": 36.21,
+      "max": 41.48,
+      "median": 40.89,
+      "mean": 40.084
+     },
+     "delta_median_b_minus_a": -34.12,
+     "delta_mean_b_minus_a": -34.532,
+     "range_separated": true
+    },
+    "zn_nt8": {
+     "a": {
+      "min": 63.14,
+      "max": 67.49,
+      "median": 66.75,
+      "mean": 66.05
+     },
+     "b": {
+      "min": 23.9,
+      "max": 33.95,
+      "median": 32.11,
+      "mean": 29.664
+     },
+     "delta_median_b_minus_a": -34.64,
+     "delta_mean_b_minus_a": -36.386,
+     "range_separated": true
+    },
+    "zn_nt11": {
+     "a": {
+      "min": 46.83,
+      "max": 53.13,
+      "median": 52.14,
+      "mean": 50.87
+     },
+     "b": {
+      "min": 14.07,
+      "max": 24.23,
+      "median": 21.35,
+      "mean": 19.724
+     },
+     "delta_median_b_minus_a": -30.79,
+     "delta_mean_b_minus_a": -31.146,
+     "range_separated": true
+    },
+    "zn_nt12": {
+     "a": {
+      "min": 46.08,
+      "max": 49.03,
+      "median": 48.36,
+      "mean": 47.828
+     },
+     "b": {
+      "min": 12.71,
+      "max": 21.48,
+      "median": 21.05,
+      "mean": 18.578
+     },
+     "delta_median_b_minus_a": -27.31,
+     "delta_mean_b_minus_a": -29.25,
+     "range_separated": true
+    },
+    "nt3_minus_nearest": {
+     "a": {
+      "min": 25.47,
+      "max": 28.31,
+      "median": 26.78,
+      "mean": 26.788
+     },
+     "b": {
+      "min": 19.52,
+      "max": 26.82,
+      "median": 20.42,
+      "mean": 22.036
+     },
+     "delta_median_b_minus_a": -6.36,
+     "delta_mean_b_minus_a": -4.752,
+     "range_separated": false
+    }
+   }
+  },
+  "note": "All comparisons are descriptive only; no inferential p-values (pseudo-replication, single seed per condition, 8-nt window overlap, background confounded with seed). edit_c3a_vs_uned_a3c contrasts different RNA backgrounds and seeds and must NOT be read as an A3C substitution effect."
+ },
+ "same_background": {
+  "edit": {
+   "parent": "cob378edit",
+   "new": "edit_c3a",
+   "seed": "142001",
+   "parent_rna": "AUCUUUAUUAUA",
+   "new_rna": "AUAUUUAUUAUA",
+   "substitution": "cob369 nt3 C->A",
+   "nearest_parent": "nt12(A) 5/5",
+   "nearest_new": "nt12(A) 5/5",
+   "nt3_nearest_count_parent": 0,
+   "nt3_nearest_count_new": 0,
+   "metrics": {
+    "pair_iptm_A_RNA": {
+     "parent": {
+      "min": 0.74,
+      "max": 0.8,
+      "median": 0.76,
+      "mean": 0.77
+     },
+     "new": {
+      "min": 0.56,
+      "max": 0.74,
+      "median": 0.67,
+      "mean": 0.656
+     },
+     "delta_median": -0.09,
+     "delta_mean": -0.114
+    },
+    "zn_rna_min": {
+     "parent": {
+      "min": 45.63,
+      "max": 49.1,
+      "median": 48.35,
+      "mean": 47.664
+     },
+     "new": {
+      "min": 46.08,
+      "max": 49.03,
+      "median": 48.36,
+      "mean": 47.828
+     },
+     "delta_median": 0.01,
+     "delta_mean": 0.164
+    },
+    "plddt_deam_module": {
+     "parent": {
+      "min": 78.58,
+      "max": 80.44,
+      "median": 79.58,
+      "mean": 79.56
+     },
+     "new": {
+      "min": 82.7,
+      "max": 84.39,
+      "median": 83.3,
+      "mean": 83.44
+     },
+     "delta_median": 3.72,
+     "delta_mean": 3.88
+    },
+    "plddt_zn": {
+     "parent": {
+      "min": 84.4,
+      "max": 86.19,
+      "median": 85.48,
+      "mean": 85.282
+     },
+     "new": {
+      "min": 89.9,
+      "max": 91.51,
+      "median": 91.29,
+      "mean": 91.018
+     },
+     "delta_median": 5.81,
+     "delta_mean": 5.736
+    },
+    "plddt_rna": {
+     "parent": {
+      "min": 63.11,
+      "max": 72.39,
+      "median": 67.04,
+      "mean": 67.918
+     },
+     "new": {
+      "min": 48.66,
+      "max": 63.95,
+      "median": 59.23,
+      "mean": 56.912
+     },
+     "delta_median": -7.81,
+     "delta_mean": -11.006
+    },
+    "pae_min_A_to_RNA": {
+     "parent": {
+      "min": 3.05,
+      "max": 3.77,
+      "median": 3.54,
+      "mean": 3.444
+     },
+     "new": {
+      "min": 4.2,
+      "max": 7.02,
+      "median": 5.38,
+      "mean": 5.48
+     },
+     "delta_median": 1.84,
+     "delta_mean": 2.036
+    },
+    "pae_median_A_to_RNA": {
+     "parent": {
+      "min": 10.6,
+      "max": 12.1,
+      "median": 11.6,
+      "mean": 11.42
+     },
+     "new": {
+      "min": 12.1,
+      "max": 15.2,
+      "median": 13.7,
+      "mean": 13.73
+     },
+     "delta_median": 2.1,
+     "delta_mean": 2.31
+    },
+    "contacts_lt4": {
+     "parent": {
+      "min": 283.0,
+      "max": 398.0,
+      "median": 308.0,
+      "mean": 321.0
+     },
+     "new": {
+      "min": 325.0,
+      "max": 478.0,
+      "median": 423.0,
+      "mean": 402.4
+     },
+     "delta_median": 115.0,
+     "delta_mean": 81.4
+    }
+   }
+  },
+  "uned": {
+   "parent": "cob382uneda",
+   "new": "uned_a3c",
+   "seed": "142003",
+   "parent_rna": "UUAUUAUAUUAA",
+   "new_rna": "UUCUUAUAUUAA",
+   "substitution": "cob373 nt3 A->C",
+   "nearest_parent": "nt11(A) 3/5, nt12(A) 2/5",
+   "nearest_new": "nt11(A) 2/5, nt12(A) 3/5",
+   "nt3_nearest_count_parent": 0,
+   "nt3_nearest_count_new": 0,
+   "metrics": {
+    "pair_iptm_A_RNA": {
+     "parent": {
+      "min": 0.66,
+      "max": 0.75,
+      "median": 0.71,
+      "mean": 0.714
+     },
+     "new": {
+      "min": 0.72,
+      "max": 0.75,
+      "median": 0.73,
+      "mean": 0.736
+     },
+     "delta_median": 0.02,
+     "delta_mean": 0.022
+    },
+    "zn_rna_min": {
+     "parent": {
+      "min": 5.83,
+      "max": 13.57,
+      "median": 10.96,
+      "mean": 10.292
+     },
+     "new": {
+      "min": 12.71,
+      "max": 21.35,
+      "median": 21.05,
+      "mean": 18.048
+     },
+     "delta_median": 10.09,
+     "delta_mean": 7.756
+    },
+    "plddt_deam_module": {
+     "parent": {
+      "min": 41.55,
+      "max": 45.25,
+      "median": 43.54,
+      "mean": 43.752
+     },
+     "new": {
+      "min": 53.48,
+      "max": 55.34,
+      "median": 54.9,
+      "mean": 54.57
+     },
+     "delta_median": 11.36,
+     "delta_mean": 10.818
+    },
+    "plddt_zn": {
+     "parent": {
+      "min": 49.88,
+      "max": 52.21,
+      "median": 51.65,
+      "mean": 51.146
+     },
+     "new": {
+      "min": 60.46,
+      "max": 63.85,
+      "median": 62.07,
+      "mean": 62.132
+     },
+     "delta_median": 10.42,
+     "delta_mean": 10.986
+    },
+    "plddt_rna": {
+     "parent": {
+      "min": 55.24,
+      "max": 64.07,
+      "median": 58.45,
+      "mean": 59.306
+     },
+     "new": {
+      "min": 60.92,
+      "max": 65.29,
+      "median": 64.96,
+      "mean": 64.264
+     },
+     "delta_median": 6.51,
+     "delta_mean": 4.958
+    },
+    "pae_min_A_to_RNA": {
+     "parent": {
+      "min": 3.29,
+      "max": 5.28,
+      "median": 4.46,
+      "mean": 4.24
+     },
+     "new": {
+      "min": 3.22,
+      "max": 3.83,
+      "median": 3.38,
+      "mean": 3.488
+     },
+     "delta_median": -1.08,
+     "delta_mean": -0.752
+    },
+    "pae_median_A_to_RNA": {
+     "parent": {
+      "min": 11.6,
+      "max": 13.6,
+      "median": 11.9,
+      "mean": 12.44
+     },
+     "new": {
+      "min": 11.1,
+      "max": 12.4,
+      "median": 11.3,
+      "mean": 11.57
+     },
+     "delta_median": -0.6,
+     "delta_mean": -0.87
+    },
+    "contacts_lt4": {
+     "parent": {
+      "min": 406.0,
+      "max": 569.0,
+      "median": 497.0,
+      "mean": 488.2
+     },
+     "new": {
+      "min": 343.0,
+      "max": 444.0,
+      "median": 374.0,
+      "mean": 384.2
+     },
+     "delta_median": -123.0,
+     "delta_mean": -104.0
+    }
+   }
+  }
+ },
+ "zn_nearest_nucleotide": {
+  "edit_c3a": {
+   "per_model": [
+    {
+     "model": 0,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O2'",
+     "zn_rna_min": 48.36,
+     "zn_nt3": 76.67,
+     "zn_nt8": 66.75,
+     "zn_nt11": 52.14,
+     "zn_nt12": 48.36,
+     "nt3_minus_nearest": 28.31
+    },
+    {
+     "model": 1,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O3'",
+     "zn_rna_min": 48.95,
+     "zn_nt3": 76.35,
+     "zn_nt8": 67.28,
+     "zn_nt11": 53.03,
+     "zn_nt12": 48.95,
+     "nt3_minus_nearest": 27.4
+    },
+    {
+     "model": 2,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O2'",
+     "zn_rna_min": 49.03,
+     "zn_nt3": 75.01,
+     "zn_nt8": 67.49,
+     "zn_nt11": 53.13,
+     "zn_nt12": 49.03,
+     "nt3_minus_nearest": 25.98
+    },
+    {
+     "model": 3,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O2'",
+     "zn_rna_min": 46.72,
+     "zn_nt3": 73.5,
+     "zn_nt8": 65.59,
+     "zn_nt11": 49.22,
+     "zn_nt12": 46.72,
+     "nt3_minus_nearest": 26.78
+    },
+    {
+     "model": 4,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O2'",
+     "zn_rna_min": 46.08,
+     "zn_nt3": 71.55,
+     "zn_nt8": 63.14,
+     "zn_nt11": 46.83,
+     "zn_nt12": 46.08,
+     "nt3_minus_nearest": 25.47
+    }
+   ],
+   "nearest_counts": {
+    "nt12(A)": 5
+   }
+  },
+  "uned_a3c": {
+   "per_model": [
+    {
+     "model": 0,
+     "nearest_nt": 11,
+     "nearest_comp": "A",
+     "nearest_atom": "C2",
+     "zn_rna_min": 21.35,
+     "zn_nt3": 40.87,
+     "zn_nt8": 32.11,
+     "zn_nt11": 21.35,
+     "zn_nt12": 21.48,
+     "nt3_minus_nearest": 19.52
+    },
+    {
+     "model": 1,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "C2",
+     "zn_rna_min": 21.06,
+     "zn_nt3": 41.48,
+     "zn_nt8": 32.14,
+     "zn_nt11": 23.91,
+     "zn_nt12": 21.06,
+     "nt3_minus_nearest": 20.42
+    },
+    {
+     "model": 2,
+     "nearest_nt": 11,
+     "nearest_comp": "A",
+     "nearest_atom": "N1",
+     "zn_rna_min": 14.07,
+     "zn_nt3": 40.89,
+     "zn_nt8": 26.22,
+     "zn_nt11": 14.07,
+     "zn_nt12": 16.59,
+     "nt3_minus_nearest": 26.82
+    },
+    {
+     "model": 3,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "C2",
+     "zn_rna_min": 21.05,
+     "zn_nt3": 40.97,
+     "zn_nt8": 33.95,
+     "zn_nt11": 24.23,
+     "zn_nt12": 21.05,
+     "nt3_minus_nearest": 19.92
+    },
+    {
+     "model": 4,
+     "nearest_nt": 12,
+     "nearest_comp": "A",
+     "nearest_atom": "O4'",
+     "zn_rna_min": 12.71,
+     "zn_nt3": 36.21,
+     "zn_nt8": 23.9,
+     "zn_nt11": 15.06,
+     "zn_nt12": 12.71,
+     "nt3_minus_nearest": 23.5
+    }
+   ],
+   "nearest_counts": {
+    "nt11(A)": 2,
+    "nt12(A)": 3
+   }
+  },
+  "parent": {
+   "cob378edit": {
+    "nearest_counts": {
+     "nt12(A)": 5
+    },
+    "zn_rna_min": [
+     45.63,
+     49.1
+    ],
+    "zn_nt3": [
+     71.48,
+     75.68
+    ],
+    "zn_nt8": [
+     63.95,
+     67.05
+    ],
+    "zn_nt11": [
+     47.61,
+     52.48
+    ],
+    "zn_nt12": [
+     45.63,
+     49.1
+    ],
+    "per_model": [
+     {
+      "model": 0,
+      "zn_rna_min": 45.63,
+      "nearest_nt": 12,
+      "zn_nt3": 71.48,
+      "zn_nt8": 63.95,
+      "zn_nt11": 47.61,
+      "zn_nt12": 45.63
+     },
+     {
+      "model": 1,
+      "zn_rna_min": 48.56,
+      "nearest_nt": 12,
+      "zn_nt3": 73.3,
+      "zn_nt8": 64.68,
+      "zn_nt11": 49.34,
+      "zn_nt12": 48.56
+     },
+     {
+      "model": 2,
+      "zn_rna_min": 48.35,
+      "nearest_nt": 12,
+      "zn_nt3": 75.68,
+      "zn_nt8": 67.05,
+      "zn_nt11": 52.48,
+      "zn_nt12": 48.35
+     },
+     {
+      "model": 3,
+      "zn_rna_min": 46.68,
+      "nearest_nt": 12,
+      "zn_nt3": 72.97,
+      "zn_nt8": 64.46,
+      "zn_nt11": 48.58,
+      "zn_nt12": 46.68
+     },
+     {
+      "model": 4,
+      "zn_rna_min": 49.1,
+      "nearest_nt": 12,
+      "zn_nt3": 71.55,
+      "zn_nt8": 66.4,
+      "zn_nt11": 52.32,
+      "zn_nt12": 49.1
+     }
+    ]
+   },
+   "cob378shuf": {
+    "nearest_counts": {
+     "nt12(A)": 5
+    },
+    "zn_rna_min": [
+     32.18,
+     39.68
+    ],
+    "zn_nt3": [
+     67.04,
+     72.33
+    ],
+    "zn_nt8": [
+     51.5,
+     60.25
+    ],
+    "zn_nt11": [
+     34.59,
+     42.39
+    ],
+    "zn_nt12": [
+     32.18,
+     39.68
+    ],
+    "per_model": [
+     {
+      "model": 0,
+      "zn_rna_min": 39.68,
+      "nearest_nt": 12,
+      "zn_nt3": 72.16,
+      "zn_nt8": 60.16,
+      "zn_nt11": 41.3,
+      "zn_nt12": 39.68
+     },
+     {
+      "model": 1,
+      "zn_rna_min": 39.68,
+      "nearest_nt": 12,
+      "zn_nt3": 72.33,
+      "zn_nt8": 60.25,
+      "zn_nt11": 42.39,
+      "zn_nt12": 39.68
+     },
+     {
+      "model": 2,
+      "zn_rna_min": 36.33,
+      "nearest_nt": 12,
+      "zn_nt3": 72.26,
+      "zn_nt8": 58.22,
+      "zn_nt11": 39.5,
+      "zn_nt12": 36.33
+     },
+     {
+      "model": 3,
+      "zn_rna_min": 32.18,
+      "nearest_nt": 12,
+      "zn_nt3": 71.23,
+      "zn_nt8": 51.5,
+      "zn_nt11": 34.59,
+      "zn_nt12": 32.18
+     },
+     {
+      "model": 4,
+      "zn_rna_min": 38.73,
+      "nearest_nt": 12,
+      "zn_nt3": 67.04,
+      "zn_nt8": 57.61,
+      "zn_nt11": 39.23,
+      "zn_nt12": 38.73
+     }
+    ]
+   },
+   "cob382uneda": {
+    "nearest_counts": {
+     "nt11(A)": 3,
+     "nt12(A)": 2
+    },
+    "zn_rna_min": [
+     5.83,
+     13.57
+    ],
+    "zn_nt3": [
+     32.33,
+     39.48
+    ],
+    "zn_nt8": [
+     20.85,
+     30.43
+    ],
+    "zn_nt11": [
+     5.83,
+     19.04
+    ],
+    "zn_nt12": [
+     8.99,
+     13.57
+    ],
+    "per_model": [
+     {
+      "model": 0,
+      "zn_rna_min": 10.96,
+      "nearest_nt": 11,
+      "zn_nt3": 39.48,
+      "zn_nt8": 24.98,
+      "zn_nt11": 10.96,
+      "zn_nt12": 11.37
+     },
+     {
+      "model": 1,
+      "zn_rna_min": 9.35,
+      "nearest_nt": 11,
+      "zn_nt3": 35.09,
+      "zn_nt8": 21.84,
+      "zn_nt11": 9.35,
+      "zn_nt12": 12.59
+     },
+     {
+      "model": 2,
+      "zn_rna_min": 5.83,
+      "nearest_nt": 11,
+      "zn_nt3": 32.33,
+      "zn_nt8": 20.85,
+      "zn_nt11": 5.83,
+      "zn_nt12": 8.99
+     },
+     {
+      "model": 3,
+      "zn_rna_min": 11.75,
+      "nearest_nt": 12,
+      "zn_nt3": 38.97,
+      "zn_nt8": 24.19,
+      "zn_nt11": 14.32,
+      "zn_nt12": 11.75
+     },
+     {
+      "model": 4,
+      "zn_rna_min": 13.57,
+      "nearest_nt": 12,
+      "zn_nt3": 36.15,
+      "zn_nt8": 30.43,
+      "zn_nt11": 19.04,
+      "zn_nt12": 13.57
+     }
+    ]
+   }
+  },
+  "interpretation": "In Uned_A3C the closest nucleotide to ZN is the 3-prime terminal nt11-12(A) (nt11 2/5, nt12 3/5), NOT the substituted nt3(C) (0/5; ZN-nt3 36.21-41.48 A, 19.52-26.82 A farther than the nearest terminal A). cob 378 in the uned window is nt8(A), 23.90-33.95 A from ZN. In Edit_C3A the nearest nucleotide is nt12(A) 5/5 (46.08-49.03 A) and substituted nt3(A) is 71.55-76.67 A away. The 27.31 A median Zn-RNA difference between Edit_C3A (48.36) and Uned_A3C (21.05) is between different RNA backgrounds and seeds, NOT an A3C effect: within the same uned background A3C moves Zn-RNA 10.09 A farther from the parent (10.96->21.05)."
+ },
+ "clash_analysis": {
+  "n_models": 10,
+  "n_models_has_clash_0": 10,
+  "n_models_min_dist_lt2": 10,
+  "n_models_min_dist_lt1_5": 9,
+  "total_sub2_pairs": 113,
+  "total_sub15_pairs": 29,
+  "min_distance": 0.17,
+  "min_pair_global": {
+   "protein_res": 120,
+   "protein_aa": "TRP",
+   "protein_atom": "CZ3",
+   "rna_res": 5,
+   "rna_comp": "U",
+   "rna_atom": "N3",
+   "dist": 0.17
+  },
+  "by_condition": {
+   "edit_c3a": {
+    "n_models": 5,
+    "n_has_clash_0": 5,
+    "n_models_min_lt2": 5,
+    "n_models_min_lt1_5": 5,
+    "sub2_pairs_total": 64,
+    "sub15_pairs_total": 18,
+    "min_dist_range": [
+     0.17,
+     1.2
+    ],
+    "min_pair": {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 5,
+     "rna_comp": "U",
+     "rna_atom": "N3",
+     "dist": 0.17
+    },
+    "sub2_pair_residue_top": [
+     [
+      120,
+      16
+     ],
+     [
+      193,
+      8
+     ],
+     [
+      300,
+      7
+     ],
+     [
+      85,
+      6
+     ],
+     [
+      49,
+      5
+     ],
+     [
+      56,
+      4
+     ],
+     [
+      267,
+      4
+     ],
+     [
+      204,
+      2
+     ]
+    ]
+   },
+   "uned_a3c": {
+    "n_models": 5,
+    "n_has_clash_0": 5,
+    "n_models_min_lt2": 5,
+    "n_models_min_lt1_5": 4,
+    "sub2_pairs_total": 49,
+    "sub15_pairs_total": 11,
+    "min_dist_range": [
+     0.7,
+     1.51
+    ],
+    "min_pair": {
+     "protein_res": 120,
+     "protein_aa": "TRP",
+     "protein_atom": "CZ3",
+     "rna_res": 3,
+     "rna_comp": "C",
+     "rna_atom": "N3",
+     "dist": 0.7
+    },
+    "sub2_pair_residue_top": [
+     [
+      120,
+      19
+     ],
+     [
+      156,
+      7
+     ],
+     [
+      240,
+      3
+     ],
+     [
+      300,
+      3
+     ],
+     [
+      267,
+      2
+     ],
+     [
+      96,
+      2
+     ],
+     [
+      440,
+      2
+     ],
+     [
+      85,
+      2
+     ]
+    ]
+   }
+  },
+  "definition": "protein-RNA heavy-atom pairs <2.0 A / <1.5 A recomputed from mmCIF; AF3 has_clash=0.0 in 10/10 models is a global large-scale-clash flag and does not capture these local overlaps."
+ },
+ "cross_engine_boltz2": {
+  "source": "independent Boltz-2 Scientific run 2026-12-29 (Boltz-community 2.10.12; 5 diffusion samples per job; not part of this AF3 package; raw outputs not redistributed)",
+  "edit_c3a": {
+   "global_iptm_median": 0.734,
+   "global_iptm_mean": 0.744,
+   "iptm_0_1_median": 0.531,
+   "iptm_1_0_median": 0.781,
+   "zn_2_0_median": 0.9805,
+   "confidence_median": 0.775,
+   "complex_plddt_median": 0.782,
+   "complex_ipae_median": 9.69,
+   "zn_rna_min_median": 39.65,
+   "zn_rna_min_range": [
+    36.3,
+    49.4
+   ],
+   "nearest_nt": [
+    2,
+    12,
+    12,
+    1,
+    12
+   ]
+  },
+  "uned_a3c": {
+   "global_iptm_median": 0.748,
+   "global_iptm_mean": 0.722,
+   "iptm_0_1_median": 0.601,
+   "iptm_1_0_median": 0.781,
+   "zn_2_0_median": 0.9805,
+   "confidence_median": 0.772,
+   "complex_plddt_median": 0.777,
+   "complex_ipae_median": 9.1,
+   "zn_rna_min_median": 32.0,
+   "zn_rna_min_range": [
+    24.33,
+    37.0
+   ],
+   "nearest_nt": [
+    1,
+    2,
+    12,
+    2,
+    12
+   ]
+  },
+  "comparison": {
+   "global_iptm_median_diff_plus": 0.014,
+   "global_iptm_mean_diff_minus": 0.023,
+   "pair_1_0_median_identical": 0.781,
+   "pair_0_1_diff": 0.07,
+   "zn_2_0_identical": 0.9805,
+   "zn_rna_median_diff": 7.65
+  },
+  "interpretation": "Boltz-2 global ipTM median difference is +0.014 but the mean difference reverses sign (-0.023); pair [1][0] medians are identical (0.781) while pair [0][1] differs by +0.070; Zn confidence [2][0] is 0.9805 in both. ZN-RNA geometry is NOT reproduced across engines: AF3 48.36 / 21.05 A vs Boltz-2 39.65 / 32.00 A, and the nearest nucleotide differs. Confidence, pLDDT and ipTM inside one engine are not independent evidence (confidence is their weighted combination); Boltz-2 Zn confidence is not active-site placement evidence.",
+  "available_locally": true,
+  "recomputed_from_raw": true,
+  "raw_recompute": {
+   "edit_c3a": {
+    "global_iptm_median": 0.734,
+    "global_iptm_mean": 0.744,
+    "iptm_0_1_median": 0.531,
+    "iptm_1_0_median": 0.781,
+    "zn_2_0_median": 0.9805,
+    "confidence_median": 0.775,
+    "complex_plddt_median": 0.782,
+    "complex_ipae_median": 9.69,
+    "zn_rna_min_median": 39.65,
+    "zn_rna_min_range": [
+     36.3,
+     49.4
+    ],
+    "nearest_nt": [
+     2,
+     12,
+     12,
+     1,
+     12
+    ]
+   },
+   "uned_a3c": {
+    "global_iptm_median": 0.748,
+    "global_iptm_mean": 0.722,
+    "iptm_0_1_median": 0.601,
+    "iptm_1_0_median": 0.781,
+    "zn_2_0_median": 0.9805,
+    "confidence_median": 0.772,
+    "complex_plddt_median": 0.777,
+    "complex_ipae_median": 9.1,
+    "zn_rna_min_median": 32.0,
+    "zn_rna_min_range": [
+     24.33,
+     37.0
+    ],
+    "nearest_nt": [
+     1,
+     2,
+     12,
+     2,
+     12
+    ]
+   }
+  }
+ },
+ "brief_reference_check": {
+  "edit_c3a": {
+   "expected": {
+    "pair_iptm_A_RNA": [
+     0.74,
+     0.72,
+     0.67,
+     0.59,
+     0.56
+    ],
+    "pae_min_A_to_RNA": [
+     4.2,
+     4.23,
+     5.38,
+     6.57,
+     7.02
+    ],
+    "pair_iptm_A_ZN": [
+     0.97,
+     0.97,
+     0.97,
+     0.97,
+     0.97
+    ],
+    "zn_rna_min": [
+     48.36,
+     48.95,
+     49.03,
+     46.72,
+     46.08
+    ],
+    "nearest_nt": [
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "has_clash": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "actual": {
+    "pair_iptm_A_RNA": [
+     0.74,
+     0.72,
+     0.67,
+     0.59,
+     0.56
+    ],
+    "pae_min_A_to_RNA": [
+     4.2,
+     4.23,
+     5.38,
+     6.57,
+     7.02
+    ],
+    "pair_iptm_A_ZN": [
+     0.97,
+     0.97,
+     0.97,
+     0.97,
+     0.97
+    ],
+    "zn_rna_min": [
+     48.36,
+     48.95,
+     49.03,
+     46.72,
+     46.08
+    ],
+    "nearest_nt": [
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "has_clash": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "matches": true
+  },
+  "uned_a3c": {
+   "expected": {
+    "pair_iptm_A_RNA": [
+     0.75,
+     0.75,
+     0.73,
+     0.73,
+     0.72
+    ],
+    "pae_min_A_to_RNA": [
+     3.38,
+     3.22,
+     3.25,
+     3.83,
+     3.76
+    ],
+    "pair_iptm_A_ZN": [
+     0.93,
+     0.92,
+     0.92,
+     0.92,
+     0.92
+    ],
+    "zn_rna_min": [
+     21.35,
+     21.06,
+     14.07,
+     21.05,
+     12.71
+    ],
+    "nearest_nt": [
+     11,
+     12,
+     11,
+     12,
+     12
+    ],
+    "has_clash": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "actual": {
+    "pair_iptm_A_RNA": [
+     0.75,
+     0.75,
+     0.73,
+     0.73,
+     0.72
+    ],
+    "pae_min_A_to_RNA": [
+     3.38,
+     3.22,
+     3.25,
+     3.83,
+     3.76
+    ],
+    "pair_iptm_A_ZN": [
+     0.93,
+     0.92,
+     0.92,
+     0.92,
+     0.92
+    ],
+    "zn_rna_min": [
+     21.35,
+     21.06,
+     14.07,
+     21.05,
+     12.71
+    ],
+    "nearest_nt": [
+     11,
+     12,
+     11,
+     12,
+     12
+    ],
+    "has_clash": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "matches": true
+  }
+ }
+}

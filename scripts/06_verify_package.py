@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 23:20 KST
+# 업데이트: 2026-12-29 13:30 KST
 """06_verify_package.py — verify the #142 local preprint package.
 
 Checks (no network, read-only except an optional --out JSON report):
   * required files exist; 3 figures (PNG 300 dpi + PDF); 4 input JSONs
   * results/verified_numbers.json internal consistency (4 conditions x 5 = 20 models,
     template-free, chain rearrangement 3 RNA conditions, clash totals 20/20 has_clash=0,
-    15/15 RNA min<2.0 A, 151 pairs, 40 pairs <1.5 A, delta-vs-apo branch)
+    15/15 RNA min<2.0 A, 151 pairs, 40 pairs <1.5 A, delta-vs-apo branch; v1.2.0 unchanged)
+  * results/supplement_v1_3_0.json internal consistency (v1.3.0 supplement: 2 conditions x 5 = 10
+    models, template-free, 10/10 has_clash=0 yet 10/10 min<2.0 A, 113 pairs, 29 pairs <1.5 A,
+    min 0.17 A, same-background Edit 0.760->0.670 / Uned 0.710->0.730, ZN-RNA +0.01 / +10.09 A,
+    nearest ZN nucleotide nt11-12(A) not nt3(C 0/5), brief reference match, no p-values)
   * MANUSCRIPT_KO.pdf: pages, bytes, SHA-256, per-page update stamp, text margin check,
     glyph coverage per embedded font (0 missing), forbidden string / secret scan
   * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
@@ -30,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-28 23:20 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 13:30 KST")
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points so that the literal strings never occur in this package
@@ -42,8 +46,9 @@ REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
     "NOTICE.md", "terms_of_use.md", ".gitignore", "requirements.txt",
     "results/verified_numbers.json", "results/af3_20model_table.csv", "results/per_residue_plddt_min_dist.csv",
-    "results/independent_audit_v1_2_0.json",
-    "scripts/MANUSCRIPT_template_v1_2_0.md",
+    "results/independent_audit_v1_2_0.json", "results/supplement_v1_3_0.json",
+    "results/supplement_10model_table.csv",
+    "scripts/MANUSCRIPT_template_v1_3_0.md",
     "data/phase1/fusion_family_summary_13.json", "data/phase1/template_circularity.json",
     "data/phase1/af3_input_validation.json", "data/phase1/novelty_audit_2026-12-28.json",
     "data/phase1/mt_edits_genbank.json", "data/phase1/pf14424_hits.json",
@@ -52,13 +57,16 @@ REQUIRED = [
     "inputs/AF3_142_sequence_metadata.json",
     "inputs/af3_142_G13975_cob378edit_ZN.json", "inputs/af3_142_G13975_cob378shuf_ZN.json",
     "inputs/af3_142_G13975_cob382unedA_ZN.json", "inputs/af3_142_G13975_apo_ZN.json",
+    "inputs/af3_142_G13975_Edit_C3A_ZN.json", "inputs/af3_142_G13975_Uned_A3C_ZN.json",
     "scripts/01_analyze_af3_20models.py", "scripts/02_make_fig1_domain_ppr.py",
     "scripts/03_make_fig2_rna_interface.py", "scripts/04_make_fig3_zn_clash.py",
     "scripts/05_build_ko_pdf.py", "scripts/06_verify_package.py", "scripts/07_write_manuscript_md.py",
+    "scripts/08_analyze_af3_supplement_v1_3_0.py", "scripts/09_make_fig4_cross_substitution.py",
     "scripts/README.md",
     "figures/fig1_domain_and_ppr_scores.png", "figures/fig1_domain_and_ppr_scores.pdf",
     "figures/fig2_rna_interface_and_pae.png", "figures/fig2_rna_interface_and_pae.pdf",
     "figures/fig3_zn_distance_and_clash_audit.png", "figures/fig3_zn_distance_and_clash_audit.pdf",
+    "figures/fig4_cross_substitution_controls.png", "figures/fig4_cross_substitution_controls.pdf",
 ]
 
 TEXT_FILES = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -66,7 +74,8 @@ TEXT_FILES = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENS
               "scripts/01_analyze_af3_20models.py", "scripts/05_build_ko_pdf.py", "scripts/07_write_manuscript_md.py",
               "scripts/02_make_fig1_domain_ppr.py", "scripts/03_make_fig2_rna_interface.py",
               "scripts/04_make_fig3_zn_clash.py", "requirements.txt", ".gitignore",
-              "results/independent_audit_v1_2_0.json", "scripts/MANUSCRIPT_template_v1_2_0.md"]
+              "results/independent_audit_v1_2_0.json", "scripts/MANUSCRIPT_template_v1_3_0.md",
+              "scripts/08_analyze_af3_supplement_v1_3_0.py", "scripts/09_make_fig4_cross_substitution.py"]
 
 SECRET_PATTERNS = {
     "github_token": r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{30,}\b",
@@ -90,6 +99,7 @@ def sha256(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None, help="optional path (outside the repo) to write the JSON report")
+    ap.add_argument("--allow-dirty", action="store_true", help="skip the git clean-working-tree check (pre-commit QA)")
     args = ap.parse_args()
 
     report = {"package": PKG, "update": UPDATE_TS, "checks": {}, "ok": True}
@@ -104,7 +114,7 @@ def main():
     figs = {}
     try:
         from PIL import Image
-        for name in ["fig1_domain_and_ppr_scores", "fig2_rna_interface_and_pae", "fig3_zn_distance_and_clash_audit"]:
+        for name in ["fig1_domain_and_ppr_scores", "fig2_rna_interface_and_pae", "fig3_zn_distance_and_clash_audit", "fig4_cross_substitution_controls"]:
             p = os.path.join(PKG, "figures", name + ".png")
             im = Image.open(p)
             dpi = im.info.get("dpi", (0, 0))
@@ -159,6 +169,72 @@ def main():
         "rearranged_conditions": rearr, "n_input_checks": len(D["input_checks"]),
         "delta_vs_apo_deam": dv, "ok": bool(json_ok)}
     if not json_ok:
+        report["ok"] = False
+
+    # ---------- supplement_v1_3_0.json (v1.3.0)
+    S = json.load(open(os.path.join(PKG, "results", "supplement_v1_3_0.json")))
+    s_models = S["models"]
+    s_conds = sorted(set(m["condition"] for m in s_models))
+    s_med = S["medians"]
+    s_sb = S["same_background"]
+    s_clash = S["clash_analysis"]
+    s_zn = S["zn_nearest_nucleotide"]
+    s_boltz = S["cross_engine_boltz2"]
+    s_inputs_ok = all(v.get("packaged_input_identical") and v.get("useStructureTemplate") is False
+                      and v.get("protein_equals_ORF") and v.get("rna_seq_matches")
+                      and v.get("template_dir_present") is False
+                      for v in S["input_checks"].values())
+    s_brief_ok = all(v.get("matches") is True for v in S["brief_reference_check"].values())
+    s_med_ok = (s_med["edit_c3a"] == dict(pair_iptm_A_RNA_median=0.67, pae_min_A_to_RNA_median=5.38,
+                                          pair_iptm_A_ZN_median=0.97, zn_rna_min_median=48.36)
+                and s_med["uned_a3c"] == dict(pair_iptm_A_RNA_median=0.73, pae_min_A_to_RNA_median=3.38,
+                                              pair_iptm_A_ZN_median=0.92, zn_rna_min_median=21.05))
+    s_sb_ok = (s_sb["edit"]["metrics"]["pair_iptm_A_RNA"]["parent"]["median"] == 0.76
+               and s_sb["edit"]["metrics"]["pair_iptm_A_RNA"]["parent"]["mean"] == 0.77
+               and s_sb["edit"]["metrics"]["pair_iptm_A_RNA"]["new"]["median"] == 0.67
+               and s_sb["edit"]["metrics"]["zn_rna_min"]["delta_median"] == 0.01
+               and s_sb["uned"]["metrics"]["pair_iptm_A_RNA"]["parent"]["median"] == 0.71
+               and s_sb["uned"]["metrics"]["pair_iptm_A_RNA"]["new"]["median"] == 0.73
+               and s_sb["uned"]["metrics"]["zn_rna_min"]["delta_median"] == 10.09)
+    s_zn_ok = (s_zn["edit_c3a"]["nearest_counts"] == {"nt12(A)": 5}
+               and s_zn["uned_a3c"]["nearest_counts"] == {"nt11(A)": 2, "nt12(A)": 3}
+               and all("nearest_nt" in p and p["nearest_nt"] in (11, 12) for p in s_zn["uned_a3c"]["per_model"])
+               and all(p["zn_nt3"] >= 36.2 for p in s_zn["uned_a3c"]["per_model"])
+               and all(p["nearest_nt"] in (11, 12) for p in s_zn["parent"]["cob382uneda"]["per_model"]))
+    s_boltz_ok = (s_boltz["comparison"]["global_iptm_median_diff_plus"] == 0.014
+                  and s_boltz["comparison"]["pair_1_0_median_identical"] == 0.781
+                  and s_boltz["edit_c3a"]["global_iptm_median"] == 0.734
+                  and s_boltz["uned_a3c"]["global_iptm_median"] == 0.748
+                  and s_boltz.get("recomputed_from_raw") is True)
+    vn_sha = sha256(os.path.join(PKG, "results", "verified_numbers.json"))
+    supp_ok = (S.get("version") == "1.3.0" and len(s_models) == 10 and s_conds == ["edit_c3a", "uned_a3c"]
+               and S["template_free"]["ma_template_rows_total"] == 0
+               and S["template_free"]["template_dirs_present"] == 0
+               and S["template_free"]["job_requests_useStructureTemplate_false"] == "2/2"
+               and S["chain_verification"]["n_models_verified"] == 10 and S["chain_verification"]["all_verified"] is True
+               and len(S["input_checks"]) == 2 and s_inputs_ok
+               and all(m["has_clash"] == 0.0 for m in s_models)
+               and len(S["brief_reference_check"]) == 2 and s_brief_ok and s_med_ok
+               and s_sb_ok and s_zn_ok and s_boltz_ok
+               and s_clash["n_models_has_clash_0"] == 10 and s_clash["n_models_min_dist_lt2"] == 10
+               and s_clash["n_models_min_dist_lt1_5"] == 9 and s_clash["total_sub2_pairs"] == 113
+               and s_clash["total_sub15_pairs"] == 29 and s_clash["min_distance"] == 0.17
+               and S["design"]["no_inferential_p_values"] is True
+               and S["window_overlap"]["shared_nt"] == 8
+               and S["parent_v1_2_0"]["sha256"] == vn_sha and S["parent_v1_2_0"]["version"] == "1.2.0"
+               and S["parent_v1_2_0"]["n_models"] == 20)
+    report["checks"]["supplement_v1_3_0"] = {
+        "n_models": len(s_models), "conditions": s_conds, "medians": s_med,
+        "same_background_delta_edit": s_sb["edit"]["metrics"]["pair_iptm_A_RNA"]["delta_median"],
+        "same_background_delta_uned": s_sb["uned"]["metrics"]["pair_iptm_A_RNA"]["delta_median"],
+        "zn_rna_delta_edit": s_sb["edit"]["metrics"]["zn_rna_min"]["delta_median"],
+        "zn_rna_delta_uned": s_sb["uned"]["metrics"]["zn_rna_min"]["delta_median"],
+        "has_clash0": s_clash["n_models_has_clash_0"], "min_lt2": s_clash["n_models_min_dist_lt2"],
+        "sub2_pairs": s_clash["total_sub2_pairs"], "sub15_pairs": s_clash["total_sub15_pairs"],
+        "min_distance": s_clash["min_distance"], "brief_match": s_brief_ok,
+        "parent_v1_2_0_sha_unchanged": S["parent_v1_2_0"]["sha256"] == vn_sha,
+        "boltz2_recomputed": s_boltz.get("recomputed_from_raw"), "ok": bool(supp_ok)}
+    if not supp_ok:
         report["ok"] = False
 
     # ---------- PDF
@@ -257,7 +333,7 @@ def main():
         git_report = {"repo": True, "n_commits": int(commits) if commits.isdigit() else commits, "HEAD": sha,
                       "status_clean": status == "", "tracked_files": len(tracked),
                       "branch": g("rev-parse", "--abbrev-ref", "HEAD")}
-        git_ok = git_report["status_clean"] and isinstance(git_report["n_commits"], int) and git_report["n_commits"] >= 1
+        git_ok = (git_report["status_clean"] or args.allow_dirty) and isinstance(git_report["n_commits"], int) and git_report["n_commits"] >= 1
     else:
         git_report = {"repo": False, "note": "no .git yet (commit after verification)"}
         git_ok = True
@@ -289,6 +365,8 @@ def main():
     print(f"JSON: models={j['n_models']} conditions={j['n_conditions']} ma_template={j['ma_template_rows_total']} "
           f"template_dirs={j['n_template_dirs']} has_clash0={j['has_clash_zero_models']}/20 "
           f"min<2A={j['min_dist_lt2_models']}/15 min<1.5A={j['min_dist_lt1_5_models']}/15 sub2={j['sub2_pairs_total']} sub1.5={j['sub15_pairs_total']} rearranged={j['rearranged_conditions']}")
+    sp = report["checks"]["supplement_v1_3_0"]
+    print(f"SUPPLEMENT v1.3.0: models={sp['n_models']} conds={sp['conditions']} has_clash0={sp['has_clash0']}/10 min<2A={sp['min_lt2']}/10 pairs<2A={sp['sub2_pairs']} pairs<1.5A={sp['sub15_pairs']} min={sp['min_distance']} brief={sp['brief_match']} parent_sha_unchanged={sp['parent_v1_2_0_sha_unchanged']} boltz2={sp['boltz2_recomputed']}")
     print("TEXT:", {k: v["forbidden"] for k, v in text_report.items() if any(v["forbidden"].values())} or "forbidden 0 in all scanned text files")
     print("SECRETS:", secret_hits or "0 hits")
     print("GIT:", git_report)

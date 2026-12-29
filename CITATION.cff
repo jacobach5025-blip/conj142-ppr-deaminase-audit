@@ -1,16 +1,16 @@
-# 업데이트: 2026-12-28 23:20 KST
-# Status: v1.2.0 local revision (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0 Release/Zenodo record). Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25708579 · Concept DOI 10.5281/zenodo.25708578
+# 업데이트: 2026-12-29 13:30 KST
+# Status: v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0/v1.3.0 Release/Zenodo record; main 20-model v1.2.0 values unchanged). Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500478475) · Zenodo record 25708579 (v1.0.0; resource type Preprint) · Version DOI 10.5281/zenodo.25708579 · Concept DOI 10.5281/zenodo.25708578
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.2.0 local revision, 2026-12-28; not pushed — GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578; Zenodo record https://zenodo.org/records/25708579; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.3.0 local supplement, 2026-12-29; not pushed — GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578; Zenodo record https://zenodo.org/records/25708579; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #142 (Version 1, 2026-12-17; https://conjectures.claude.com/genome-gazing/142), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
-title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline"
+title: "Independent computational audit of Claude Conjecture #142 — Hematodinium PPR–deaminase fusion GEMP01013975: a four-condition, 20-model AlphaFold 3 template-free test of edited-A, shuffled and unedited-A 12-nt RNAs against an apo-ZN baseline — with a v1.3.0 cross-substitution supplement (Edit_C3A / Uned_A3C, 10 models)"
 abstract: >-
   Independent computational audit of Claude Conjecture #142 (A parasitic
   dinoflagellate may use the plant PPR code to select adenosines for
   mitochondrial RNA editing; Version 1, released 2026-12-17T16:20:24Z, status
-  conjecture/Open, section gene-editors). v1.2.0 local revision
-  (2026-12-28; not pushed — GitHub main stays at v1.1.0; Release v1.0.0
-  and existing DOI unchanged).
+  conjecture/Open, section gene-editors). v1.3.0 local supplement
+  (2026-12-29; not pushed — GitHub main stays at v1.1.0; Release v1.0.0
+  and existing DOI unchanged; main 20-model v1.2.0 values unchanged).
   Single-seed limitation: each
   condition was run with one seed (5 diffusion samples = effectively n = 1
   per condition; condition and seed effects are not separated), so 5/5 and
@@ -70,18 +70,32 @@ abstract: >-
   shows simple mismatch-based target selection lacks statistical
   specificity (11-spacing scan 98.48%, observed 3 vs expected 3.58,
   P(>=3) = 73.71%) — it does not falsify the original conjecture's custom
-  ranking test. Planned follow-up controls Edit_C3A (AUAUUUAUUAUA, seed
-  142001) and Uned_A3C (UUCUUAUAUUAA, seed 142003) are pending — NOT yet
-  run. No wet-lab data; not peer reviewed. Public record v1.0.0 (Version
+  ranking test. The v1.3.0 supplement runs the two cross-substitution controls:
+  Edit_C3A (AUAUUUAUUAUA, seed 142001) and Uned_A3C (UUCUUAUAUUAA,
+  seed 142003), 2 conditions x 5 models = 10 models, template-free. Same-
+  background before/after medians: cob378edit A-RNA ipTM 0.760 (mean
+  0.770) -> Edit_C3A 0.670, ZN->RNA 48.35 -> 48.36 A (+0.01 A);
+  cob382unedA 0.710 -> Uned_A3C 0.730, ZN->RNA 10.96 -> 21.05 A
+  (+10.09 A, farther). The 27.31 A Edit_C3A-Uned_A3C difference is RNA
+  background + seed, not an A3C effect; the closest ZN nucleotide in
+  Uned_A3C is 3-prime terminal nt11-12(A), not substituted nt3(C) (0/5;
+  36.21-41.48 A); cob 378 = nt8 in the uned window; deaminase/ZN pLDDT
+  tracks background, not position 3; no inferential p-values (single
+  seed, pseudo-replicates, 8-nt window overlap). 10/10 new models have
+  has_clash=0.0 yet 10/10 have protein-RNA pairs <2.0 A (113 pairs; 29
+  <1.5 A; min 0.17 A). Boltz-2 cross-engine: global ipTM median +0.014
+  (mean -0.023, sign reversed), pair [1][0] median 0.781 identical, Zn
+  geometry not reproduced. README ipTM median typo 0.77 -> 0.76 (mean
+  0.77) corrected. No wet-lab data; not peer reviewed. Public record v1.0.0 (Version
   DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578); local
-  v1.2.0 revision (not pushed; GitHub main stays at v1.1.0; Release v1.0.0
-  and existing DOI unchanged).
+  v1.3.0 supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0
+  and existing DOI unchanged; main 20-model v1.2.0 values unchanged).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.2.0"
-date-released: 2026-12-28
+version: "1.3.0"
+date-released: 2026-12-29
 license: CC-BY-4.0
 keywords:
   - Claude Conjecture 142
@@ -100,7 +114,8 @@ keywords:
   - single seed (n = 1 per condition)
   - interface prediction confidence
   - structural audit
-# v1.2.0 = local revision (2026-12-28 23:20 KST; not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0 Release/Zenodo record). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25708579 — Concept DOI (all versions): 10.5281/zenodo.25708578 — Zenodo record (v1.0.0): https://zenodo.org/records/25708579 — GitHub: https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit — Release v1.0.0 (id 500478475): https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 23:20 KST
+  - v1.3.0 cross-substitution supplement (Edit_C3A, Uned_A3C)
+# v1.3.0 = local supplement (2026-12-29 13:30 KST; not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.3.0 Release/Zenodo record; main 20-model v1.2.0 unchanged). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25708579 — Concept DOI (all versions): 10.5281/zenodo.25708578 — Zenodo record (v1.0.0): https://zenodo.org/records/25708579 — GitHub: https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit — Release v1.0.0 (id 500478475): https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-29 13:30 KST
 doi: "10.5281/zenodo.25708579"
 url: "https://github.com/jacobach5025-blip/conj142-ppr-deaminase-audit"
 identifiers:
@@ -127,4 +142,4 @@ references:
       - name: "Gilboda (@gilboda1), Ph.D."
     doi: "10.5281/zenodo.25705162"
     url: "https://doi.org/10.5281/zenodo.25705162"
-# 업데이트: 2026-12-28 23:20 KST · v1.2.0 local revision (not pushed; GitHub main stays at v1.1.0; Release v1.0.0·existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-29 13:30 KST · v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0·existing DOI unchanged; main v1.2.0 unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
