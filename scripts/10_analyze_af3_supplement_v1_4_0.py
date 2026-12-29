@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:00 KST
+# 업데이트: 2026-12-29 21:47 KST
 """10_analyze_af3_supplement_v1_4_0.py — v1.4.0 supplement for Claude Conjecture #142.
 
 Second independent seed replication (seed 142001) of the two uned-background RNAs,
@@ -45,7 +45,7 @@ NO inferential p-values are produced (one seed per condition, 5 diffusion sample
 pseudo-replicates; seed replication compares two single-seed sets descriptively).
 
 Usage:
-  CONJ142_UPDATE_TS="2026-12-29 21:00 KST" python3 scripts/10_analyze_af3_supplement_v1_4_0.py
+  CONJ142_UPDATE_TS="2026-12-29 21:47 KST" python3 scripts/10_analyze_af3_supplement_v1_4_0.py
   (optional: --af3-root, --parent-root)
 """
 import argparse
@@ -61,7 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 WORKSPACE = os.path.dirname(os.path.dirname(PKG))
 RESULTS = os.path.join(PKG, "results")
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 21:00 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 21:47 KST")
 VERSION = "1.4.0"
 
 INPUT_FILES = {
@@ -777,9 +777,9 @@ def main():
         update=UPDATE_TS, package="conj142-ppr-deaminase-audit", version=VERSION,
         supplement_title="Second independent seed replication (seed 142001) of the uned-background RNAs "
                          "Uned_orig and Uned_A3C (2 conditions x 5 models = 10 models, template-free) — "
-                         "v1.4.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 "
+                         "v1.4.0 supplement (on GitHub main; Release v1.0.0 "
                          "and existing DOI unchanged)",
-        scope="v1.4.0 local supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json) "
+        scope="v1.4.0 supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json) "
               "and the v1.3.0 cross-substitution supplement (results/supplement_v1_3_0.json) are unchanged "
               "and not rewritten; 20 + 10 + 10 = 40 AF3 models in the package.",
         prior_versions=dict(

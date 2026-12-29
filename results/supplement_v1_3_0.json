@@ -2,8 +2,8 @@
  "update": "2026-12-29 13:30 KST",
  "package": "conj142-ppr-deaminase-audit",
  "version": "1.3.0",
- "supplement_title": "AF3 cross-substitution controls Edit_C3A and Uned_A3C (2 conditions x 5 models = 10 models, template-free) — v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged)",
- "scope": "v1.3.0 local supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json, version 1.2.0) is unchanged and not rewritten by this script; 20 + 10 = 30 AF3 models in the package.",
+ "supplement_title": "AF3 cross-substitution controls Edit_C3A and Uned_A3C (2 conditions x 5 models = 10 models, template-free) — v1.3.0 supplement (on GitHub main; Release v1.0.0 and existing DOI unchanged)",
+ "scope": "v1.3.0 supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json, version 1.2.0) is unchanged and not rewritten by this script; 20 + 10 = 30 AF3 models in the package.",
  "parent_v1_2_0": {
   "file": "results/verified_numbers.json",
   "version": "1.2.0",

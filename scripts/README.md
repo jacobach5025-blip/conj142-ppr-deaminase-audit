@@ -1,6 +1,6 @@
 # scripts/ — #142 로컬 프리프린트 패키지 재현 스크립트
 
-**업데이트: 2026-12-29 21:00 KST** · Version 1.4.0 (local supplement — not pushed; GitHub main stays at v1.1.0; Release v1.0.0 and existing DOI unchanged; main 20-model v1.2.0 and v1.3.0 supplement values unchanged)
+**업데이트: 2026-12-29 21:47 KST** · Version 1.4.0 (supplement — on GitHub main; Release v1.0.0 and existing DOI unchanged; main 20-model v1.2.0 and v1.3.0 supplement values unchanged)
 
 실행 순서:
 
@@ -21,5 +21,5 @@
 - 01은 원시 출력을 직접 파싱하며, 템플릿 `_ma_template` 0행, 체인 서열·토큰·원자 수를 모델마다 assert하고 summary confidence의 chain_pair_pae_min을 full-data PAE 재계산 값과 교차 확인한다.
 - 08은 v1.3.0 보충 10모델을 재계산하며, **`results/verified_numbers.json`(v1.2.0, 20모델)은 쓰지 않고 SHA-256으로 무변경을 확인**한다. brief 기준 리스트(ipTM·PAE_min·Prot–ZN ipTM·ZN–RNA·최근접 염기·has_clash)를 assert하고, **추론적 p-값 없이** 기술 통계(범위·중앙값·평균)만 산출한다. 부모 조건의 ZN–염기별 거리는 원시 mmCIF에서 교차 재계산한다.
 - 10은 v1.4.0 보충 10모델(seed 142001)을 재계산하며, **`results/verified_numbers.json`(v1.2.0)과 `results/supplement_v1_3_0.json`(v1.3.0)은 쓰지 않고 SHA-256으로 무변경을 확인**한다. `cob382uneda`·`uned_a3c`가 둘 다 seed 142003임을 직접 확인해 `seed_correction`에 기록하고, brief 기준 리스트를 assert하며, **추론적 p-값 없이** C 보유군−A 보유군 3건 비교·seed 재현·ZN 촉매 검사·겹침 통계만 산출한다.
-- 05·06·07·08·09·10·11의 `업데이트` 시각은 `CONJ142_UPDATE_TS` 환경변수(기본 `2026-12-29 21:00 KST`)로 지정한다. 01–04는 v1.2.0 본편 스크립트/기본 스탬프(`2026-12-28 23:20 KST`)를 유지한다(재실행하지 않음).
+- 05·06·07·08·09·10·11의 `업데이트` 시각은 `CONJ142_UPDATE_TS` 환경변수(기본 `2026-12-29 21:47 KST`)로 지정한다. 01–04는 v1.2.0 본편 스크립트/기본 스탬프(`2026-12-28 23:20 KST`)를 유지한다(재실행하지 않음).
 - 요구 패키지: `requirements.txt` (numpy, matplotlib, reportlab, pymupdf, pypdf, fonttools, pillow). 폰트: `reports/assets/fonts/Noto*KR*.ttf` (저장소 루트 기준).

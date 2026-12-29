@@ -721,9 +721,9 @@ def main():
     supp = dict(
         update=UPDATE_TS, package="conj142-ppr-deaminase-audit", version=VERSION,
         supplement_title="AF3 cross-substitution controls Edit_C3A and Uned_A3C (2 conditions x 5 models = 10 models, "
-                         "template-free) — v1.3.0 local supplement (not pushed; GitHub main stays at v1.1.0; "
+                         "template-free) — v1.3.0 supplement (on GitHub main; "
                          "Release v1.0.0 and existing DOI unchanged)",
-        scope="v1.3.0 local supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json, "
+        scope="v1.3.0 supplement only. The v1.2.0 20-model analysis (results/verified_numbers.json, "
               "version 1.2.0) is unchanged and not rewritten by this script; 20 + 10 = 30 AF3 models in the package.",
         parent_v1_2_0=dict(file="results/verified_numbers.json", version=parent["version"],
                            update=parent["update"], n_models=len(parent["models"]),

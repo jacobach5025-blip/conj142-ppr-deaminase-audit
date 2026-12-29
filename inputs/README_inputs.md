@@ -1,6 +1,6 @@
 # #142 Hematodinium PPR–deaminase 융합 GEMP01013975 — 제출한 AlphaFold Server v3 입력 8종 (본편 4종 + v1.3.0 보충 2종 + v1.4.0 보충 2종)
 
-> **업데이트: 2026-12-29 21:00 KST**
+> **업데이트: 2026-12-29 21:47 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj142-ppr-deaminase-audit/`) · **AlphaFold Server 제출 완료 8종: 본편 4종(20모델) + v1.3.0 보충 2종(10모델) + v1.4.0 보충 2종(10모델) = 40모델**
 
 ## 무엇이 들어 있나

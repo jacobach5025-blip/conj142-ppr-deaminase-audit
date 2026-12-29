@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:00 KST
+# 업데이트: 2026-12-29 21:47 KST
 """09_make_fig4_cross_substitution.py — Figure 4 (v1.3.0 supplement): AF3 cross-substitution
 controls Edit_C3A (seed 142001) and Uned_A3C (seed 142003) against the v1.2.0 parent conditions
 cob378edit / cob378shuf / cob382unedA (5 models each; 10 new models).

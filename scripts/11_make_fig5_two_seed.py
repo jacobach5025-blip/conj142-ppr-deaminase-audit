@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:00 KST
+# 업데이트: 2026-12-29 21:47 KST
 """11_make_fig5_two_seed.py — Figure 5 (v1.4.0 supplement): second independent seed
 replication (seed 142001) of the uned-background pair Uned_orig / Uned_A3C, and the
 C-bearing vs A-bearing interface-confidence direction across the 3 same-background

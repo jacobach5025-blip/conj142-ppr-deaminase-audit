@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:00 KST
+# 업데이트: 2026-12-29 21:47 KST
 """07_write_manuscript_md.py — write MANUSCRIPT.md (English, v1.4.0) for the #142 preprint package.
 
 v1.4.0: the manuscript is maintained as a packaged template
@@ -14,7 +14,7 @@ results/supplement_v1_4_0.json (v1.4.0 supplement); the package verification scr
 checks them.
 
 Usage:
-  CONJ142_UPDATE_TS="2026-12-29 21:00 KST" python3 scripts/07_write_manuscript_md.py
+  CONJ142_UPDATE_TS="2026-12-29 21:47 KST" python3 scripts/07_write_manuscript_md.py
 """
 import os
 
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 TEMPLATE = os.path.join(HERE, "MANUSCRIPT_template_v1_4_0.md")
 OUT = os.path.join(PKG, "MANUSCRIPT.md")
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 21:00 KST")
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS", "2026-12-29 21:47 KST")
 STAMP = UPDATE_TS
 VERSION = "1.4.0"
 

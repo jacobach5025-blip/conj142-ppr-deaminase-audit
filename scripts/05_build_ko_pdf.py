@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:00 KST
+# 업데이트: 2026-12-29 21:47 KST
 """05_build_ko_pdf.py — Claude Conjecture #142 (Hematodinium PPR–deaminase fusion) 독립 감사논문
 국문 PDF 빌더 (ReportLab). 결과는 publish/conj142-ppr-deaminase-audit/MANUSCRIPT_KO.pdf.
 
@@ -20,7 +20,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS") or "2026-12-29 21:00 KST"
+UPDATE_TS = os.environ.get("CONJ142_UPDATE_TS") or "2026-12-29 21:47 KST"
 VERSION = "v1.4.0"
 DATADATE = "2026-12-29"
 
@@ -278,7 +278,7 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 7.2)
-    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 보충 (미배포; Release v1.0.0 · 기존 DOI 유지)")
+    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · GitHub main 공개 · Release v1.0.0 · 기존 DOI 유지")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -415,11 +415,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 6.7)
-    c.drawString(LM + 4, 89, f"프리프린트 패키지(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · {VERSION} 로컬 보충(미배포; main v1.1.0; 본편 v1.2.0; v1.3.0 보충) · Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, f"프리프린트 패키지(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · {VERSION} GitHub main 공개(b65a0bf; 본편 v1.2.0; v1.3.0 보충) · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀  ·  로컬 개정 미배포 (Release v1.0.0·기존 DOI 유지)")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀  ·  GitHub main 공개 (Release v1.0.0·기존 DOI 유지)")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -445,7 +445,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  {VERSION} 로컬 보충 (미배포; 본편 v1.2.0; v1.3.0 보충) · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  {VERSION} GitHub main 공개 (본편 v1.2.0; v1.3.0 보충) · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -566,8 +566,8 @@ def build_story():
         ["항목", "값"],
         ["제목", "Claude Conjecture #142 독립 컴퓨테이션 감사 — Hematodinium PPR–deaminase 융합 GEMP01013975: 편집-A · 조성 동일 셔플 · 비편집-A 12-nt RNA vs apo_ZN, AF3 4조건 20모델 + v1.3.0 보충: 교차 치환 Edit_C3A·Uned_A3C 2조건 10모델 + v1.4.0 보충: 두 번째 독립 seed(142001) 재현 Uned_orig·Uned_A3C 2조건 10모델 (template-free)"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} (로컬 보충 — 미배포; GitHub main v1.1.0; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj142-ppr-deaminase-audit/</code>"],
-        ["상태 · DOI", "v1.4.0 로컬 보충(2026-12-29 21:00 KST; 미배포 — GitHub main은 v1.1.0 유지; <b>Release v1.0.0·기존 DOI 무변경, v1.2.0·v1.3.0·v1.4.0 Release·Zenodo 없음</b>). 본편 v1.2.0 20모델·v1.3.0 보충 10모델 수치는 무변경. 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500478475) · Zenodo record 25708579(Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [10])"],
+        ["버전 · 자원 유형", f"{VERSION} (GitHub main 공개 b65a0bf; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj142-ppr-deaminase-audit/</code>"],
+        ["상태 · DOI", "v1.4.0 보충(2026-12-29 21:47 KST; GitHub main 반영; <b>Release v1.0.0·기존 DOI 무변경, v1.2.0·v1.3.0·v1.4.0 Release·Zenodo 없음</b>). 본편 v1.2.0 20모델·v1.3.0 보충 10모델 수치는 무변경. 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500478475) · Zenodo record 25708579(Version DOI 10.5281/zenodo.25708579; Concept DOI 10.5281/zenodo.25708578). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [10])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
         ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷 + AF3 본편 4작업 출력 저장 · 2026-12-29 (KST): v1.3.0 보충 AF3 2작업(Edit_C3A·Uned_A3C) 및 v1.4.0 보충 AF3 2작업(Uned_orig_142001·Uned_A3C_142001, seed 142001) 출력 저장"],
         ["난제", "Claude Conjecture <b>#142</b> · 버전 1 (2026-12-17T16:20:24Z) · <b>conjecture (Open)</b> · section gene-editors · <code>content_sha256 97dfaa3d…0989a</code> · 관련 174, 93, 84, 148"],
@@ -583,7 +583,7 @@ def build_story():
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
         ["<b>v1.4.0</b>", f"2026-12-29<br/><b>업데이트: {UPDATE_TS}</b>",
-         "<b>로컬 보충 — 미배포; GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.4.0 Release·Zenodo 없음.</b> "
+         "<b>GitHub main 공개(commit b65a0bf); Release v1.0.0·기존 DOI 무변경; v1.4.0 Release·Zenodo 없음.</b> "
          "두 번째 독립 seed(<b>142001</b>) 재현 2조건 × 5모델 = 10모델: Uned_orig_142001(<code>UUAUUAUAUUAA</code>, = cob382unedA RNA), Uned_A3C_142001(<code>UUCUUAUAUUAA</code>, = Uned_A3C RNA) — template-free, 체인 검증. "
          "<b>Seed 정정:</b> 기존 cob382unedA(v1.2.0)·Uned_A3C(v1.3.0)는 둘 다 이미 seed 142003이었음(직접 확인). "
          "<b>C 보유군 − A 보유군 계면 신뢰도 3/3 양</b>(ΔipTM +0.090/+0.060/+0.020; ΔPAE −1.84/−0.97/−1.08 Å; RNA pLDDT +7.81/+6.28/+6.51; ipTM 교차쌍 24/25·25/25·15/25; PAE 교차쌍 25/25·24/25·20/25) — C 증가·A 감소·국소 서열 변화 동시, 인과효과·유의성 미확정. "
@@ -591,13 +591,13 @@ def build_story():
          "<b>deaminase/ZN pLDDT seed 의존:</b> Uned_orig 43.54→75.82; Uned_A3C 54.90→75.94; ZN 51.65→81.40, 62.07→80.57; seed 142001 네 조건 모두 75.8–83.3 → 낮은 unedA branch는 seed 142003 특이적. "
          "10/10 has_clash=0.0이나 10/10 &lt;2.0 Å 국소 중첩(121쌍, 41쌍 &lt;1.5 Å, 최소 0.16 Å, W120 59쌍). v1.3.0 「반대 방향」 문구 교정. 본편 v1.2.0·v1.3.0 수치 무변경."],
         ["<b>v1.3.0</b>", f"2026-12-29<br/><b>업데이트: 2026-12-29 13:30 KST</b>",
-         "<b>로컬 보충 — 미배포; GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.3.0 Release·Zenodo 없음.</b> "
+         "<b>GitHub main 공개(commit ff37dc2); Release v1.0.0·기존 DOI 무변경; v1.3.0 Release·Zenodo 없음.</b> "
          "AF3 교차 치환 대조 2조건 × 5모델 = 10모델 추가: Edit_C3A(편집 배경, cob369 nt3 C→A, <code>AUAUUUAUUAUA</code>, seed 142001), Uned_A3C(비편집 배경, cob373 nt3 A→C, <code>UUCUUAUAUUAA</code>, seed 142003) — 전부 template-free, 체인 검증, has_clash=0.0. "
          "동일 배경 치환 전후: Edit ipTM <b>0.760</b>(평균 0.770)→<b>0.670</b>, Zn–RNA <b>48.35→48.36 Å(+0.01 Å)</b>; Uned ipTM <b>0.710</b>→<b>0.730</b>, Zn–RNA <b>10.96→21.05 Å(+10.09 Å — 오히려 멀어짐)</b>. "
          "최근접 염기는 3′ 말단 <b>nt11–12(A)</b>(치환 nt3(C) 0/5, 36.21–41.48 Å); Edit_C3A–Uned_A3C의 27.31 Å 차이는 배경·seed 차이이며 A3C 효과가 아님. deaminase/ZN pLDDT는 위치 3 염기보다 배경을 따름(Edit C3 79.58/A3 83.30; Uned A3 43.54/C3 54.90). "
          "추론적 p-값 없음; 10/10 <2.0 Å 국소 중첩(113쌍, 29쌍 &lt;1.5 Å, 최소 0.17 Å); Boltz-2 교차 엔진 전역 ipTM 중앙 +0.014·평균 −0.023(방향 반전), pair [1][0] 0.781 동일, Zn 기하 미재현; README ipTM 중앙값 0.77→0.76(평균 0.77) 교정. 본편 v1.2.0 20모델 수치 무변경."],
         ["<b>v1.2.0</b>", "2026-12-28<br/><b>업데이트: 2026-12-28 23:20 KST</b>",
-         "<b>로컬 개정 — 미배포; GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음.</b> "
+         "<b>GitHub main 공개(commit 369f2f0); Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음.</b> "
          "독립 수리·통계 감사(2026-12-28 21:59 KST, 기준 commit cffb921b) 반영: (i) 판독틀 철회 — 576 aa 동일 간격 1-mismatch(4/5) 주장 철회(610 aa AUCUUUAU 4/5; 576 aa 동일 간격 CUUUAU 2/5; 끝점 −3 UUUAUU 1/5; 간격 5 AUCUUU 4/5); cob 378은 원문 기지 후보; (ii) 편집 부위 감사 — A→G 15 유지(cob 378 HE610756·HE610757), cox1 C→U 4 후보, cob 523·588 제외 권고, cox3 670 보류; (iii) 970 후보 선택 편향 귀무분석 추가; (iv) 코드 오기 교정 — deaminase 교차쌍 0/25→2/25, 잔기 접촉 빈도 반올림 3잔기·평균 비반올림 재계산, PF14424 44 domain 중 E≤1e-3 29/44, 대표 선정 문구, 그림·JSON 잔존 용어 정리, 06·07 수정; (v) 예정 대조 Edit_C3A·Uned_A3C 미실행 표기. AF3 20모델 수치는 반올림 파생 잔기 프로파일 외 무변경."],
         ["<b>v1.1.0</b>", "2026-12-28<br/><b>업데이트: 2026-12-28 20:45 KST</b>",
          "<b>Major Revision — GitHub main 반영(Release v1.0.0·기존 DOI 무변경; v1.1.0 Release·Zenodo 없음).</b> "
@@ -1008,7 +1008,7 @@ def build_story():
         "9. <b>AF3 체인 재배치</b>(B = ZN, C = RNA)는 출력 mmCIF와 토큰 수로 적발했고 모든 수치가 검증된 역할 지도를 사용한다. 템플릿은 사용되지 않았다(<code>_ma_template</code> 0행; <code>templates/</code> 없음; 40/40 모델).<br/>"
         "10. <b>우선권 주장 아님.</b> «선행 감사 0팀»은 2026-12-28에 검색한 공개 인덱스(Zenodo, DataCite, GitHub repo/issues, Europe PMC, Crossref; OpenAlex HTTP 429)에 한정된다.<br/>"
         "11. <b>로컬 AF3 원시 출력은 재배포하지 않는다</b>(AlphaFold Server Output Terms of Use); 파생 수치는 <code>results/verified_numbers.json</code>(본편 v1.2.0, 무변경)·<code>results/supplement_v1_3_0.json</code>(v1.3.0 보충, 무변경)·<code>results/supplement_v1_4_0.json</code>(v1.4.0 보충)에 있다(좌표·PAE 행렬·MSA 없음). "
-        "이 패키지는 <b>v1.4.0 로컬 보충</b>(미배포; GitHub main은 v1.1.0 유지; 공개 기록 v1.0.0 Release·Zenodo record 25708579 — Version DOI 10.5281/zenodo.25708579·Concept DOI 10.5281/zenodo.25708578 무변경; v1.2.0·v1.3.0·v1.4.0 Release·Zenodo 예치 없음).<br/>"
+        "이 패키지는 <b>v1.4.0 보충</b>(GitHub main 반영 b65a0bf; 공개 기록 v1.0.0 Release·Zenodo record 25708579 — Version DOI 10.5281/zenodo.25708579·Concept DOI 10.5281/zenodo.25708578 무변경; v1.2.0·v1.3.0·v1.4.0 Release·Zenodo 예치 없음).<br/>"
         "12. <b>v1.2.0 교정:</b> 판독틀 철회(§3.8 표 10a), 편집 부위 감사(표 10b), 970 후보 선택 편향 귀무분석(표 10c, 인용), 잔기 접촉 빈도 반올림 교정; 예정 대조 Edit_C3A·Uned_A3C는 v1.3.0에서 실행 완료(부록 D).<br/>"
         "13. <b>v1.3.0 보충 한계:</b> 2조건 × 5모델 = 10모델, 조건당 seed 1개(142001·142003)의 5확산 표본(의사반복); 두 12-nt 창 cob 371–378 8 nt 겹침; 배경–seed 교란; <b>추론적 p-값 없음</b>; Edit_C3A–Uned_A3C 27.31 Å 차이는 배경·seed 차이이며 A3C 효과 아님; deaminase/ZN pLDDT는 위치 3 염기보다 배경을 따름; cob 378은 편집 창 nt12·비편집 창 nt8(치환 nt3 = cob369·cob373); Boltz-2 교차 엔진은 전역 ipTM 중앙 +0.014·평균 −0.023(방향 반전), pair [1][0] 0.781 동일, Zn 기하 미재현.<br/>"
         "14. <b>v1.4.0 보충 한계·교정:</b> 2조건 × 5모델 = 10모델(seed 142001: Uned_orig_142001, Uned_A3C_142001); 기존 cob382unedA·Uned_A3C는 둘 다 seed 142003이었음; 조건당 seed 1개(5확산 표본=의사반복), 추론적 p-값 없음; C 보유군 − A 보유군 계면 신뢰도 3/3 양(ΔipTM +0.090/+0.060/+0.020; ΔPAE −1.84/−0.97/−1.08 Å; RNA pLDDT +7.81/+6.28/+6.51; ipTM 교차쌍 24/25·25/25·15/25; PAE 교차쌍 25/25·24/25·20/25)이나 C 증가·A 감소·국소 서열 변화 동시 → 인과효과·유의성 미확정; Zn→RNA 촉매 거리 기각 유지(seed 변동 31.28/19.36 Å ≫ 치환, 최근접 nt11–12(A), nt3·cob378 0/5); deaminase/ZN pLDDT는 seed 의존(Uned_orig 43.54→75.82; Uned_A3C 54.90→75.94; ZN 51.65→81.40·62.07→80.57) → 낮은 unedA branch는 seed 142003 특이적; 10/10 has_clash=0.0이나 10/10 &lt;2.0 Å 국소 중첩(121쌍, 41쌍 &lt;1.5 Å, 최소 0.16 Å); v1.3.0 「반대 방향」 문구 교정.", "body"))
@@ -1132,7 +1132,7 @@ def build_story():
     # ================= 부록 D — v1.3.0 보충 =================
     st.extend(h1("부록 D", "v1.3.0 보충 — AF3 교차 치환 대조 Edit_C3A · Uned_A3C (10모델)"))
     st.append(P(
-        "2026-12-29 실행한 후속 AlphaFold Server 작업 2건(<b>Edit_C3A</b>, <b>Uned_A3C</b>; 2조건 × 5모델 = <b>10모델</b>)을 v1.3.0 로컬 보충으로 수록한다. "
+        "2026-12-29 실행한 후속 AlphaFold Server 작업 2건(<b>Edit_C3A</b>, <b>Uned_A3C</b>; 2조건 × 5모델 = <b>10모델</b>)을 v1.3.0 보충으로 수록한다. "
         "본편 v1.2.0 20모델 수치는 무변경이며 패키지 총 <b>30모델</b>이다. 두 작업 모두 <code>useStructureTemplate: false</code>, <code>templates/</code> 없음, 10/10 mmCIF <code>_ma_template</code> 0행, "
         "체인은 모델마다 A=576-aa 단백질 · B=ZN 1원자 · C=12-nt RNA로 검증(토큰 589; 원자 A 4420 · B 1 · C 251(Edit_C3A)/249(Uned_A3C)), <code>has_clash = 0.0</code> 10/10이다. "
         "기계판독 수치: <code>results/supplement_v1_3_0.json</code>, <code>results/supplement_10model_table.csv</code>, 그림 4 <code>figures/fig4_cross_substitution_controls.png</code>.", "body"))
@@ -1232,7 +1232,7 @@ def build_story():
     # ================= 부록 E — v1.4.0 보충 =================
     st.extend(h1("부록 E", "v1.4.0 보충 — 두 번째 독립 seed(142001) 재현: Uned_orig · Uned_A3C (10모델)"))
     st.append(P(
-        "2026-12-29 저녁 실행한 AF3 2작업(<b>Uned_orig_142001</b> <code>UUAUUAUAUUAA</code>·<b>Uned_A3C_142001</b> <code>UUCUUAUAUUAA</code>; 둘 다 seed <b>142001</b>; 2조건 × 5모델 = <b>10모델</b>)을 v1.4.0 로컬 보충으로 수록한다. "
+        "2026-12-29 저녁 실행한 AF3 2작업(<b>Uned_orig_142001</b> <code>UUAUUAUAUUAA</code>·<b>Uned_A3C_142001</b> <code>UUCUUAUAUUAA</code>; 둘 다 seed <b>142001</b>; 2조건 × 5모델 = <b>10모델</b>)을 v1.4.0 보충으로 수록한다. "
         "모두 <code>useStructureTemplate: false</code>, <code>templates/</code> 없음, 10/10 mmCIF <code>_ma_template</code> 0행, 체인은 모델마다 A=576-aa 단백질 · B=ZN 1원자 · C=12-nt RNA로 검증(토큰 589; 원자 A 4420 · B 1 · C 251(Uned_orig)/249(Uned_A3C)), <code>has_clash = 0.0</code> 10/10이다. "
         "<b>Seed 정정:</b> 기존 <code>cob382unedA</code>(v1.2.0)·<code>Uned_A3C</code>(v1.3.0)는 <b>둘 다 이미 seed 142003</b>이었음이 <code>verified_numbers.json</code>·<code>supplement_v1_3_0.json</code>에서 직접 확인되므로, 새 seed 142001 쌍은 두 RNA 모두의 <b>두 번째 독립 seed 재현</b>이다. "
         "기계판독: <code>results/supplement_v1_4_0.json</code>, <code>results/supplement_v1_4_0_10model_table.csv</code>, 그림 5 <code>figures/fig5_v140_two_seed_c_vs_a.png</code>. 본편 v1.2.0·v1.3.0 수치는 무변경이다.", "body"))
@@ -1307,7 +1307,7 @@ def build_story():
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} 로컬 보충(미배포; GitHub main v1.1.0; 본편 v1.2.0 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} GitHub main 공개(b65a0bf; 본편 v1.2.0 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
         "본편 AF3 지표는 <code>scripts/01_analyze_af3_20models.py</code> → <code>results/verified_numbers.json</code>, v1.3.0 보충 지표는 <code>scripts/08_analyze_af3_supplement_v1_3_0.py</code> → <code>results/supplement_v1_3_0.json</code>, v1.4.0 보충 지표는 <code>scripts/10_analyze_af3_supplement_v1_4_0.py</code> → <code>results/supplement_v1_4_0.json</code>으로 재계산.</i>", "note"))
     return st
 
